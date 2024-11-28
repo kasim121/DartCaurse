@@ -1,12 +1,15 @@
+class Person {
+  late String name; // Name will be initialized later
+
+  void setName(String newName) {
+    name = newName; // Initialize name later
+  }
+}
+
 void main() {
-  late String greeting; // Declare a late variable
+  Person person = Person();
 
-  // Initializing the variable later
-  greeting = 'Hello, Dart!';
-
-  // Now it's safe to use
-  print(greeting); // Outputs: Hello, Dart!
-
-  // Uncommenting the following line will cause a runtime error:
-  // print(greeting); // Throws an error if called before initialization
+  // 'name' can be used only after it's initialized
+  person.setName('John');
+  print(person.name); // Output: John
 }
