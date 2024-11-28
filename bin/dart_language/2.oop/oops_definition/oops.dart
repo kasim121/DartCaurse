@@ -35,6 +35,20 @@ Abstraction: Hiding complex implementation details and showing only essential fe
 Encapsulation: Bundling data and methods that operate on the data within a single unit, and restricting access to 
 some of the object's components.
 
+
+
+Abstract Class vs Interface
+When you explicitly declare a class as abstract, it becomes an abstract class. 
+An abstract class can have abstract methods (methods without implementation) as well as concrete methods 
+(methods with implementation). The purpose of an abstract class is to provide a blueprint for other 
+classes to extend and implement the abstract methods.
+
+If a class does not declare the abstract keyword but contains abstract methods, 
+it effectively acts as an interface. In Dart, every class can act as an interface, 
+even without the explicit interface keyword.
+
+Unlike interfaces, mixins can add functionality (methods, fields), while interfaces only define method signatures.
+
 ====================================================================================================
 
 1.Class : 
