@@ -9,6 +9,21 @@
 // Exponential Time: O(2^n)
 // Factorial Time: O(n!)
 
+/*
+O(1): Constant time, fastest.
+O(log n): Logarithmic time, very efficient.
+O(n): Linear time, proportional to input size.
+O(n log n): Linearithmic time, very efficient for large inputs.
+O(n^2): Quadratic time, common in simple sorting algorithms.
+O(n^3): Cubic time, more inefficient.
+O(2^n): Exponential time, extremely inefficient for large inputs.
+O(n!): Factorial time, impractical for larger inputs.
+
+Aim for algorithms with lower time complexities (e.g., O(n log n) or O(n)).
+Avoid algorithms with higher time complexities (e.g., O(n^2), O(2^n)) for larger input sizes, unless necessary.
+
+*/
+
 
 
 // O(1) - Constant Time Complexity

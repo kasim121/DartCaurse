@@ -50,3 +50,4 @@ List<int> merge(List<int> left, List<int> right) {
   result.addAll(right.sublist(j));
   return result;
 }
+//O(n log n): Found element at index 42

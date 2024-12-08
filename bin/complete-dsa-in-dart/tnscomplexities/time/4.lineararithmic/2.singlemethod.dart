@@ -58,3 +58,4 @@ int binarySearch(List<int> arr, int target) {
   }
   return -1; // Not found
 }
+//Element found at index: 42
