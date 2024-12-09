@@ -1,4 +1,7 @@
 /*
+The SOLID principle are set of design principles in software development 
+aimed at making software designs more understandable, flexible and maintainable. 
+
 | Principle              | Description                                                                                         |
 |------------------------|-----------------------------------------------------------------------------------------------------|
 | **Single Responsibility** | A class should have only one reason to change.                                                   |
