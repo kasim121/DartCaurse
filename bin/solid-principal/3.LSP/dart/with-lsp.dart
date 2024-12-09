@@ -1,10 +1,9 @@
 /*
 
-With LSP (Following LSP)
-To follow LSP, we should create a common abstraction (e.g., Shape) and ensure that 
-Rectangle and Square adhere to this abstraction without altering each other’s expected behavior.
-
-
+Why this violates LSP:
+The Square class changes the behavior of the Rectangle class by modifying both dimensions whenever one is set.
+Using a Square object in place of a Rectangle leads to incorrect and unexpected behavior.
+The substitution of Square for Rectangle breaks the expectations set by the base class.
 
 
 */
