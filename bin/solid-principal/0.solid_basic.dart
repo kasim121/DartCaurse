@@ -1,4 +1,16 @@
 /*
+SOLID is a set of five principles for designing maintainable and scalable software systems. 
+The Single Responsibility Principle (SRP) ensures that each class has only one reason to change, 
+focusing on a single responsibility. 
+The Open/Closed Principle (OCP) states that software entities should be open for extension but closed for modification, 
+allowing new features to be added without altering existing code. 
+The Liskov Substitution Principle (LSP) ensures that subclasses can replace their base classes without affecting the program’s behavior. 
+The Interface Segregation Principle (ISP) advises splitting large interfaces into smaller, 
+specific ones so that classes are not forced to implement methods they don’t use. Finally, 
+the Dependency Inversion Principle (DIP) promotes depending on abstractions rather than concrete implementations, 
+making the code more flexible and testable. 
+Together, these principles enhance code quality, making it easier to maintain, extend, and debug.
+
 The SOLID principle are set of design principles in software development 
 aimed at making software designs more understandable, flexible and maintainable. 
 

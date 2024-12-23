@@ -16,13 +16,16 @@ A Square class inherits from Rectangle but overrides the methods to maintain squ
 This leads to incorrect behavior when used polymorphically.
 
 */
+// Rectangle class
 class Rectangle {
   double width;
   double height;
 
   Rectangle(this.width, this.height);
 
-  double getArea() => width * height;
+  double area() {
+    return width * height;
+  }
 
   void setWidth(double width) {
     this.width = width;
@@ -33,30 +36,41 @@ class Rectangle {
   }
 }
 
+// Square class (inheriting Rectangle)
 class Square extends Rectangle {
   Square(double side) : super(side, side);
 
   @override
-  void setWidth(double width) {
-    this.width = width;
-    this.height = width; // Keep the sides equal for a square
+  void setWidth(double side) {
+    // In Square, setting width should also change the height
+    width = side;
+    height = side;
   }
 
   @override
-  void setHeight(double height) {
-    this.height = height;
-    this.width = height; // Keep the sides equal for a square
+  void setHeight(double side) {
+    // In Square, setting height should also change the width
+    height = side;
+    width = side;
   }
 }
 
 void main() {
   Rectangle rectangle = Rectangle(4, 5);
-  print("Rectangle Area: ${rectangle.getArea()}"); // Output: 20
+  print('Rectangle area: ${rectangle.area()}'); // Rectangle area: 20
 
-  Rectangle square = Square(4);
-  square.setWidth(5); // Should set width to 5, but also sets height to 5
-  print("Square Area: ${square.getArea()}"); // Output: 25 (expected behavior)
+  // Substituting a Rectangle with a Square
+  rectangle = Square(5); // A square with side length 5
+  print('Square area: ${rectangle.area()}'); // Square area: 25
+
+  // Setting width and height separately on the Square violates expected behavior
+  rectangle.setWidth(10);
+  print(
+      'Square area after setWidth: ${rectangle.area()}'); // Square area after setWidth: 100
+  print(
+      'Height after setWidth: ${rectangle.height}'); // Height after setWidth: 100, which is incorrect for a square
 }
+
 /*
 
 Why this violates LSP:

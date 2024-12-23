@@ -1,55 +1,72 @@
-/*
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
-Step-by-Step Explanation with Examples
-Scenario: Profile Management
-Imagine we are building a Flutter app where the user can:
+class UserScreen extends StatefulWidget {
+  @override
+  _UserScreenState createState() => _UserScreenState();
+}
 
-View their profile.
-Edit their profile.
-Bad Example (No SRP)
-Here, a single class handles UI, business logic, and data fetching.
-
-
-
-
-class ProfileScreen extends StatelessWidget {
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
+class _UserScreenState extends State<UserScreen> {
+  List<String> users = []; // Stores the list of user names fetched from the API
+  bool isLoading = false; // Tracks if the API call is in progress
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        TextField(controller: nameController, decoration: InputDecoration(hintText: "Name")),
-        TextField(controller: emailController, decoration: InputDecoration(hintText: "Email")),
-        ElevatedButton(
-          onPressed: () {
-            // Handle save logic here
-            String name = nameController.text;
-            String email = emailController.text;
+  void initState() {
+    super.initState();
+    fetchUsers(); // Fetch users when the screen is initialized
+  }
 
-            // Simulate data save
-            print("Saved: $name, $email");
-          },
-          child: Text("Save"),
-        ),
-      ],
+  // Fetches data from the API and updates the UI
+  Future<void> fetchUsers() async {
+    setState(() {
+      isLoading = true; // Show loading indicator
+    });
+
+    final response =
+        await http.get(Uri.parse('https://jsonplaceholder.typicode.com/users'));
+
+    if (response.statusCode == 200) {
+      // Parse the response if successful
+      final data = jsonDecode(response.body) as List;
+      users = data.map((user) => user['name'] as String).toList();
+    } else {
+      // Handle error (currently doing nothing)
+    }
+
+    setState(() {
+      isLoading = false; // Hide loading indicator
+    });
+  }
+
+  // Builds the UI to display the list of users or a loading spinner
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Users")), // App bar with title
+      body: isLoading
+          ? Center(
+              child:
+                  CircularProgressIndicator()) // Show loader if fetching data
+          : ListView.builder(
+              itemCount: users.length,
+              itemBuilder: (context, index) => ListTile(
+                title: Text(users[index]), // Display user names
+              ),
+            ),
     );
   }
-  
+}
+/*
+Why this violates SRP
+API Logic is Mixed with UI:
 
+The fetchUsers method combines API fetching and updating the UI state (setState).
+Any changes in the API logic require modifying this file, which can introduce bugs or make testing harder.
+Difficult to Reuse Logic:
 
+The fetching logic cannot be reused elsewhere because it's tightly coupled with UI updates.
+Harder to Test:
 
-Problems with the Above Code:
-
-UI and Business Logic Mix:
-The ProfileScreen class handles both the UI and save logic.
-
-Difficult to Test:
-You can't test save functionality independently.
-
-Violation of SRP:
-This class has multiple responsibilities: UI rendering, form handling, and saving data
-
-
-}*/
+Testing UI logic and API logic requires running the entire UI, making unit testing challenging.
+*/

@@ -15,8 +15,15 @@
 
 void main() {
   int add(int a, int b) => a + b;
-  int divide(int a, int b) => a + b;
+  int sub(int a, int b) => a - b;
+  int mul(int a, int b) => a * b;
+  int div(int a, int b) => a ~/ b;
   print(operation(3, 3, add));
+  print(operation(3, 3, sub));
+
+  print(operation(3, 3, mul));
+
+  print(operation(3, 3, div));
 }
 
 int operation(int i, int j, int Function(int a, int b) add) {

@@ -1,5 +1,5 @@
 /*
-With OCP (Following OCP)
+With OCP (Following OCP) (Open-Closed Principle)
 In this approach, we use polymorphism to extend the functionality without modifying the existing code. 
 Each payment type has its own class that implements a Payment interface.
 */
