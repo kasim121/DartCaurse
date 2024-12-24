@@ -14,7 +14,4 @@ Function printStuff() {
 void main() {
   final stuff = printStuff();
   stuff();
-  () {
-    print('object');
-  }();
 }
