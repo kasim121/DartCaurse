@@ -1,10 +1,9 @@
 /*
-In Dart, the cascade operator (..) is a convenient syntax feature that allows you to
-perform a sequence of operations on the same object without repeatedly referencing the object itself
+cascade operator
+Use cascade operator when you need to work on a single object and perform multiple operations on it.
 
-
-Cascading in Dart allows you to perform multiple operations on the same object using the .. operator,
-making the code more concise, clean, and readable
+spread operator
+Use spread operator when you need to combine or expand collections like lists, sets, or maps.
 */
 class Person {
   String name = '';
@@ -29,8 +28,7 @@ void main() {
   person.printDetails();
 
   // With cascade operator (chained operations)
-  person
-    ..name = 'Bob'
-    ..age = 25
-    ..printDetails();
+  var person1 = Person()
+    ..age = 10
+    ..name = "Kasim";
 }

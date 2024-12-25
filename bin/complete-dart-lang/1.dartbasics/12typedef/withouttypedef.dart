@@ -1,13 +1,13 @@
-void performOperation(void Function(int) callback) {
-  // Simulating some operation
-  int result = 42; // Example result
-  callback(result); // Call the provided callback with the result
+/*
+typedef helps in maintaining clear and concise code, especially in projects with complex function signatures.
+*/
+
+void handleEvent(void Function(String, int) callback) {
+  callback("Event Triggered", 42);
 }
 
-// Main function to run the program
 void main() {
-  // Usage of performOperation with a callback
-  performOperation((value) {
-    print("The result is: $value");
+  handleEvent((String message, int code) {
+    print("Message: $message, Code: $code");
   });
 }

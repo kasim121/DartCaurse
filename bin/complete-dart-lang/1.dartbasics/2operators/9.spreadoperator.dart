@@ -1,18 +1,16 @@
 /*
-Spread Operator (...): Unpacks elements from iterables or strings into another context.
-Cascade Operator (..): Chains operations on the same object to streamline code and improve readability.
+cascade operator
+Use cascade operator when you need to work on a single object and perform multiple operations on it.
 
-The cascade operator is used to perform a sequence of operations on the same object, 
-chaining method calls or property assignments without repeatedly referencing the object.
+spread operator
+Use spread operator when you need to combine or expand collections like lists, sets, or maps.
 
-The spread operator is used to unpack elements from iterables (lists, sets, maps) or 
-string literals into another iterable or function call where multiple elements or values are expected.
 */
 
-void main(){
-List<int> list1 = [1, 2, 3];
-List<int> list2 = [...list1, 4, 5];
-
-print(list2); // Outputs: [1, 2, 3, 4, 5]
-
+void main() {
+  List<int> list1 = [1, 2, 3];
+  List<int> list2 = [...list1, 4, 5];
+  List<int> list3 = [...list2, 456];
+  List<int> list4 = [...list3, 654];
+  print(list4); // Outputs: [1, 2, 3, 4, 5, 456, 654]
 }

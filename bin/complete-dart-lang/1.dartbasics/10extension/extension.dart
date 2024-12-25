@@ -11,6 +11,10 @@ extension StringExtension on String {
 }
 
 void main() {
-  String string = "kasim salmani";
+  String string = "kasim";
   print(string.capitalFirstLetter());
 }
+
+/* O/P
+Kasim
+*/

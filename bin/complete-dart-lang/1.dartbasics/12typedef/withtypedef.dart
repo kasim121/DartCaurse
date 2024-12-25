@@ -1,16 +1,12 @@
 // Define a typedef for the callback function
-typedef IntCallback = void Function(int);
+typedef EventCallback = void Function(String message, int code);
 
-// Function that takes a callback as a parameter
-void performOperation(IntCallback callback) {
-  int result = 42; // Example result
-  callback(result); // Call the provided callback with the result
+void handleEvent(EventCallback callback) {
+  callback("Event Triggered", 42);
 }
 
-// Main function to run the program
 void main() {
-  // Usage of performOperation with a callback
-  performOperation((value) {
-    print("The result is: $value");
+  handleEvent((message, code) {
+    print("Message: $message, Code: $code");
   });
 }
