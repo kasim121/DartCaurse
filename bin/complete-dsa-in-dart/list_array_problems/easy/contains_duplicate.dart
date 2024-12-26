@@ -30,3 +30,9 @@ void main() {
   bool result = containsDuplicates(list);
   print(result);
 }
+/*
+
+TC : 
+SC :
+
+*/

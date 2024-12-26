@@ -1,4 +1,4 @@
-import '../../../../complete-dsa-in-dart/recursion/fibonacci.dart';
+import '../../../../complete-dsa-in-dart/recursion_problems/fibonacci.dart';
 
 void main() {
   int num = 5;

@@ -24,8 +24,7 @@ int fibonacci(int n) {
 }
 
 void main() {
-  int n = 10;
-  for (int i = 0; i < n; i++) {
+  for (int i = 0; i < 10; i++) {
     print('Fibonacci($i): ${fibonacci(i)}');
   }
 }
