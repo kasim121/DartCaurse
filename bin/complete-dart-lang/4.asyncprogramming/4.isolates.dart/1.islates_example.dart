@@ -53,7 +53,6 @@ void main() async {
 }
 */
 
-
 /*
 Isolate Function: 
 isolateFunction is the entry point for the new isolate.
@@ -66,7 +65,6 @@ Communication:
 Messages are sent between isolates using SendPort and ReceivePort. 
 Here, receivePort listens for messages from the isolate, and sendPort.send() sends a message back.
 */
-
 
 /*
 Start with Basics: 
@@ -93,7 +91,6 @@ Performing complex computations in the background without blocking the UI.
 Handling network requests and database operations asynchronously.
 Running tasks that require intensive processing, such as image manipulation or data analysis.
 */
-
 
 import 'dart:isolate';
 
