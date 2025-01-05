@@ -1,3 +1,7 @@
+// with:	To apply a mixin to a class.
+// on:	To restrict the types of classes a mixin can be applied to.
+// implements:	To enforce implementation of abstract methods in an interface or mixin.
+
 mixin Swim {
   void swim() {
     print("Swimming");
