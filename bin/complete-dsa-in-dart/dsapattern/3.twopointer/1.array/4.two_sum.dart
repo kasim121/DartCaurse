@@ -67,21 +67,30 @@ List<int> twoSumBruteForceNumbers(List<int> nums, int target) {
 
 // 🟥 CASE 2 — UNSORTED ARRAY → RETURN INDICES
 // ---------------------------------------------------------------
-// Pattern: Hashing (Map)
+// Pattern: Hashing (Map) //SAPCE ISSUE
 // Store num→index, check if complement exists
 //
 // Example Input:
 //   nums = [7, 11, 2, 15], target = 9
 //   Output → [0, 2]
 List<int> twoSumUnsortedReturnIndices(List<int> nums, int target) {
-  Map<int, int> seen = {}; // num → index
+  // Step 1️⃣: Create an empty map (value → index)
+  Map<int, int> map = {};
+
+  // Step 2️⃣: Loop through each element
   for (int i = 0; i < nums.length; i++) {
-    int complement = target - nums[i];
-    if (seen.containsKey(complement)) {
-      return [seen[complement]!, i]; // ✅ return indices
+    int complement = target - nums[i];  // find what number we need
+
+    // Step 3️⃣: Check if we already have the needed number
+    if (map.containsKey(complement)) {
+      return [map[complement]!, i];  // return both indices// exclamation mark in dart ! => I am usre that value is not null, if null then it will give an error at runtime
     }
-    seen[nums[i]] = i;
+
+    // Step 4️⃣: Otherwise, remember current number
+    map[nums[i]] = i;
   }
+
+  // Step 5️⃣: If no pair found
   return [];
 }
 
