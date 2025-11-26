@@ -27,10 +27,11 @@ List<int> moveZerosRight(List<int> nums) {
   // [0,1,0,3,12]
   // nonZero = [1,3,12], zeroCount = 2
   for (int n in nums) {
-    if (n == 0)
+    if (n == 0) {
       zeroCount++;
-    else
+    } else {
       nonZero.add(n);
+    }
   }
 
   // Add zeros at end
@@ -50,10 +51,11 @@ List<int> moveZerosLeft(List<int> nums) {
   int zeroCount = 0;
 
   for (int n in nums) {
-    if (n == 0)
+    if (n == 0) {
       zeroCount++;
-    else
+    } else {
       nonZero.add(n);
+    }
   }
 
   // Create result: zeros first + non-zero
