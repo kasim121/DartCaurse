@@ -83,7 +83,7 @@ String reverseTwoPointer(String s) {
   // Step 2: swap(chars[1], chars[3]) → ["o","l","l","e","h"]
   // Stop (left >= right)
   //
-  // join → "olleh"
+  // join → "olleh" 7
 
   while (left < right) {
     // swap

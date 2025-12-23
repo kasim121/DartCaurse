@@ -2,37 +2,55 @@
 // 🔹 TWO SUM — MASTER FILE (Easy → Difficult ORDER)
 // ===============================================================
 //
-// 🧠 LEARNING PROGRESSION
+// 🧠 LEARNING PROGRESSION (SPECIFIC AS PER INPUT & OUTPUT)
 // ---------------------------------------------------------------
-// 🟨 CASE 1a → Brute Force (Return Index Pair)
-// 🟨 CASE 1b → Brute Force (Return Number Pair)
-// 🟥 CASE 2 → HashMap (Unsorted + Return Indices)
-// 🟩 CASE 3 → HashSet (Unsorted + Return Numbers)
-// 🟩 CASE 3b → Sort + Two Pointer (Unsorted + Return Numbers)
-// 🟩 CASE 3c → Sort + Two Pointer (Unsorted + Return Indices)
-// 🟦 CASE 4 → Two Pointer (Sorted + Return Indices)
-// 🟪 CASE 5 → Two Pointer (Sorted + Return Numbers)
 //
-// ===============================================================
-// 💡 QUICK RECALL CHEATSHEET
-// ---------------------------------------------------------------
-// 🟨 Brute Force → Try all pairs (O(n²))
-// 🟥 HashMap → Unsorted, find complement using num→index (O(n))
-// 🟩 HashSet → Unsorted, find complement using Set (O(n))
-// 🟩 Sort + Two Pointer → Unsorted, but numbers matter or map back indices (O(n log n))
-// 🟦 Two Pointer → Sorted, move inward to find indices (O(n))
-// 🟪 Two Pointer → Sorted, move inward to return numbers (O(n))
+// 🟨 CASE 1a → Brute Force
+//    Input  : Sorted ❌ required | Unsorted ❌ required (works on BOTH)
+//    Output : INDICES
+//
+// 🟨 CASE 1b → Brute Force
+//    Input  : Sorted ❌ required | Unsorted ❌ required (works on BOTH)
+//    Output : NUMBERS
+//
+// 🟥 CASE 2 → HashMap
+//    Input  : Unsorted ✅ required
+//    Output : INDICES
+//
+// 🟩 CASE 3 → HashSet
+//    Input  : Unsorted ✅ required
+//    Output : NUMBERS
+//
+// 🟩 CASE 3b → Sort + Two Pointer
+//    Input  : Unsorted (internally SORTED)
+//    Output : NUMBERS
+//
+// 🟩 CASE 3c → Sort + Two Pointer + Mapping
+//    Input  : Unsorted (internally SORTED)
+//    Output : INDICES
+//
+// 🟦 CASE 4 → Two Pointer
+//    Input  : Sorted ✅ required
+//    Output : INDICES
+//
+// 🟪 CASE 5 → Two Pointer
+//    Input  : Sorted ✅ required
+//    Output : NUMBERS
+//
 // ===============================================================
 
 
-// 🟨 CASE 1a — BRUTE FORCE (Return Index Pair)
+// 🟨 CASE 1a — BRUTE FORCE (Return Indices)
 // ---------------------------------------------------------------
-// Pattern: Comparison / Nested Loop
-// Works for sorted or unsorted arrays.
+// Input  : Sorted OR Unsorted
+// Input  : nums = [7, 11, 2, 15], target = 9
+// Output : [0, 2] → indices (7 + 2)
 //
-// Example Input:
-//   nums = [7, 11, 2, 15], target = 9
-//   Output → [0, 2]
+// Input  : nums = [2, 7, 11, 15], target = 9
+// Output : [0, 1] → indices (2 + 7)
+//
+// Time   : O(n²)
+// Space  : O(1)
 List<int> twoSumBruteForceIndices(List<int> nums, int target) {
   for (int i = 0; i < nums.length; i++) {
     for (int j = i + 1; j < nums.length; j++) {
@@ -45,14 +63,17 @@ List<int> twoSumBruteForceIndices(List<int> nums, int target) {
 }
 
 
-// 🟨 CASE 1b — BRUTE FORCE (Return Number Pair)
+// 🟨 CASE 1b — BRUTE FORCE (Return Numbers)
 // ---------------------------------------------------------------
-// Pattern: Comparison / Nested Loop
-// Same logic, but returns the actual numbers.
+// Input  : Sorted OR Unsorted
+// Input  : nums = [7, 11, 2, 15], target = 9
+// Output : [7, 2] → numbers
 //
-// Example Input:
-//   nums = [7, 11, 2, 15], target = 9
-//   Output → [7, 2]
+// Input  : nums = [2, 7, 11, 15], target = 9
+// Output : [2, 7] → numbers
+//
+// Time   : O(n²)
+// Space  : O(1)
 List<int> twoSumBruteForceNumbers(List<int> nums, int target) {
   for (int i = 0; i < nums.length; i++) {
     for (int j = i + 1; j < nums.length; j++) {
@@ -65,50 +86,42 @@ List<int> twoSumBruteForceNumbers(List<int> nums, int target) {
 }
 
 
-// 🟥 CASE 2 — UNSORTED ARRAY → RETURN INDICES
+// 🟥 CASE 2 — HASHMAP (Return Indices)
 // ---------------------------------------------------------------
-// Pattern: Hashing (Map) //SAPCE ISSUE
-// Store num→index, check if complement exists
+// Input  : Unsorted ONLY
+// Input  : nums = [7, 11, 2, 15], target = 9
+// Output : [0, 2] → indices
 //
-// Example Input:
-//   nums = [7, 11, 2, 15], target = 9
-//   Output → [0, 2]
+// Time   : O(n)
+// Space  : O(n)
 List<int> twoSumUnsortedReturnIndices(List<int> nums, int target) {
-  // Step 1️⃣: Create an empty map (value → index)
   Map<int, int> map = {};
 
-  // Step 2️⃣: Loop through each element
   for (int i = 0; i < nums.length; i++) {
-    int complement = target - nums[i];  // find what number we need
-
-    // Step 3️⃣: Check if we already have the needed number
+    int complement = target - nums[i];
     if (map.containsKey(complement)) {
-      return [map[complement]!, i];  // return both indices// exclamation mark in dart ! => I am usre that value is not null, if null then it will give an error at runtime
+      return [map[complement]!, i];
     }
-
-    // Step 4️⃣: Otherwise, remember current number
     map[nums[i]] = i;
   }
-
-  // Step 5️⃣: If no pair found
   return [];
 }
 
 
-// 🟩 CASE 3 — UNSORTED ARRAY → RETURN NUMBERS
+// 🟩 CASE 3 — HASHSET (Return Numbers)
 // ---------------------------------------------------------------
-// Pattern: Hashing (Set)
-// Return number pair (not indices)
+// Input  : Unsorted ONLY
+// Input  : nums = [7, 11, 2, 15], target = 9
+// Output : [7, 2] → numbers
 //
-// Example Input:
-//   nums = [7, 11, 2, 15], target = 9
-//   Output → [7, 2]
+// Time   : O(n)
+// Space  : O(n)
 List<int> twoSumUnsortedReturnNumbersSet(List<int> nums, int target) {
   Set<int> seen = {};
   for (int num in nums) {
     int complement = target - num;
     if (seen.contains(complement)) {
-      return [complement, num]; // ✅ return numbers
+      return [complement, num];
     }
     seen.add(num);
   }
@@ -116,19 +129,19 @@ List<int> twoSumUnsortedReturnNumbersSet(List<int> nums, int target) {
 }
 
 
-// 🟩 CASE 3b — UNSORTED ARRAY → RETURN NUMBERS (Sort + Two Pointer)
+// 🟩 CASE 3b — SORT + TWO POINTER (Return Numbers)
 // ---------------------------------------------------------------
-// Pattern: Hybrid → Sorting + Two Pointer
-// Use this only when returning numbers (not indices).
-// Sorting changes element order, so original indices are lost.
+// Input  : Unsorted
+// Input  : nums = [7, 11, 2, 15], target = 9
+// Sorted : [2, 7, 11, 15]
+// Output : [2, 7] → numbers
 //
-// Example Input:
-//   nums = [7, 11, 2, 15], target = 9
-//   After sorting → [2, 7, 11, 15]
-//   Output → [2, 7]
+// Time   : O(n log n)
+// Space  : O(1)
 List<int> twoSumUnsortedReturnNumbersTwoPointer(List<int> nums, int target) {
-  nums.sort(); // Sorting is fine if returning only numbers
+  nums.sort();
   int left = 0, right = nums.length - 1;
+
   while (left < right) {
     int sum = nums[left] + nums[right];
     if (sum == target) return [nums[left], nums[right]];
@@ -142,28 +155,30 @@ List<int> twoSumUnsortedReturnNumbersTwoPointer(List<int> nums, int target) {
 }
 
 
-// 🟩 CASE 3c — UNSORTED ARRAY → RETURN INDICES (Sort + Two Pointer)
+// 🟩 CASE 3c — SORT + TWO POINTER + INDEX MAPPING
 // ---------------------------------------------------------------
-// Pattern: Hybrid → Sorting + Index Mapping + Two Pointer
-// Works for unsorted arrays while preserving original indices.
+// Input  : Unsorted
+// Input  : nums = [7, 11, 2, 15], target = 9
+// Mapped : [(2,2), (7,0), (11,1), (15,3)]
+// Output : [0, 2] → original indices
 //
-// Example Input:
-//   nums = [7, 11, 2, 15], target = 9
-//   After sorting with indices → [(2,2), (7,0), (11,1), (15,3)]
-//   Output → [0, 2]
+// Time   : O(n log n)
+// Space  : O(n)
 List<int> twoSumUnsortedReturnIndicesTwoPointer(List<int> nums, int target) {
   List<MapEntry<int, int>> indexedNums = [];
+
   for (int i = 0; i < nums.length; i++) {
     indexedNums.add(MapEntry(nums[i], i));
   }
 
-  indexedNums.sort((a, b) => a.key.compareTo(b.key)); // sort by value
+  indexedNums.sort((a, b) => a.key.compareTo(b.key));
 
   int left = 0, right = indexedNums.length - 1;
+
   while (left < right) {
     int sum = indexedNums[left].key + indexedNums[right].key;
     if (sum == target) {
-      return [indexedNums[left].value, indexedNums[right].value]; // ✅ indices
+      return [indexedNums[left].value, indexedNums[right].value];
     }
     if (sum < target) {
       left++;
@@ -175,16 +190,17 @@ List<int> twoSumUnsortedReturnIndicesTwoPointer(List<int> nums, int target) {
 }
 
 
-// 🟦 CASE 4 — SORTED ARRAY → RETURN INDICES
+// 🟦 CASE 4 — TWO POINTER (Return Indices)
 // ---------------------------------------------------------------
-// Pattern: Two Pointer
-// Move inward to find matching pair
+// Input  : Sorted ONLY
+// Input  : nums = [2, 7, 11, 15], target = 9
+// Output : [0, 1] → indices
 //
-// Example Input:
-//   nums = [2, 7, 11, 15], target = 9
-//   Output → [0, 1]
+// Time   : O(n)
+// Space  : O(1)
 List<int> twoSumSortedReturnIndices(List<int> nums, int target) {
   int left = 0, right = nums.length - 1;
+
   while (left < right) {
     int sum = nums[left] + nums[right];
     if (sum == target) return [left, right];
@@ -198,16 +214,17 @@ List<int> twoSumSortedReturnIndices(List<int> nums, int target) {
 }
 
 
-// 🟪 CASE 5 — SORTED ARRAY → RETURN NUMBERS
+// 🟪 CASE 5 — TWO POINTER (Return Numbers)
 // ---------------------------------------------------------------
-// Pattern: Two Pointer
-// Same as above, but return the actual numbers
+// Input  : Sorted ONLY
+// Input  : nums = [2, 7, 11, 15], target = 9
+// Output : [2, 7] → numbers
 //
-// Example Input:
-//   nums = [2, 7, 11, 15], target = 9
-//   Output → [2, 7]
+// Time   : O(n)
+// Space  : O(1)
 List<int> twoSumSortedReturnNumbers(List<int> nums, int target) {
   int left = 0, right = nums.length - 1;
+
   while (left < right) {
     int sum = nums[left] + nums[right];
     if (sum == target) return [nums[left], nums[right]];
@@ -222,75 +239,19 @@ List<int> twoSumSortedReturnNumbers(List<int> nums, int target) {
 
 
 // ===============================================================
-// 🧪 TEST CASES
+// 🧪 TEST DRIVER
 // ===============================================================
 void main() {
   List<int> unsorted = [7, 11, 2, 15];
   List<int> sorted = [2, 7, 11, 15];
   int target = 9;
 
-  print('🟨 CASE 1a — Brute Force (Return Indices)');
-  print(twoSumBruteForceIndices(unsorted, target)); // [0, 2]
-
-  print('\n🟨 CASE 1b — Brute Force (Return Numbers)');
-  print(twoSumBruteForceNumbers(unsorted, target)); // [7, 2]
-
-  print('\n🟥 CASE 2 — Unsorted → Return Indices');
-  print(twoSumUnsortedReturnIndices(unsorted, target)); // [0, 2]
-
-  print('\n🟩 CASE 3 — Unsorted → Return Numbers (Set)');
-  print(twoSumUnsortedReturnNumbersSet(unsorted, target)); // [7, 2]
-
-  print('\n🟩 CASE 3b — Unsorted → Return Numbers (Sort + Two Pointer)');
-  print(twoSumUnsortedReturnNumbersTwoPointer([...unsorted], target)); // [2, 7]
-
-  print('\n🟩 CASE 3c — Unsorted → Return Indices (Sort + Two Pointer)');
-  print(twoSumUnsortedReturnIndicesTwoPointer([...unsorted], target)); // [0, 2]
-
-  print('\n🟦 CASE 4 — Sorted → Return Indices');
-  print(twoSumSortedReturnIndices(sorted, target)); // [0, 1]
-
-  print('\n🟪 CASE 5 — Sorted → Return Numbers');
-  print(twoSumSortedReturnNumbers(sorted, target)); // [2, 7]
+  print(twoSumBruteForceIndices(unsorted, target));
+  print(twoSumBruteForceNumbers(unsorted, target));
+  print(twoSumUnsortedReturnIndices(unsorted, target));
+  print(twoSumUnsortedReturnNumbersSet(unsorted, target));
+  print(twoSumUnsortedReturnNumbersTwoPointer([...unsorted], target));
+  print(twoSumUnsortedReturnIndicesTwoPointer([...unsorted], target));
+  print(twoSumSortedReturnIndices(sorted, target));
+  print(twoSumSortedReturnNumbers(sorted, target));
 }
-
-
-/*
-=================================================================
-🧠 INTERVIEW SUMMARY — TWO SUM (EASY → HARD)
-=================================================================
-
-| Level | Case | Array Type | Return | Pattern | Time | Space | Example |
-|--------|------|-------------|---------|----------|--------|--------|----------|
-| 🟨 1a | Any | Indices | Nested Loop | O(n²) | O(1) | [7,11,2,15],9→[0,2] |
-| 🟨 1b | Any | Numbers | Nested Loop | O(n²) | O(1) | [7,11,2,15],9→[7,2] |
-| 🟥 2 | Unsorted | Indices | HashMap | O(n) | O(n) | [7,11,2,15],9→[0,2] |
-| 🟩 3 | Unsorted | Numbers | HashSet | O(n) | O(n) | [7,11,2,15],9→[7,2] |
-| 🟩 3b | Unsorted | Numbers | Sort+TwoPtr | O(n log n) | O(1) | [7,11,2,15],9→[2,7] |
-| 🟩 3c | Unsorted | Indices | Sort+TwoPtr+Mapping | O(n log n) | O(n) | [7,11,2,15],9→[0,2] |
-| 🟦 4 | Sorted | Indices | Two Pointer | O(n) | O(1) | [2,7,11,15],9→[0,1] |
-| 🟪 5 | Sorted | Numbers | Two Pointer | O(n) | O(1) | [2,7,11,15],9→[2,7] |
-
-=================================================================
-🧩 EDGE CASES
-=================================================================
-| Case                    | Input                  | Output        | Approach |
-|--------------------------|------------------------|----------------|------------|
-| Normal Unsorted          | [7,11,2,15], 9         | [0,2]          | Hashing   |
-| Sorted Array             | [2,7,11,15], 9         | [0,1]/[2,7]    | TwoPtr    |
-| No Pair Found            | [1,2,3,4], 10          | []             | All       |
-| Negative Numbers         | [-2,7,4,-3,1], 4       | [-3,7]         | Hashing   |
-| All Same Numbers         | [5,5,5,5], 10          | [0,1]/[5,5]    | All       |
-| Empty List               | [], 5                  | []             | All       |
-| One Element              | [5], 5                 | []             | All       |
-| Duplicates Present       | [3,3,2,4], 6           | [0,1]/[3,3]    | All       |
-
-=================================================================
-💬 INTERVIEW TIP
-=================================================================
-“If the array is unsorted and I need indices → use HashMap (num→index).
-If it’s unsorted but only numbers matter → use HashSet or sort + two pointers.
-If the array is unsorted but indices are required → use sort + index mapping.
-If the array is sorted → always prefer the Two Pointer technique for O(n).”
-=================================================================
-*/
