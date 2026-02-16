@@ -9,34 +9,8 @@
 // Output: 5
 
 void main() {
-  // ---------------------------------------------------------
-  // 1️⃣ Create list of 0 to 9
-  // ---------------------------------------------------------
   List<int> numbers = List.generate(10, (index) => index);
   print("List: $numbers\n");
 
-  // ---------------------------------------------------------
-  // 2️⃣ Print value at index 5 (direct indexing)
-  // ---------------------------------------------------------
   print("Value at index 5: ${numbers[5]}");
-
-  // ---------------------------------------------------------
-  // 3️⃣ Using elementAt()
-  // ---------------------------------------------------------
-  print("Using elementAt(5): ${numbers.elementAt(5)}");
-
-  // ---------------------------------------------------------
-  // 4️⃣ Store in variable then print
-  // ---------------------------------------------------------
-  int fifthValue = numbers[5];
-  print("Stored value: $fifthValue");
-
-  // ---------------------------------------------------------
-  // 5️⃣ Safety check for out-of-range
-  // ---------------------------------------------------------
-  if (numbers.length > 5) {
-    print("Safe Access: ${numbers[5]}");
-  } else {
-    print("Index 5 not available");
-  }
 }

@@ -11,7 +11,7 @@
 void main() {
   List<int> nums = [0, 1, 0, 3, 12];
 
-  print("Move Zeros Left : ${moveZerosLeft(nums)}");
+  //print("Move Zeros Left : ${moveZerosLeft(nums)}");
   print("Move Zeros Right: ${moveZerosRight(nums)}");
 }
 
@@ -46,28 +46,28 @@ List<int> moveZerosRight(List<int> nums) {
 // Move all zeros to LEFT
 // Time Complexity: O(n)
 // --------------------------------------------------------------
-List<int> moveZerosLeft(List<int> nums) {
-  List<int> nonZero = [];
-  int zeroCount = 0;
+// List<int> moveZerosLeft(List<int> nums) {
+//   List<int> nonZero = [];
+//   int zeroCount = 0;
 
-  for (int n in nums) {
-    if (n == 0) {
-      zeroCount++;
-    } else {
-      nonZero.add(n);
-    }
-  }
+//   for (int n in nums) {
+//     if (n == 0) {
+//       zeroCount++;
+//     } else {
+//       nonZero.add(n);
+//     }
+//   }
 
-  // Create result: zeros first + non-zero
-  List<int> result = [];
+//   // Create result: zeros first + non-zero
+//   List<int> result = [];
 
-  // Add zeros to front
-  for (int i = 0; i < zeroCount; i++) {
-    result.add(0);
-  }
+//   // Add zeros to front
+//   for (int i = 0; i < zeroCount; i++) {
+//     result.add(0);
+//   }
 
-  // Add non-zero values
-  result.addAll(nonZero);
+//   // Add non-zero values
+//   result.addAll(nonZero);
 
-  return result;
-}
+//   return result;
+// }

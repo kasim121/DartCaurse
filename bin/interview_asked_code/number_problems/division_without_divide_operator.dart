@@ -87,7 +87,7 @@ int divideOptimized(int dividend, int divisor) {
     int multiple = 1;
 
     // Keep doubling value until it exceeds dividend
-    // Example (20,4):
+    // Example (20,4):    
     // value=4  → 8  → 16
     // multiple=1 → 2 → 4
     while ((value << 1) <= a) {

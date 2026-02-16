@@ -52,19 +52,59 @@ int? secondMaxBruteForce(List<int> nums) {
 // Space Complexity:   O(1)
 // --------------------------------------------------------------
 int? secondMaxOptimized(List<int> nums) {
+  // nums = [5,1,4,2,3]
   if (nums.length < 2) return null;
 
-  int? firstMax;
-  int? secondMax;
+  int? firstMax;   // null
+  int? secondMax;  // null
 
   for (int num in nums) {
+
+    // num = 5
+    // firstMax == null → true
+    // true || (not evaluated) → true
     if (firstMax == null || num > firstMax!) {
-      secondMax = firstMax;
-      firstMax = num;
-    } else if (num != firstMax && (secondMax == null || num > secondMax!)) {
-      secondMax = num;
+      secondMax = firstMax; // null
+      firstMax = num;       // 5
     }
+    // state: firstMax=5, secondMax=null
+
+    // num = 1
+    // firstMax == null → false
+    // 1 > 5 → false
+    // false || false → false
+    else if (num != firstMax && (secondMax == null || num > secondMax!)) {
+      secondMax = num; // 1
+    }
+    // state: firstMax=5, secondMax=1
+
+    // num = 4
+    // firstMax == null → false
+    // 4 > 5 → false
+    // false || false → false
+    // else if:
+    // 4 != 5 → true
+    // 4 > 1 → true
+    // executes
+    // secondMax=4
+    // state: firstMax=5, secondMax=4
+
+    // num = 2
+    // firstMax == null → false
+    // 2 > 5 → false
+    // false || false → false
+    // else if:
+    // 2 > 4 → false
+    // no change
+
+    // num = 3
+    // firstMax == null → false
+    // 3 > 5 → false
+    // false || false → false
+    // else if:
+    // 3 > 4 → false
+    // no change
   }
 
-  return secondMax;
+  return secondMax; // 4
 }

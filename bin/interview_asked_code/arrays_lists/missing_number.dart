@@ -10,8 +10,10 @@
 void main() {
   List<int> nums = [1, 2, 4, 5];
 
-  print("Brute Force Missing: ${missingBruteForce(nums, 5)}");
-  print("Optimized Missing:  ${missingOptimized(nums, 5)}");
+  int n = 5; // total numbers expected (1 to n)
+
+  print("Brute Force Missing: ${missingBruteForce(nums, n)}");
+  print("Optimized Missing:  ${missingOptimized(nums, n)}");
 }
 
 // --------------------------------------------------------------
@@ -20,18 +22,23 @@ void main() {
 // Time Complexity: O(n²)
 // --------------------------------------------------------------
 int? missingBruteForce(List<int> nums, int n) {
+  // Outer loop starts: i will go from 1 to 5
   for (int i = 1; i <= n; i++) {
     bool found = false;
 
     for (int j = 0; j < nums.length; j++) {
       if (nums[j] == i) {
         found = true;
+
         break;
       }
     }
 
-    if (!found) return i;
+    if (found == false) {
+      return i;
+    }
   }
+
   return null;
 }
 
