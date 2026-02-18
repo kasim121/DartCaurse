@@ -3,18 +3,22 @@
  types without modifying their original source code.
 */
 
-extension StringExtension on String {
-  String capitalFirstLetter() {
-    if (isEmpty) return this;
-    return '${this[0].toUpperCase()}${substring(1)}';
+extension StringExt on String {
+  String cap() {
+    return this[0].toUpperCase() + substring(1);
   }
 }
 
 void main() {
-  String string = "kasim";
-  print(string.capitalFirstLetter());
+  print("kasim".cap());
 }
 
+
 /* O/P
+"k" → "K"
+"asim" stays same
+
+
 Kasim
+
 */

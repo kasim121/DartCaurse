@@ -86,48 +86,85 @@ bool isBalancedBruteForce(String s) {
 // stack empty → balanced
 // ======================================================================
 bool isBalancedOptimized(String s) {
+  // stack will store opening brackets
   List<String> stack = [];
 
+  // map of closing → opening brackets
   Map<String, String> pairs = {
     ')': '(',
     ']': '[',
     '}': '{',
   };
 
+  // s = "{[()()]}"
+  // index: 0 1 2 3 4 5 6
+  // char : { [ ( ) ( ) }
+
   for (int i = 0; i < s.length; i++) {
     String ch = s[i];
 
-    // Opening brackets — push
+    // i = 0, ch = '{'
     if (ch == '(' || ch == '[' || ch == '{') {
       stack.add(ch);
-
-      // TRACE:
-      // print("Push $ch → stack: $stack");
+      // stack = ['{']
     }
 
-    // Closing brackets — must match last pushed
+    // i = 1, ch = '['
     else if (pairs.containsKey(ch)) {
+      // not executed ( '[' is opening )
+    }
+    // opening bracket handled above
+    // stack = ['{','[']
 
-      // Case 1: stack empty → invalid
-      // print("Closing $ch but stack empty → false");
-      if (stack.isEmpty) return false;
+    // i = 2, ch = '('
+    if (ch == '(' || ch == '[' || ch == '{') {
+      stack.add(ch);
+      // stack = ['{','[','(']
+    }
 
-      // Case 2: top of stack mismatch
-      // Example:
-      // stack = ['['], ch = ')'
-      // pairs[')'] = '(' ≠ '[' → false
-      if (stack.last != pairs[ch]) {
-        return false;
-      }
-
-      // Match → pop
+    // i = 3, ch = ')'
+    else if (pairs.containsKey(ch)) {
+      // stack is NOT empty → OK
+      // pairs[')'] = '('
+      // stack.last = '(' → MATCH
       stack.removeLast();
+      // stack = ['{','[']
+    }
 
-      // TRACE:
-      // print("Matched $ch → pop → stack: $stack");
+    // i = 4, ch = '('
+    if (ch == '(' || ch == '[' || ch == '{') {
+      stack.add(ch);
+      // stack = ['{','[','(']
+    }
+
+    // i = 5, ch = ')'
+    else if (pairs.containsKey(ch)) {
+      // pairs[')'] = '('
+      // stack.last = '(' → MATCH
+      stack.removeLast();
+      // stack = ['{','[']
+    }
+
+    // i = 6, ch = ']'
+    else if (pairs.containsKey(ch)) {
+      // pairs[']'] = '['
+      // stack.last = '[' → MATCH
+      stack.removeLast();
+      // stack = ['{']
+    }
+
+    // i = 7, ch = '}'
+    else if (pairs.containsKey(ch)) {
+      // pairs['}'] = '{'
+      // stack.last = '{' → MATCH
+      stack.removeLast();
+      // stack = []
     }
   }
 
-  // Balanced only if stack empty
-  return stack.isEmpty;
+  // After loop:
+  // stack = []
+  // empty stack means all brackets matched correctly
+  return stack.isEmpty; // true
 }
+
