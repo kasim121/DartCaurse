@@ -1,8 +1,9 @@
 class Counter {
-  final int _count = 0;
+  int _count = 0;
+
   set setCounterIncrement(int num) {
     if (num > 0) {
-      num = _count;
+      _count = num;
     } else {
       print("error");
     }

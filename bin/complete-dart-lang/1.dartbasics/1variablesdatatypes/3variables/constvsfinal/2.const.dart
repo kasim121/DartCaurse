@@ -1,29 +1,49 @@
 /*
-const = Already know it and it will never change (it’s fixed even before the program starts).
-final = Pick something once it’s needed (you decide at runtime, but once set, it’s fixed).
+CONST IN DART
 
+Definition:
+`const` means the variable value is fixed and known
+at compile time (before the program runs).
 */
-import 'dart:convert';
-import 'dart:ui';
 
-void main() {
-  const appThemeColor = Color(0xFF42A5F5); // Fixed theme color
+/*
+WITHOUT CONST (Problem)
+Value can change accidentally.
+*/
 
-  void changeTheme() {
-    print("Changing theme to $appThemeColor");
-  }
-//Why const: The theme color is known before the app runs (at compile-time), and it will never change, so it makes sense to use const.
+void withoutConst() {
+  double pi = 3.14;
 
-  // fetchUserData();
+  print(pi);
+
+  pi = 3.15;
+
+  print(pi);
 }
 
-// void fetchUserData() {
-//   const String apiResponse =
-//       '{"name": "John", "age": 30}'; // API response (dynamic data)
+/*
+WITH CONST (Solution)
+The value is fixed and cannot change.
+*/
 
-//   // The value of apiResponse can change based on the API call and user, so it's set as final
-//   const user = json.decode(
-//       apiResponse); // Error: Const variables must be compile-time constants
+void withConst() {
+  const pi = 3.14;
 
-//   print("User Name: ${user['name']}");
-// }
+  print(pi);
+
+  // pi = 3.15; ❌ Error: const variable cannot change
+}
+
+void constAssignmentRule() {
+  // const String name; ❌ Error: const variables must be initialized
+
+  const String name = "Kasim";
+
+  print(name);
+}
+
+void main() {
+  withoutConst();
+  withConst();
+  constAssignmentRule();
+}

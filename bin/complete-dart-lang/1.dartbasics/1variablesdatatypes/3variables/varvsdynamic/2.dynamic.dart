@@ -1,23 +1,48 @@
+/*
+DYNAMIC IN DART
+
+Definition:
+`dynamic` allows a variable to change its type at runtime.
+
+The variable can store any type of value.
+*/
+
+
+/*
+WITHOUT DYNAMIC
+Variable type cannot change.
+*/
+
+void withoutDynamic() {
+  String value = "Kasim";
+
+  print(value);
+
+  // value = 10; ❌ Error: type cannot change
+}
+
+
+/*
+WITH DYNAMIC
+The variable type can change.
+*/
+
+void withDynamic() {
+  dynamic value = "Kasim";
+
+  print(value);
+
+  value = 10; // allowed
+
+  print(value);
+
+  value = true; // allowed
+
+  print(value);
+}
+
+
 void main() {
-  //Special Data Types
-//dynamic: Represents a type that can be any type at runtime. Dart infers the type dynamically.
-
-// Declaring a dynamic variable
-  // ignore: unused_local_variable
-  dynamic dynamicVar;
-
-// Assigning different types to dynamic variable
-  dynamicVar = 42;
-  dynamicVar = 'Hello';
-  dynamicVar = true;
-
-// Using dynamic in function parameters and return types
-  // ignore: unused_element
-  dynamic add(dynamic a, dynamic b) {
-    return a + b;
-  }
-
-// Dynamic list
-  // ignore: unused_local_variable
-  dynamic dynamicList = [1, 'two', true];
+  withoutDynamic();
+  withDynamic();
 }

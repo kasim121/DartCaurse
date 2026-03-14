@@ -1,8 +1,8 @@
 /*
 
 Encapsulation:
-Encapsulation is about bundling the data (variables) and methods (functions) that 
-operate on the data into a single unit (class), while controlling access to the data.
+Encapsulation is the process of wrapping data and methods into a single class and restricting direct access to the data.
+
 It hides the internal state of an object and only exposes a controlled interface (getters and setters) 
 to access or modify that state.
 Encapsulation allows for data hiding.

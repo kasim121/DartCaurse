@@ -1,10 +1,12 @@
 /*
 
-In Dart, an anonymous method (also known as a lambda function or arrow function) is a function that does not have a name.
-It can be assigned to a variable, passed as an argument, or returned from another function.
-This is particularly useful for creating short, inline functions.
+An anonymous function is a function without a name.
+
 */
 void main() {
+
+
+  
   greet(); // Call the anonymous function
 // Anonymous Functions
   // var list = ['Apple', 'Banana', 'Cherry'];

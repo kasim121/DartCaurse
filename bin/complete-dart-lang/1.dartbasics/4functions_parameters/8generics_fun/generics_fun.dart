@@ -1,3 +1,6 @@
+//Generic means writing code that can work with different data types.
+//A generic function is a function that works with multiple data types using a type parameter.
+
 T add<T extends num>(T a, T b) {
   return (a + b) as T;
 }

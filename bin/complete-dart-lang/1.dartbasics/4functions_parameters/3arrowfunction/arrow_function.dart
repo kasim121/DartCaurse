@@ -1,5 +1,5 @@
 // Arrow Functions (Fat Arrow Functions):
-// These are concise syntax for writing one-line functions.
+// The fat arrow is a short syntax used to write a function with a single expression.
 void main() {
   // ignore: prefer_function_declarations_over_variables
   var greet = () => print('Hello, world!');
