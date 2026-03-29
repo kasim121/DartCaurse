@@ -1,43 +1,81 @@
-// bool isPalindrome(int number) {
-//   if (number < 0) return false; // Negative numbers are not palindromes
+// File: palindrome_number_interview.dart
 
-//   int originalNumber = number;
-//   int reversedNumber = 0;
+// PATTERN:
+// 1. Brute Force → String
+// 2. Better → Reverse full number
+// 3. Optimal → Reverse HALF ⭐
 
-//   while (number > 0) {
-//     int digit = number % 10;
-//     reversedNumber = reversedNumber * 10 + digit;
-//     number ~/= 10; // Integer division to remove the last digit
-//   }
-
-//   return originalNumber == reversedNumber;
-// }
-
-// void main() {
-//   int num1 = 12321;
-//   int num2 = 12345;
-
-//   print("$num1 is${isPalindrome(num1) ? '' : ' not'} a palindrome.");
-//   print("$num2 is${isPalindrome(num2) ? '' : ' not'} a palindrome.");
-// }
+// PROBLEM:
+// Check if a number is palindrome.
+//
+// Example:
+// 121 → true
+// 123 → false
 
 void main() {
-  int number = 12345;
+  List<int> tests = [121, 123, 1221, 10, -121];
 
-  palindromeOrNot(number);
+  for (int num in tests) {
+    print("Number: $num");
+    print("Brute   → ${isPalindromeBrute(num)}");
+    print("Better  → ${isPalindromeBetter(num)}");
+    print("Optimal → ${isPalindromeOptimal(num)}");
+    print("---------------------------");
+  }
 }
 
-void palindromeOrNot(int number) {
-  int reversedNumber = 0;
-  int temp = number;
-  while (number > 0) {
-    reversedNumber = reversedNumber * 10 + number % 10;
-    number ~/= 10;
+// ============================================================
+// 1️⃣ BRUTE FORCE (STRING)
+// Time: O(d)
+// ============================================================
+
+bool isPalindromeBrute(int n) {
+  if (n < 0) return false;
+
+  String s = n.toString();
+  String rev = s.split("").reversed.join();
+
+  return s == rev;
+}
+
+
+// ============================================================
+// 2️⃣ BETTER (FULL REVERSE - YOUR APPROACH)
+// Time: O(d)
+// ============================================================
+
+bool isPalindromeBetter(int n) {
+  if (n < 0) return false;
+
+  int original = n;
+  int reversed = 0;
+
+  while (n > 0) {
+    reversed = reversed * 10 + (n % 10);
+    n ~/= 10;
   }
 
-  if (temp == reversedNumber) {
-    print("palindrom");
-  } else {
-    print("not palindrom");
+  return original == reversed;
+}
+
+
+// ============================================================
+// 3️⃣ OPTIMAL ⭐ (REVERSE HALF ONLY)
+// Time: O(d/2)
+// ============================================================
+
+bool isPalindromeOptimal(int n) {
+  // negative or ends with 0 (but not 0 itself)
+  if (n < 0 || (n % 10 == 0 && n != 0)) return false;
+
+  int reversedHalf = 0;
+
+  // build reversed half
+  while (n > reversedHalf) {
+    reversedHalf = reversedHalf * 10 + (n % 10);
+    n ~/= 10;
   }
+
+  // even digits OR odd digits case
+  return n == reversedHalf || n == reversedHalf ~/ 10;
 }

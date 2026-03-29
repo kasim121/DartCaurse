@@ -1,46 +1,75 @@
-/*
-🧾 Problem:
-Write a Dart program to calculate the factorial of a given number
-using both recursive and iterative methods.
+// File: factorial_interview.dart
 
-📥 Input:
-n = 5
+// PATTERN:
+// 1. Math (Iteration)
+// 2. Recursion (Alternative)
 
-📤 Output:
-Input: 5
-Recursive: 120
-Iterative: 120
-*/
+// PROBLEM:
+// Find factorial of a number.
+//
+// Example:
+// 5! = 5 × 4 × 3 × 2 × 1 = 120
 
-// 🔹 Recursive Method
-int factorialRecursive(int n) {
-  if (n == 0 || n == 1) {
-    return 1;
+void main() {
+  List<int> tests = [0, 1, 5, 7];
+
+  for (int n in tests) {
+    print("n = $n");
+    print("Iterative → ${factorialIterative(n)}");
+    print("Recursive → ${factorialRecursive(n)}");
+    print("---------------------------");
   }
-  return n * factorialRecursive(n - 1);
 }
 
-// 🔹 Iterative Method
+// ============================================================
+// 🎯 INTERVIEW FLOW
+// ============================================================
+
+// 1️⃣ Understanding:
+// "Factorial is product of all numbers from n to 1"
+
+// 2️⃣ Iterative:
+// "Use loop → O(n), safe"
+
+// 3️⃣ Recursive:
+// "Function calls itself → elegant but uses stack"
+
+
+// ============================================================
+// 1️⃣ ITERATIVE ⭐
+// Pattern: Math / Loop
+// Time: O(n)
+// Space: O(1)
+// ============================================================
+
 int factorialIterative(int n) {
+  if (n < 0) {
+    throw Exception("Negative numbers not allowed");
+  }
+
   int result = 1;
-  for (int i = 1; i <= n; i++) {
+
+  for (int i = 2; i <= n; i++) {
     result *= i;
   }
+
   return result;
 }
 
-void main() {
-  int n = 5; // ✅ Static input
 
+// ============================================================
+// 2️⃣ RECURSIVE
+// Pattern: Recursion
+// Time: O(n)
+// Space: O(n) (call stack)
+// ============================================================
+
+int factorialRecursive(int n) {
   if (n < 0) {
-    print("Factorial is not defined for negative numbers");
-    return;
+    throw Exception("Negative numbers not allowed");
   }
 
-  int rec = factorialRecursive(n);
-  int itr = factorialIterative(n);
+  if (n == 0 || n == 1) return 1;
 
-  print("Input: $n");
-  print("Recursive: $rec");
-  print("Iterative: $itr");
+  return n * factorialRecursive(n - 1);
 }
