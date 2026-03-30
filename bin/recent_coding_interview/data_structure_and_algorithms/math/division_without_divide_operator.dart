@@ -1,58 +1,115 @@
-// File: division_without_operator_interview.dart
+// FILE: complete_bitwise_and_division_guide.dart
 
-// PATTERN:
-// 1. Simulation (Repeated Subtraction)
-// 2. Math + Bit Manipulation (Doubling using Shift) ⭐
-
-// PROBLEM:
-// Perform integer division without using /, %, ~/
+// ======================================================
+// 🧾 MASTER FILE: SHIFT OPERATORS + DIVISION PROBLEM
+// ======================================================
 //
-// Example:
-// 20 / 4 → 5
-// 15 / 2 → 7
+// This file covers:
+// 1. Comparison operators (<, >)
+// 2. Bitwise shift operators (<<, >>)
+// 3. Binary understanding
+// 4. abs() concept
+// 5. Divide Two Integers (Brute Force)
+// 6. Divide Two Integers (Optimized using <<)
+//
+// ======================================================
 
 void main() {
-  List<List<int>> tests = [
-    [20, 4],
-    [15, 2],
-    [-20, 4],
-    [20, -4],
-    [-20, -4],
-  ];
 
-  for (var t in tests) {
-    int a = t[0], b = t[1];
+  // ======================================================
+  // 1️⃣ COMPARISON OPERATORS
+  // ======================================================
+  int a = 5, b = 10;
 
-    print("Input: $a / $b");
-    print("Brute Force → ${divideBruteForce(a, b)}");
-    print("Optimized   → ${divideOptimized(a, b)}");
-    print("-------------------------------");
+  print(a < b); // true
+  print(a > b); // false
+
+
+  // ======================================================
+  // 2️⃣ LEFT SHIFT (<<)
+  // ======================================================
+  int x = 5;
+
+  print(x << 1); // 10
+  print(x << 2); // 20
+
+
+  // ======================================================
+  // 3️⃣ RIGHT SHIFT (>>)
+  // ======================================================
+  int y = 10;
+
+  print(y >> 1); // 5
+  print(y >> 2); // 2
+
+
+  // ======================================================
+  // 4️⃣ abs() CONCEPT
+  // ======================================================
+  print((-10).abs()); // 10
+  print((5).abs());   // 5
+
+
+  // ======================================================
+  // 🔴 NEW: BRUTE FORCE MANUAL TRACE (VERY IMPORTANT)
+  // ======================================================
+  //
+  // We simulate:
+  // 10 / 3
+  //
+  // Idea:
+  // Keep subtracting divisor until it becomes smaller
+
+  int dividend = 10;
+  int divisor = 3;
+
+  int temp = dividend;
+  int count = 0;
+
+  // 🔍 TRACE:
+  //
+  // temp = 10
+  //
+  // Iteration 1:
+  // 10 - 3 = 7 → count = 1
+  //
+  // Iteration 2:
+  // 7 - 3 = 4 → count = 2
+  //
+  // Iteration 3:
+  // 4 - 3 = 1 → count = 3
+  //
+  // Iteration 4:
+  // 1 < 3 → stop
+
+  while (temp >= divisor) {
+    temp -= divisor;
+    count++;
   }
+
+  print(count); // 3
+
+
+  // ======================================================
+  // 6️⃣ DIVISION - BRUTE FORCE (FUNCTION)
+  // ======================================================
+  print(divideBruteForce(10, 3)); // 3
+
+
+  // ======================================================
+  // 7️⃣ DIVISION - OPTIMIZED
+  // ======================================================
+  print(divideOptimized(10, 3)); // 3
 }
 
-// ============================================================
-// 🎯 INTERVIEW FLOW
-// ============================================================
 
-// 1️⃣ Understanding:
-// "We simulate division using subtraction"
-
-// 2️⃣ Brute Force:
-// "Repeated subtraction → O(n)"
-
-// 3️⃣ Optimal ⭐:
-// "Use doubling (bit shift) to reduce operations → O(log n)"
-
-
-// ============================================================
-// 1️⃣ BRUTE FORCE
-// Pattern: Simulation / Math
-// Time: O(n)
-// ============================================================
-
+// ======================================================
+// 🔹 BRUTE FORCE DIVISION
+// ======================================================
 int divideBruteForce(int dividend, int divisor) {
+
   if (divisor == 0) {
-    throw Exception("Division by zero");
+    throw ArgumentError("Divisor cannot be zero");
   }
 
   bool isNegative = (dividend < 0) ^ (divisor < 0);
@@ -71,15 +128,13 @@ int divideBruteForce(int dividend, int divisor) {
 }
 
 
-// ============================================================
-// 2️⃣ OPTIMIZED ⭐
-// Pattern: Bit Manipulation (Doubling)
-// Time: O(log n)
-// ============================================================
-
+// ======================================================
+// 🔹 OPTIMIZED DIVISION USING <<
+// ======================================================
 int divideOptimized(int dividend, int divisor) {
+
   if (divisor == 0) {
-    throw Exception("Division by zero");
+    throw ArgumentError("Divisor cannot be zero");
   }
 
   bool isNegative = (dividend < 0) ^ (divisor < 0);
@@ -90,16 +145,16 @@ int divideOptimized(int dividend, int divisor) {
   int quotient = 0;
 
   while (a >= b) {
-    int value = b;
+
+    int temp = b;
     int multiple = 1;
 
-    // double until limit
-    while ((value << 1) <= a) {
-      value <<= 1;
+    while (a >= (temp << 1)) {
+      temp <<= 1;
       multiple <<= 1;
     }
 
-    a -= value;
+    a -= temp;
     quotient += multiple;
   }
 
