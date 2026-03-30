@@ -1,4 +1,5 @@
 // File: fibonacci_interview_clean.dart
+// Note : Exponential growth + repeated work = failure
 
 // PATTERN:
 // 1. Brute Force → Recursion
