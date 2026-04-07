@@ -19,6 +19,7 @@ void main() {
 
   print("Input number: $n");
 
+  print("First digit              → ${getFirstDigit(n)}");
   print("Last digit              → ${getLastDigit(n)}");
   print("Remove last digit       → ${removeLastDigit(n)}");
   print("Digit count            → ${countDigits(n)}");
@@ -37,7 +38,12 @@ void main() {
 // 1️⃣ GET LAST DIGIT
 // Time: O(1)
 // ============================================================
-
+int firstDigit(int n){
+  while(n>=10){
+    n~/=10;
+  }
+  return n;
+}
 int getLastDigit(int n) {
   return n % 10;
 }
