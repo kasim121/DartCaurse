@@ -7,7 +7,8 @@ void main() {
   int a = 10, b = 20;
   int num = 12345;
 
-  print("Swap numbers (temp): ${swapNumbers(a, b)}");
+  print("Swap numbers (temp): ${swapUsingTemp(a, b)}");
+  print("Swap numbers (XOR): ${swapUsingXor(a, b)}");
   print("Swap digits (math): ${swapDigits(num)}");
 
   // ==============================
@@ -23,16 +24,16 @@ void main() {
 
 // ============================================================
 // 🎯 PATTERN:
-// Number → Math approach
-// String/Array → Two-pointer approach
+// Numbers → Math / direct swap
+// Strings/Arrays → Two-pointer
 // ============================================================
 
 
 // ============================================================
-// ✅ 1. Swap two numbers (TEMP VARIABLE)
+// ✅ 1. Swap using TEMP (RECOMMENDED)
 // ============================================================
 
-List<int> swapNumbers(int a, int b) {
+List<int> swapUsingTemp(int a, int b) {
   int temp = a;
   a = b;
   b = temp;
@@ -41,7 +42,27 @@ List<int> swapNumbers(int a, int b) {
 
 
 // ============================================================
-// ✅ 2. Swap first & last digit (MATH)
+// ✅ 2. Swap using XOR (DSA / Bit Manipulation)
+// ============================================================
+
+List<int> swapUsingXor(int a, int b) {
+  /*
+  XOR properties:
+  a ^ b ^ b = a
+  */
+
+  if (a != b) { // safety check (important)
+    a = a ^ b;
+    b = a ^ b;
+    a = a ^ b;
+  }
+
+  return [a, b];
+}
+
+
+// ============================================================
+// ✅ 3. Swap first & last digit (MATH)
 // ============================================================
 
 int swapDigits(int n) {
@@ -67,7 +88,7 @@ int swapDigits(int n) {
 
 
 // ============================================================
-// ✅ 3. Reverse string (TWO POINTER)
+// ✅ 4. Reverse string (TWO POINTER)
 // ============================================================
 
 String reverseString(String s) {
@@ -90,7 +111,7 @@ String reverseString(String s) {
 
 
 // ============================================================
-// ✅ 4. Swap first & last character
+// ✅ 5. Swap first & last character
 // ============================================================
 
 String swapFirstLast(String s) {
@@ -105,7 +126,7 @@ String swapFirstLast(String s) {
 
 
 // ============================================================
-// ✅ 5. Reverse array (TWO POINTER)
+// ✅ 6. Reverse array (TWO POINTER)
 // ============================================================
 
 List<int> reverseArray(List<int> arr) {
