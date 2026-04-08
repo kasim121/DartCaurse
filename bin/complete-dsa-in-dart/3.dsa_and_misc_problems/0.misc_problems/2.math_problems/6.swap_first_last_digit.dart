@@ -1,48 +1,56 @@
 import 'dart:math';
 
 void main() {
+  // ==============================
+  // NUMBER SWAPPING
+  // ==============================
   int a = 10, b = 20;
-  int n = 12345;
+  int num = 12345;
 
-  print("Swap using temp: ${swapUsingTemp(a, b)}");
-  print("Swap without temp: ${swapWithoutTemp(a, b)}");
-  print("Swap using XOR: ${swapUsingXor(a, b)}");
-  print("Swap using Dart list: ${swapUsingList(a, b)}");
-  print("Swap first & last digit: ${swapFirstLastDigit(n)}");
+  print("Swap numbers (temp): ${swapNumbers(a, b)}");
+  print("Swap digits (math): ${swapDigits(num)}");
+
+  // ==============================
+  // STRING / ARRAY SWAPPING
+  // ==============================
+  String str = "hello";
+  List<int> arr = [1, 2, 3, 4, 5];
+
+  print("Reverse string: ${reverseString(str)}");
+  print("Swap first & last char: ${swapFirstLast(str)}");
+  print("Reverse array: ${reverseArray(arr)}");
 }
 
-/// 1️⃣ Swap using temporary variable (BEST for production)
-List<int> swapUsingTemp(int a, int b) {
+// ============================================================
+// 🎯 PATTERN:
+// Number → Math approach
+// String/Array → Two-pointer approach
+// ============================================================
+
+
+// ============================================================
+// ✅ 1. Swap two numbers (TEMP VARIABLE)
+// ============================================================
+
+List<int> swapNumbers(int a, int b) {
   int temp = a;
   a = b;
   b = temp;
   return [a, b];
 }
 
-/// 2️⃣ Swap without temp (math-based)
-List<int> swapWithoutTemp(int a, int b) {
-  a = a + b;
-  b = a - b;
-  a = a - b;
-  return [a, b];
-}
 
-/// 3️⃣ Swap using XOR (DSA concept)
-List<int> swapUsingXor(int a, int b) {
-  a = a ^ b;
-  b = a ^ b;
-  a = a ^ b;
-  return [a, b];
-}
+// ============================================================
+// ✅ 2. Swap first & last digit (MATH)
+// ============================================================
 
-/// 4️⃣ Swap using Dart idiomatic approach
-List<int> swapUsingList(int a, int b) {
-  return [b, a];
-}
+int swapDigits(int n) {
+  /*
+  Example: 12345 → 52341
+  */
 
-/// 5️⃣ Swap first and last digit of a number
-int swapFirstLastDigit(int n) {
   int digits = n.toString().length;
+
   int last = n % 10;
 
   int first = n;
@@ -55,4 +63,63 @@ int swapFirstLastDigit(int n) {
   return last * pow(10, digits - 1).toInt()
       + middle * 10
       + first;
+}
+
+
+// ============================================================
+// ✅ 3. Reverse string (TWO POINTER)
+// ============================================================
+
+String reverseString(String s) {
+  List<String> arr = s.split('');
+
+  int left = 0;
+  int right = arr.length - 1;
+
+  while (left < right) {
+    String temp = arr[left];
+    arr[left] = arr[right];
+    arr[right] = temp;
+
+    left++;
+    right--;
+  }
+
+  return arr.join();
+}
+
+
+// ============================================================
+// ✅ 4. Swap first & last character
+// ============================================================
+
+String swapFirstLast(String s) {
+  List<String> arr = s.split('');
+
+  String temp = arr[0];
+  arr[0] = arr[arr.length - 1];
+  arr[arr.length - 1] = temp;
+
+  return arr.join();
+}
+
+
+// ============================================================
+// ✅ 5. Reverse array (TWO POINTER)
+// ============================================================
+
+List<int> reverseArray(List<int> arr) {
+  int left = 0;
+  int right = arr.length - 1;
+
+  while (left < right) {
+    int temp = arr[left];
+    arr[left] = arr[right];
+    arr[right] = temp;
+
+    left++;
+    right--;
+  }
+
+  return arr;
 }
