@@ -1,75 +1,89 @@
-// File: number_frequency_interview.dart
+/*
+===============================
+FREQUENCY COUNT (STRING & LIST)
+===============================
 
-// PATTERN:
-// 1. Brute Force (Nested Loop)
-// 2. Hashing (Map / Frequency Count) ⭐
+Problem:
+Count frequency of elements in:
+1. String
+2. List of numbers
 
-// PROBLEM:
-// Count frequency of numbers in a list.
-//
-// Example:
-// Input:  [1,2,2,3,3,3]
-// Output: {1:1, 2:2, 3:3}
+Approach:
+1. Brute Force → O(n²)
+2. Optimal (HashMap) → O(n)
+*/
 
 void main() {
-  List<int> nums = [1, 2, 2, 3, 3, 3, 5, 5, 8];
+  // ✅ String
+  print(bruteFreq("aba"));
+  print(findFreq("aba"));
 
-  print("Brute Force → ${numFreqBruteForce(nums)}");
-  print("Optimized   → ${numFreqOptimized(nums)}");
+  // ✅ List
+  print(findFreqNumBrute([1, 2, 2, 3, 3, 3, 4]));
+  print(findFreqNum([1, 2, 2, 3, 3, 3, 4]));
 }
 
-// ============================================================
-// 🎯 INTERVIEW FLOW (WHAT TO SAY)
-// ============================================================
+//////////////////////////////////////////////////
+// 🔴 BRUTE FORCE (O n²)
+//////////////////////////////////////////////////
 
-// 1️⃣ Understanding:
-// "We need to count how many times each number appears."
+Map<String, int> bruteFreq(String str) {
+  Map<String, int> map = {};
+  var chars = str.split('');
 
-// 2️⃣ Brute Force:
-// "For each element, count occurrences using nested loop → O(n²)"
-
-// 3️⃣ Optimal ⭐:
-// "Use HashMap to store frequency → O(n) time, O(n) space"
-
-
-// ============================================================
-// 1️⃣ BRUTE FORCE
-// Pattern: Nested Loop
-// Time: O(n²)
-// ============================================================
-
-Map<int, int> numFreqBruteForce(List<int> nums) {
-  Map<int, int> freq = {};
-
-  for (int i = 0; i < nums.length; i++) {
+  for (var i in chars) {
     int count = 0;
 
-    for (int j = 0; j < nums.length; j++) {
-      if (nums[i] == nums[j]) {
+    for (var j in chars) {
+      if (i == j) {
         count++;
       }
     }
 
-    freq[nums[i]] = count;
+    map[i] = count;
   }
 
-  return freq;
+  return map;
 }
 
+Map<int, int> findFreqNumBrute(List<int> list) {
+  Map<int, int> map = {};
 
-// ============================================================
-// 2️⃣ OPTIMIZED ⭐
-// Pattern: Hashing (Map / Frequency Count)
-// Time: O(n)
-// Space: O(n)
-// ============================================================
+  for (var i in list) {
+    int count = 0;
 
-Map<int, int> numFreqOptimized(List<int> nums) {
-  Map<int, int> freq = {};
+    for (var j in list) {
+      if (i == j) {
+        count++;
+      }
+    }
 
-  for (int num in nums) {
-    freq[num] = (freq[num] ?? 0) + 1;
+    map[i] = count;
   }
 
-  return freq;
+  return map;
+}
+
+//////////////////////////////////////////////////
+// 🟢 OPTIMAL (HASHMAP) → O(n)
+//////////////////////////////////////////////////
+
+Map<String, int> findFreq(String s) {
+  Map<String, int> map = {};
+
+  for (var ch in s.split('')) {
+    map[ch] = (map[ch] ?? 0) + 1;
+  }
+
+  return map;
+}
+
+Map<int, int> findFreqNum(List<int> list) {
+  Map<int, int> map = {};
+
+  for (var num in list) {
+    map[num] = (map[num] ?? 0) + 1;
+  }
+
+  return map;
 }

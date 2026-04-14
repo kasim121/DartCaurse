@@ -1,43 +1,48 @@
-// File: rotate_array_interview.dart
+// File: rotate_array_interview_final.dart
 
-// PATTERN:
-// 1. Brute Force (Simulation)
-// 2. Two Pointer (Reverse Technique) ⭐
+// INTERVIEW FLOW:
+// 1. Explain Brute Force
+// 2. Implement Optimal (Reverse Technique) ⭐
 
 // PROBLEM:
-// Rotate array by K steps (to the right)
-//
-// Example:
-// [1,2,3,4,5], k=2 → [4,5,1,2,3]
+// Rotate array by K steps (LEFT & RIGHT)
 
 void main() {
   List<int> nums = [1, 2, 3, 4, 5];
 
-  print("Brute Force: ${rotateBruteForce(nums, 2)}");
-  print("Optimized:   ${rotateOptimized(nums, 2)}");
+  // Brute (for understanding)
+  print("Brute Right:    ${rotateRightBrute(nums, 2)}");
+  // Output: [4, 5, 1, 2, 3]
+  // Explanation: last 2 elements (4,5) moved to front
+
+  print("Brute Left:     ${rotateLeftBrute(nums, 2)}");
+  // Output: [3, 4, 5, 1, 2]
+  // Explanation: first 2 elements (1,2) moved to end
+
+
+  // Optimal ⭐ (what interviewer expects)
+  print("Optimal Right:  ${rotateRightOptimal(nums, 2)}");
+  // Output: [4, 5, 1, 2, 3]
+  // Explanation:
+  // Step1: reverse whole → [5,4,3,2,1]
+  // Step2: reverse first k → [4,5,3,2,1]
+  // Step3: reverse rest → [4,5,1,2,3]
+
+  print("Optimal Left:   ${rotateLeftOptimal(nums, 2)}");
+  // Output: [3, 4, 5, 1, 2]
+  // Explanation:
+  // Step1: reverse first k → [2,1,3,4,5]
+  // Step2: reverse rest → [2,1,5,4,3]
+  // Step3: reverse whole → [3,4,5,1,2]
 }
 
 // ============================================================
-// 🎯 INTERVIEW FLOW (WHAT TO SAY)
-// ============================================================
-
-// 1️⃣ Understanding:
-// "We need to rotate the array to the right by k steps."
-
-// 2️⃣ Brute Force:
-// "Rotate one step at a time → O(n * k)"
-
-// 3️⃣ Optimal ⭐:
-// "Use reverse technique with two pointers → O(n) time, O(1) space"
-
-
-// ============================================================
 // 1️⃣ BRUTE FORCE
-// Pattern: Simulation
 // Time: O(n * k)
 // ============================================================
 
-List<int> rotateBruteForce(List<int> nums, int k) {
+// RIGHT ROTATION
+List<int> rotateRightBrute(List<int> nums, int k) {
   List<int> list = List.from(nums);
   int n = list.length;
 
@@ -45,20 +50,34 @@ List<int> rotateBruteForce(List<int> nums, int k) {
 
   for (int i = 0; i < k; i++) {
     int last = list.removeLast(); // take last
-    list.insert(0, last);         // insert at front
+    list.insert(0, last); // move to front
   }
 
   return list;
 }
 
+// LEFT ROTATION
+List<int> rotateLeftBrute(List<int> nums, int k) {
+  List<int> list = List.from(nums);
+  int n = list.length;
+
+  k = k % n;
+
+  for (int i = 0; i < k; i++) {
+    int first = list.removeAt(0); // take first
+    list.add(first); // move to end
+  }
+
+  return list;
+}
 
 // ============================================================
-// 2️⃣ OPTIMAL ⭐
-// Pattern: Two Pointer (Reverse Technique)
+// 2️⃣ OPTIMAL ⭐ (REVERSE TECHNIQUE)
 // Time: O(n), Space: O(1)
 // ============================================================
 
-List<int> rotateOptimized(List<int> nums, int k) {
+// RIGHT ROTATION
+List<int> rotateRightOptimal(List<int> nums, int k) {
   List<int> list = List.from(nums);
   int n = list.length;
 
@@ -66,19 +85,34 @@ List<int> rotateOptimized(List<int> nums, int k) {
 
   // Step 1: Reverse whole array
   reverse(list, 0, n - 1);
-  // [1,2,3,4,5] → [5,4,3,2,1]
 
   // Step 2: Reverse first k elements
   reverse(list, 0, k - 1);
-  // [5,4] → [4,5]
 
-  // Step 3: Reverse remaining
+  // Step 3: Reverse remaining elements
   reverse(list, k, n - 1);
-  // [3,2,1] → [1,2,3]
 
   return list;
 }
 
+// LEFT ROTATION
+List<int> rotateLeftOptimal(List<int> nums, int k) {
+  List<int> list = List.from(nums);
+  int n = list.length;
+
+  k = k % n;
+
+  // Step 1: Reverse first k elements
+  reverse(list, 0, k - 1);
+
+  // Step 2: Reverse remaining elements
+  reverse(list, k, n - 1);
+
+  // Step 3: Reverse whole array
+  reverse(list, 0, n - 1);
+
+  return list;
+}
 
 // ============================================================
 // HELPER: REVERSE (Two Pointer)
