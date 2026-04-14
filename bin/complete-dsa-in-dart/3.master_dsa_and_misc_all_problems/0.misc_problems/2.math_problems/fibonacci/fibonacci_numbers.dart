@@ -11,7 +11,13 @@
 //
 // Example:
 // F(5) = 5 → 0,1,1,2,3,5
+/*
 
+Prime	n <= 1 → false, n == 2 → true
+Factorial	n < 0 → invalid, n == 0/1 → 1
+Fibonacci	n < 0 → invalid, n == 0 → 0, n == 1 → 1
+
+*/
 void main() {
   int n = 7;
 
