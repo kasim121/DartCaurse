@@ -1,5 +1,138 @@
 // File: rotate_array_interview_final.dart
+// ============================================================
+// 🔥 ROTATION FUNDAMENTALS (READ THIS FIRST)
+// ============================================================
 
+// 1. ARRAY IS CIRCULAR (MOST IMPORTANT)
+// [1,2,3,4,5]
+//  0 1 2 3 4
+// Think like:
+// 0 → 1 → 2 → 3 → 4 → (back to 0)
+
+// When index goes beyond last → it wraps to start using %
+
+// Example:
+// (4 + 1) % 5 = 0
+// (4 + 2) % 5 = 1
+
+// ============================================================
+// 2. WHAT IS ROTATION ACTUALLY?
+// ============================================================
+
+// Rotation is NOT about moving values randomly
+// It is about shifting INDEX positions
+
+// For each element at index i:
+
+// RIGHT ROTATION:
+// newIndex = (i + k) % n
+// → move forward (right)
+
+// LEFT ROTATION:
+// newIndex = (i - k + n) % n
+// → move backward (left)
+
+// ============================================================
+// 3. WHY ELEMENT APPEARS ON "OTHER SIDE"
+// ============================================================
+
+// Example RIGHT ROTATION k=1:
+// [1,2,3,4,5]
+
+// 5 moves from index 4 → (4+1)%5 = 0
+
+// It looks like:
+// "5 moved to LEFT"
+
+// ❌ WRONG THINKING
+// ✔️ Actually it moved RIGHT and wrapped around
+
+// ============================================================
+// 4. BRUTE FORCE = SIMULATING THIS MOVEMENT
+// ============================================================
+
+// RIGHT ROTATION:
+// removeLast() + insert(0)
+// → manually shifting each element right
+
+// LEFT ROTATION:
+// removeAt(0) + add()
+// → manually shifting each element left
+
+// This is just step-by-step simulation of index movement
+
+// ============================================================
+// 5. OPTIMAL (REVERSE) = SMART REARRANGEMENT
+// ============================================================
+
+// Instead of shifting one by one,
+// we rearrange blocks using reverse
+
+// RIGHT ROTATION IDEA:
+// [1,2,3,4,5], k=2
+
+// Target:
+// [4,5,1,2,3]
+
+// Split into parts:
+// [1,2,3] | [4,5]
+
+// Bring second part to front
+
+// Reverse trick:
+// Step1: reverse whole → [5,4,3,2,1]
+// Step2: reverse first k → [4,5,3,2,1]
+// Step3: reverse rest → [4,5,1,2,3]
+
+// ============================================================
+// 6. KEY PATTERN (MUST REMEMBER)
+// ============================================================
+
+// RIGHT ROTATION:
+// last k elements → front
+
+// LEFT ROTATION:
+// first k elements → end
+
+// ============================================================
+// 7. IMPORTANT RELATION
+// ============================================================
+
+// Right k == Left (n - k)
+
+// Example:
+// Right 2 → [4,5,1,2,3]
+// Left  3 → [4,5,1,2,3]
+
+// ============================================================
+// 8. WHY k % n IS REQUIRED
+// ============================================================
+
+// Rotations repeat in cycles
+
+// Example:
+// n = 5, k = 7
+// 7 % 5 = 2
+
+// So rotating 7 times == rotating 2 times
+
+// ============================================================
+// 9. FINAL MENTAL MODEL (LOCK THIS)
+// ============================================================
+
+// ❌ Don’t think:
+// "element moved left/right visually"
+
+// ✔️ Think:
+// "index increased or decreased?"
+
+// RIGHT → +k
+// LEFT  → -k
+// wrap → % n
+
+// ============================================================
+// END OF FUNDAMENTALS
+// ============================================================
 // INTERVIEW FLOW:
 // 1. Explain Brute Force
 // 2. Implement Optimal (Reverse Technique) ⭐
