@@ -2,13 +2,12 @@
 
 // PROBLEM:
 // Find the missing number from 1 to N
-// Example: [1, 2, 4, 5], N = 5 → Output: 3
+// Example: [1, 2, 4, 5] → Output: 3
 
 void main() {
   List<int> nums = [1, 2, 4, 5];
-  int n = 5;
 
-  print("Missing Number: ${missingNumber(nums, n)}");
+  print("Missing Number: ${missingNumber(nums)}");
 }
 
 // ============================================================
@@ -18,33 +17,23 @@ void main() {
 // 1️⃣ Understanding:
 // "We are given numbers from 1 to N with one missing number."
 
-// 2️⃣ Brute Force (just idea):
-// "Check each number from 1 to N in array → O(n²)"
+// 2️⃣ Key Insight:
+// "Array size is N-1, so N = nums.length + 1"
 
-// 3️⃣ Better (optional):
-// "Use Set for O(1) lookup → O(n) time, O(n) space"
-
-// 4️⃣ Optimal (MAIN):
+// 3️⃣ Optimal Approach:
 // "Use sum formula n*(n+1)/2 and subtract array sum"
 
-// 5️⃣ Complexity:
-// Time: O(n)
-// Space: O(1)
-
-// 6️⃣ Bonus:
-// "We can also solve using XOR"
-
-
 // ============================================================
-// ✅ OPTIMAL SOLUTION (WRITE THIS IN INTERVIEW)
-// Pattern: Mathematical Formula
+// ✅ OPTIMAL SOLUTION (NO n PASSED)
 // ============================================================
 
-int missingNumber(List<int> nums, int n) {
+int missingNumber(List<int> nums) {
+  int n = nums.length + 1; // 🔥 derive N here
+
   // Step 1: Expected sum of 1..N
   int totalSum = n * (n + 1) ~/ 2;
 
-  // Step 2: Actual array sum
+  // Step 2: Actual sum
   int arrSum = 0;
   for (int num in nums) {
     arrSum += num;
@@ -54,20 +43,21 @@ int missingNumber(List<int> nums, int n) {
   return totalSum - arrSum;
 }
 
-
 // ============================================================
-// 🟡 OPTIONAL (ONLY IF ASKED)
-// XOR METHOD
-// Pattern: Bit Manipulation
+// 🟡 OPTIONAL: XOR METHOD
 // ============================================================
 
-int missingNumberXOR(List<int> nums, int n) {
+int missingNumberXOR(List<int> nums) {
+  int n = nums.length + 1;
+
   int xor = 0;
 
+  // XOR from 1 to N
   for (int i = 1; i <= n; i++) {
     xor ^= i;
   }
 
+  // XOR array
   for (int num in nums) {
     xor ^= num;
   }
@@ -75,13 +65,13 @@ int missingNumberXOR(List<int> nums, int n) {
   return xor;
 }
 
-
 // ============================================================
-// 🟡 OPTIONAL (BETTER APPROACH)
-// HASHING (SET)
+// 🟡 OPTIONAL: HASHING (SET)
 // ============================================================
 
-int missingNumberHashing(List<int> nums, int n) {
+int missingNumberHashing(List<int> nums) {
+  int n = nums.length + 1;
+
   Set<int> set = nums.toSet();
 
   for (int i = 1; i <= n; i++) {
