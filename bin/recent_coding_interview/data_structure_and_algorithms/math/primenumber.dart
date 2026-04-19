@@ -80,26 +80,126 @@ List<int> primesBrute(int n) {
 // Time: O(n log log n)
 // ============================================================
 
+void main() {
+  primesSieve(10);
+}
+
 List<int> primesSieve(int n) {
+
+  // Step 1: Create array of size n+1
+  // index:   0     1     2     3     4     5     6     7     8     9     10
+  // value: [true, true, true, true, true, true, true, true, true, true, true]
   List<bool> isPrime = List.filled(n + 1, true);
 
+  // Step 2: mark base cases
   isPrime[0] = false;
   isPrime[1] = false;
 
+  // [false,false,true,true,true,true,true,true,true,true,true]
+
+  // ================= OUTER LOOP =================
+  // for (init; condition; update)
+
   for (int i = 2; i * i <= n; i++) {
+    // INIT: i = 2 (first time only)
+    // CONDITION: i*i <= n
+
+    // -------- Iteration 1 --------
+    // i = 2 → 2*2 <= 10 → true → enter loop
+
     if (isPrime[i]) {
+      // isPrime[2] = true → enter inner loop
+
+      // ============ INNER LOOP ============
       for (int j = i * i; j <= n; j += i) {
-        isPrime[j] = false;
+
+        // INIT (only once when loop starts):
+        // j = i*i = 2*2 = 4
+
+        // --- Iteration 1 ---
+        // CONDITION: 4 <= 10 → true
+        // ACTION:
+        isPrime[j] = false;   // mark 4
+
+        // UPDATE: j = 4 + 2 = 6
+
+        // --- Iteration 2 ---
+        // CONDITION: 6 <= 10 → true
+        // ACTION:
+        isPrime[j] = false;   // mark 6
+
+        // UPDATE: j = 6 + 2 = 8
+
+        // --- Iteration 3 ---
+        // CONDITION: 8 <= 10 → true
+        // ACTION:
+        isPrime[j] = false;   // mark 8
+
+        // UPDATE: j = 8 + 2 = 10
+
+        // --- Iteration 4 ---
+        // CONDITION: 10 <= 10 → true
+        // ACTION:
+        isPrime[j] = false;   // mark 10
+
+        // UPDATE: j = 10 + 2 = 12
+
+        // --- Iteration 5 ---
+        // CONDITION: 12 <= 10 → false → INNER LOOP TERMINATES
       }
     }
+
+    // UPDATE OUTER LOOP: i++ → i = 3
+
+    // -------- Iteration 2 --------
+    // i = 3 → 3*3 <= 10 → true
+
+    if (isPrime[i]) {
+      // isPrime[3] = true
+
+      for (int j = i * i; j <= n; j += i) {
+
+        // INIT: j = 3*3 = 9
+
+        // --- Iteration 1 ---
+        // CONDITION: 9 <= 10 → true
+        isPrime[j] = false;   // mark 9
+
+        // UPDATE: j = 9 + 3 = 12
+
+        // --- Iteration 2 ---
+        // CONDITION: 12 <= 10 → false → INNER LOOP TERMINATES
+      }
+    }
+
+    // UPDATE OUTER LOOP: i++ → i = 4
+
+    // -------- Iteration 3 --------
+    // i = 4 → 4*4 <= 10 → false
+    // OUTER LOOP TERMINATES HERE
   }
+
+  // ================= COLLECT PRIMES =================
 
   List<int> primes = [];
 
   for (int i = 2; i <= n; i++) {
-    if (isPrime[i]) primes.add(i);
+    // i = 2 → true  → add
+    // i = 3 → true  → add
+    // i = 4 → false → skip
+    // i = 5 → true  → add
+    // i = 6 → false → skip
+    // i = 7 → true  → add
+    // i = 8 → false → skip
+    // i = 9 → false → skip
+    // i = 10 → false → skip
+
+    if (isPrime[i]) {
+      primes.add(i);
+    }
   }
 
+  // Final result: [2, 3, 5, 7]
   return primes;
 }
 
