@@ -80,9 +80,7 @@ List<int> primesBrute(int n) {
 // Time: O(n log log n)
 // ============================================================
 
-void main() {
-  primesSieve(10);
-}
+
 
 List<int> primesSieve(int n) {
 
