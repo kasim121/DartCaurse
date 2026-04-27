@@ -52,13 +52,13 @@ bool isArmstrongBrute(int num) {
     num ~/= 10;
   }
 
-  int powerValue = digits.length;
+  int expValue = digits.length;
 
   int sum = 0;
 
   // Step 2: compute power sum
-  for (int d in digits) {
-    sum += power(d, powerValue);
+  for (int baseValue in digits) {
+    sum += power(baseValue, expValue);
   }
 
   return sum == original;
@@ -74,13 +74,13 @@ bool isArmstrongBrute(int num) {
 bool isArmstrongOptimized(int num) {
   int original = num;
 
-  int digits = num.toString().length;
+  int expValue = num.toString().length;
 
   int sum = 0;
 
   while (num > 0) {
-    int digit = num % 10;
-    sum += power(digit, digits);
+    int baseValue = num % 10;
+    sum += power(baseValue, expValue);
     num ~/= 10;
   }
 
