@@ -121,16 +121,71 @@ String evenIgnoreSpacesOptimal(String s) {
   int charIndex = 0;
 
   return s
-      .split("")
+      .split("") // ["a"," ","b"," ","c"," ","d"]
       .map((ch) {
-        if (ch == " ") return ch;
 
+        // =====================================
+        // ITERATION 1 → ch = "a"
+        // =====================================
+        if (ch == " ") return ch; // false
+
+        // charIndex = 0 → EVEN → add '*'
         String res = charIndex.isEven ? "$ch*" : ch;
-        charIndex++;
+        // res = "a*"
+
+        charIndex++; // charIndex = 1
         return res;
+
+        // =====================================
+        // ITERATION 2 → ch = " "
+        // =====================================
+        // return " "
+        // charIndex still = 1
+
+        // =====================================
+        // ITERATION 3 → ch = "b"
+        // =====================================
+        // charIndex = 1 → ODD → no '*'
+        // res = "b"
+        // charIndex = 2
+
+        // =====================================
+        // ITERATION 4 → ch = " "
+        // =====================================
+        // return " "
+        // charIndex still = 2
+
+        // =====================================
+        // ITERATION 5 → ch = "c"
+        // =====================================
+        // charIndex = 2 → EVEN → add '*'
+        // res = "c*"
+        // charIndex = 3
+
+        // =====================================
+        // ITERATION 6 → ch = " "
+        // =====================================
+        // return " "
+        // charIndex still = 3
+
+        // =====================================
+        // ITERATION 7 → ch = "d"
+        // =====================================
+        // charIndex = 3 → ODD → no '*'
+        // res = "d"
+        // charIndex = 4
+
       })
       .join();
+
+  // Final:
+  // ["a*"," ","b"," ","c*"," ","d"]
+  // "a* b c* d"
 }
+
+///////////////////////////////////////////////////////////////
+// 🔵 ODD IGNORE SPACES
+///////////////////////////////////////////////////////////////
 
 String oddIgnoreSpacesOptimal(String s) {
   int charIndex = 0;
@@ -138,13 +193,64 @@ String oddIgnoreSpacesOptimal(String s) {
   return s
       .split("")
       .map((ch) {
+
+        // =====================================
+        // ITERATION 1 → ch = "a"
+        // =====================================
         if (ch == " ") return ch;
 
+        // charIndex = 0 → EVEN → no '*'
         String res = charIndex.isOdd ? "$ch*" : ch;
-        charIndex++;
+        // res = "a"
+
+        charIndex++; // charIndex = 1
         return res;
+
+        // =====================================
+        // ITERATION 2 → ch = " "
+        // =====================================
+        // return " "
+        // charIndex still = 1
+
+        // =====================================
+        // ITERATION 3 → ch = "b"
+        // =====================================
+        // charIndex = 1 → ODD → add '*'
+        // res = "b*"
+        // charIndex = 2
+
+        // =====================================
+        // ITERATION 4 → ch = " "
+        // =====================================
+        // return " "
+        // charIndex still = 2
+
+        // =====================================
+        // ITERATION 5 → ch = "c"
+        // =====================================
+        // charIndex = 2 → EVEN → no '*'
+        // res = "c"
+        // charIndex = 3
+
+        // =====================================
+        // ITERATION 6 → ch = " "
+        // =====================================
+        // return " "
+        // charIndex still = 3
+
+        // =====================================
+        // ITERATION 7 → ch = "d"
+        // =====================================
+        // charIndex = 3 → ODD → add '*'
+        // res = "d*"
+        // charIndex = 4
+
       })
       .join();
+
+  // Final:
+  // ["a"," ","b*"," ","c"," ","d*"]
+  // "a b* c d*"
 }
 
 ///////////////////////////////////////////////////////////////
