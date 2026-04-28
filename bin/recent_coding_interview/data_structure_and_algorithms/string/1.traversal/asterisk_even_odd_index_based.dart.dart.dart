@@ -110,19 +110,107 @@ String oddBetter(String s) {
 ///////////////////////////////////////////////////////////////
 
 String evenOptimal(String s) {
+
+  // Step 1: split
+  // ["a", "b", "c", "d"]
+
+  // Step 2: asMap
+  // {0: "a", 1: "b", 2: "c", 3: "d"}
+
+  // Step 3: entries
+  // (0, a), (1, b), (2, c), (3, d)
+
   return s
       .split("")
       .asMap()
       .entries
-      .map((e) => e.key.isEven ? "${e.value}*" : e.value)
+      .map((e) {
+
+        // =====================================
+        // ITERATION 1
+        // e.key = 0, e.value = "a"
+        // =====================================
+        // 0 is even → "a*"
+
+        // =====================================
+        // ITERATION 2
+        // e.key = 1, e.value = "b"
+        // =====================================
+        // 1 is odd → "b"
+
+        // =====================================
+        // ITERATION 3
+        // e.key = 2, e.value = "c"
+        // =====================================
+        // 2 is even → "c*"
+
+        // =====================================
+        // ITERATION 4
+        // e.key = 3, e.value = "d"
+        // =====================================
+        // 3 is odd → "d"
+
+        return e.key.isEven ? "${e.value}*" : e.value;
+
+      })
       .join();
+
+  // Final list after map:
+  // ["a*", "b", "c*", "d"]
+
+  // After join:
+  // "a*bc*d"
 }
 
 String oddOptimal(String s) {
+
+  // Step 1:
+  // ["a","b","c","d"]
+
+  // Step 2:
+  // {0:a, 1:b, 2:c, 3:d}
+
+  // Step 3:
+  // (0,a), (1,b), (2,c), (3,d)
+
   return s
       .split("")
       .asMap()
       .entries
-      .map((e) => e.key.isOdd ? "${e.value}*" : e.value)
+      .map((e) {
+
+        // =====================================
+        // ITERATION 1
+        // e.key = 0, e.value = "a"
+        // =====================================
+        // 0 is NOT odd → "a"
+
+        // =====================================
+        // ITERATION 2
+        // e.key = 1, e.value = "b"
+        // =====================================
+        // 1 is odd → "b*"
+
+        // =====================================
+        // ITERATION 3
+        // e.key = 2, e.value = "c"
+        // =====================================
+        // 2 is NOT odd → "c"
+
+        // =====================================
+        // ITERATION 4
+        // e.key = 3, e.value = "d"
+        // =====================================
+        // 3 is odd → "d*"
+
+        return e.key.isOdd ? "${e.value}*" : e.value;
+
+      })
       .join();
+
+  // Final list:
+  // ["a","b*","c","d*"]
+
+  // Final string:
+  // "ab*cd*"
 }
