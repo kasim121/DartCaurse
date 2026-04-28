@@ -1,8 +1,8 @@
-// File: ignore_spaces_even_index_all_levels.dart
+// File: ignore_spaces_even_odd_all_levels.dart
 
 // ============================================================
 // 🎯 PROBLEM:
-// Add '*' after characters at EVEN position,
+// Add '*' after characters based on EVEN / ODD position,
 // considering ONLY non-space characters.
 //
 // ✔ Spaces remain in output
@@ -23,18 +23,18 @@ void main() {
 
   for (String input in testCases) {
     print("Input   : \"$input\"");
-    print("Brute   : \"${evenIgnoreSpacesBrute(input)}\"");
-    print("Better  : \"${evenIgnoreSpacesBetter(input)}\"");
-    print("Optimal : \"${evenIgnoreSpacesOptimal(input)}\"");
-    print("-----------------------------------------");
+    print("Even B  : \"${evenIgnoreSpacesBrute(input)}\"");
+    print("Odd  B  : \"${oddIgnoreSpacesBrute(input)}\"");
+    print("Even BT : \"${evenIgnoreSpacesBetter(input)}\"");
+    print("Odd  BT : \"${oddIgnoreSpacesBetter(input)}\"");
+    print("Even OP : \"${evenIgnoreSpacesOptimal(input)}\"");
+    print("Odd  OP : \"${oddIgnoreSpacesOptimal(input)}\"");
+    print("---------------------------------------------");
   }
 }
 
 ///////////////////////////////////////////////////////////////
 // 🔴 BRUTE FORCE → O(n²)
-//
-// Uses string concatenation (+)
-// Creates new string every time
 ///////////////////////////////////////////////////////////////
 
 String evenIgnoreSpacesBrute(String s) {
@@ -42,11 +42,29 @@ String evenIgnoreSpacesBrute(String s) {
   int charIndex = 0;
 
   for (int i = 0; i < s.length; i++) {
-    result += s[i]; // ❌ new string
+    result += s[i];
 
     if (s[i] != ' ') {
       if (charIndex.isEven) {
-        result += "*"; // ❌ new string
+        result += "*";
+      }
+      charIndex++;
+    }
+  }
+
+  return result;
+}
+
+String oddIgnoreSpacesBrute(String s) {
+  String result = "";
+  int charIndex = 0;
+
+  for (int i = 0; i < s.length; i++) {
+    result += s[i];
+
+    if (s[i] != ' ') {
+      if (charIndex.isOdd) {
+        result += "*";
       }
       charIndex++;
     }
@@ -57,8 +75,6 @@ String evenIgnoreSpacesBrute(String s) {
 
 ///////////////////////////////////////////////////////////////
 // 🟡 BETTER → O(n)
-//
-// Uses StringBuffer
 ///////////////////////////////////////////////////////////////
 
 String evenIgnoreSpacesBetter(String s) {
@@ -79,11 +95,26 @@ String evenIgnoreSpacesBetter(String s) {
   return sb.toString();
 }
 
+String oddIgnoreSpacesBetter(String s) {
+  StringBuffer sb = StringBuffer();
+  int charIndex = 0;
+
+  for (int i = 0; i < s.length; i++) {
+    sb.write(s[i]);
+
+    if (s[i] != ' ') {
+      if (charIndex.isOdd) {
+        sb.write("*");
+      }
+      charIndex++;
+    }
+  }
+
+  return sb.toString();
+}
+
 ///////////////////////////////////////////////////////////////
-// 🟢 OPTIMAL → O(n)
-//
-// Functional style (same complexity)
-// Not faster than StringBuffer
+// 🟢 OPTIMAL (Functional Style) → O(n)
 ///////////////////////////////////////////////////////////////
 
 String evenIgnoreSpacesOptimal(String s) {
@@ -101,9 +132,25 @@ String evenIgnoreSpacesOptimal(String s) {
       .join();
 }
 
+String oddIgnoreSpacesOptimal(String s) {
+  int charIndex = 0;
+
+  return s
+      .split("")
+      .map((ch) {
+        if (ch == " ") return ch;
+
+        String res = charIndex.isOdd ? "$ch*" : ch;
+        charIndex++;
+        return res;
+      })
+      .join();
+}
+
 ///////////////////////////////////////////////////////////////
 // 🧪 EXPECTED OUTPUTS
 //
+// EVEN (Ignore Spaces):
 // "a b c d"   → "a* b c* d"
 // "abcd"      → "a*bc*d"
 // "a  b   c"  → "a*  b   c*"
@@ -112,4 +159,14 @@ String evenIgnoreSpacesOptimal(String s) {
 // "   "       → "   "
 // "x y z w"   → "x* y z* w"
 // "a b  c d"  → "a* b  c* d"
+//
+// ODD (Ignore Spaces):
+// "a b c d"   → "a b* c d*"
+// "abcd"      → "ab*cd*"
+// "a  b   c"  → "a  b*   c"
+// "  a b c  " → "  a b* c  "
+// "a"         → "a"
+// "   "       → "   "
+// "x y z w"   → "x y* z w*"
+// "a b  c d"  → "a b*  c d*"
 ///////////////////////////////////////////////////////////////
