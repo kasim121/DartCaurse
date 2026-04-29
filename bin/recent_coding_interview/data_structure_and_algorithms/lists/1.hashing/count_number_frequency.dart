@@ -1,11 +1,10 @@
 /*
 ===============================
-FREQUENCY COUNT (STRING & LIST)
+FREQUENCY COUNT (LIST)
 ===============================
 
 Problem:
 Count frequency of elements in:
-1. String
 2. List of numbers
 
 Approach:
@@ -14,9 +13,7 @@ Approach:
 */
 
 void main() {
-  // ✅ String
-  print(bruteFreq("aba"));
-  print(findFreq("aba"));
+
 
   // ✅ List
   print(findFreqNumBrute([1, 2, 2, 3, 3, 3, 4]));
@@ -26,25 +23,6 @@ void main() {
 //////////////////////////////////////////////////
 // 🔴 BRUTE FORCE (O n²)
 //////////////////////////////////////////////////
-
-Map<String, int> bruteFreq(String str) {
-  Map<String, int> map = {};
-  var chars = str.split('');
-
-  for (var i in chars) {
-    int count = 0;
-
-    for (var j in chars) {
-      if (i == j) {
-        count++;
-      }
-    }
-
-    map[i] = count;
-  }
-
-  return map;
-}
 
 Map<int, int> findFreqNumBrute(List<int> list) {
   Map<int, int> map = {};
@@ -68,15 +46,7 @@ Map<int, int> findFreqNumBrute(List<int> list) {
 // 🟢 OPTIMAL (HASHMAP) → O(n)
 //////////////////////////////////////////////////
 
-Map<String, int> findFreq(String s) {
-  Map<String, int> map = {};
 
-  for (var ch in s.split('')) {
-    map[ch] = (map[ch] ?? 0) + 1;
-  }
-
-  return map;
-}
 
 Map<int, int> findFreqNum(List<int> list) {
   Map<int, int> map = {};
