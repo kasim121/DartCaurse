@@ -44,8 +44,6 @@ Map<int, int> findFreqNumBrute(List<int> list) {
 // 🟢 OPTIMAL (HASHMAP) → O(n)
 //////////////////////////////////////////////////
 
-
-
 Map<int, int> findFreqNum(List<int> list) {
   Map<int, int> map = {};
 
