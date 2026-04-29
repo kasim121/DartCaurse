@@ -13,8 +13,6 @@ Approach:
 */
 
 void main() {
-
-
   // ✅ List
   print(findFreqNumBrute([1, 2, 2, 3, 3, 3, 4]));
   print(findFreqNum([1, 2, 2, 3, 3, 3, 4]));
