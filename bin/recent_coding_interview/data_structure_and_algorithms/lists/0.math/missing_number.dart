@@ -1,78 +1,30 @@
-// File: missing_number_interview.dart
-
-// PROBLEM:
-// Find the missing number from 1 to N
-// Example: [1, 2, 4, 5] → Output: 3
-
 void main() {
-  List<int> nums = [1, 2, 4, 5];
+  List<int> arr = [1, 2, 3, 5]; // missing = 4
 
-  print("Missing Number: ${missingNumber(nums)}");
+  print(missingNoBrute(arr));    // 4
+  print(missingNoBetter(arr));   // 4
+  print(missingNoOptimal(arr));  // 4
 }
 
-// ============================================================
-// 🎯 INTERVIEW FLOW (WHAT TO SAY)
-// ============================================================
+/////////////////////////
+// 🔴 BRUTE (Hashing)
+/////////////////////////
+/*
+Time Complexity: O(n)
+- toSet() → O(n)
+- Loop 1..n → O(n)
 
-// 1️⃣ Understanding:
-// "We are given numbers from 1 to N with one missing number."
+Space Complexity: O(n) ❌
+- Extra Set used
 
-// 2️⃣ Key Insight:
-// "Array size is N-1, so N = nums.length + 1"
+Why Brute?
+- Uses extra memory
+- Not space-efficient
+*/
+int missingNoBrute(List<int> arr) {
+  int n = arr.length + 1;
 
-// 3️⃣ Optimal Approach:
-// "Use sum formula n*(n+1)/2 and subtract array sum"
-
-// ============================================================
-// ✅ OPTIMAL SOLUTION (NO n PASSED)
-// ============================================================
-
-int missingNumber(List<int> nums) {
-  int n = nums.length + 1; // 🔥 derive N here
-
-  // Step 1: Expected sum of 1..N
-  int totalSum = n * (n + 1) ~/ 2;
-
-  // Step 2: Actual sum
-  int arrSum = 0;
-  for (int num in nums) {
-    arrSum += num;
-  }
-
-  // Step 3: Missing number
-  return totalSum - arrSum;
-}
-
-// ============================================================
-// 🟡 OPTIONAL: XOR METHOD
-// ============================================================
-
-int missingNumberXOR(List<int> nums) {
-  int n = nums.length + 1;
-
-  int xor = 0;
-
-  // XOR from 1 to N
-  for (int i = 1; i <= n; i++) {
-    xor ^= i;
-  }
-
-  // XOR array
-  for (int num in nums) {
-    xor ^= num;
-  }
-
-  return xor;
-}
-
-// ============================================================
-// 🟡 OPTIONAL: HASHING (SET)
-// ============================================================
-
-int missingNumberHashing(List<int> nums) {
-  int n = nums.length + 1;
-
-  Set<int> set = nums.toSet();
+  Set<int> set = arr.toSet();
 
   for (int i = 1; i <= n; i++) {
     if (!set.contains(i)) {
@@ -81,4 +33,63 @@ int missingNumberHashing(List<int> nums) {
   }
 
   return -1;
+}
+
+/////////////////////////
+// 🟡 BETTER (Sum)
+/////////////////////////
+/*
+Time Complexity: O(n)
+- Loop to calculate array sum
+
+Space Complexity: O(1) ✅
+- No extra data structure
+
+Why Better?
+- Removes extra space
+- Uses math formula
+*/
+int missingNoBetter(List<int> arr) {
+  int n = arr.length + 1;
+
+  int totalSum = n * (n + 1) ~/ 2;
+
+  int arrSum = 0;
+  for (var num in arr) {
+    arrSum += num;
+  }
+
+  return totalSum - arrSum;
+}
+
+/////////////////////////
+// 🟢 OPTIMAL (XOR)
+/////////////////////////
+/*
+Time Complexity: O(n)
+- Loop for 1..n → O(n)
+- Loop for array → O(n)
+
+Space Complexity: O(1) ✅
+
+Why Optimal?
+- No extra space
+- Avoids overflow (important in other languages)
+- Bitwise operation is safest
+*/
+int missingNoOptimal(List<int> arr) {
+  int n = arr.length + 1;
+
+  int xor1 = 0;
+  int xor2 = 0;
+
+  for (int i = 1; i <= n; i++) {
+    xor1 ^= i;
+  }
+
+  for (int num in arr) {
+    xor2 ^= num;
+  }
+
+  return xor1 ^ xor2;
 }
