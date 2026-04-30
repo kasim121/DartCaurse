@@ -19,17 +19,18 @@ Pattern → Filtering + Extra Array
 Concept → Separate zeros and non-zeros
 
 BETTER:
+(Not a real improvement over optimal in this problem)
 Pattern → Overwrite / Compression
 Concept → Shift non-zero forward, fill rest
+Note → Same complexity as optimal, just different style
 
 OPTIMAL:
-Pattern → Two Pointer + Swap
-Concept → Maintain position and swap in-place
+Pattern → Two Pointer (in-place)
+Concept → Maintain position and move non-zero elements
 
 INTERVIEW LINE:
 "Brute uses extra space,
-Better improves logic,
-Optimal uses two-pointer in-place swapping"
+Optimal uses two-pointer in-place solution"
 */
 
 // ================= PROBLEM =================
@@ -41,168 +42,115 @@ Right:  [1,3,12,0,0]
 Left:   [0,0,1,3,12]
 */
 
+// ============================================================
+// 🧠 PROBLEM: Move Zeros (Left & Right)
+// ============================================================
+
+/*
+Move all zeros to LEFT or RIGHT while maintaining order of non-zero elements.
+
+Input:  [0,1,0,3,12]
+
+Right:  [1,3,12,0,0]
+Left:   [0,0,1,3,12]
+*/
+
+// ============================================================
+// MAIN (for testing / usage)
+// ============================================================
+
 void main() {
   List<int> nums = [0, 1, 0, 3, 12];
 
-  print("Brute Right  : ${moveZerosRightBrute(nums)}");
-  print("Better Right : ${moveZerosRightBetter(nums)}");
-  print("Optimal Right: ${moveZerosRightOptimal(nums)}");
+  // RIGHT
+  List<int> rightBrute = moveZerosRightBrute(nums);
 
-  print("Brute Left   : ${moveZerosLeftBrute(nums)}");
-  print("Better Left  : ${moveZerosLeftBetter(nums)}");
-  print("Optimal Left : ${moveZerosLeftOptimal(nums)}");
+  List<int> rightOptimal = List.from(nums);
+  moveZerosRightOptimal(rightOptimal);
+
+  // LEFT
+  List<int> leftBrute = moveZerosLeftBrute(nums);
+
+  List<int> leftOptimal = List.from(nums);
+  moveZerosLeftOptimal(leftOptimal);
 }
-/*
-Brute Right  : [1, 3, 12, 0, 0]
-Better Right : [1, 3, 12, 0, 0]
-Optimal Right: [1, 3, 12, 0, 0]
-Brute Left   : [0, 0, 1, 3, 12]
-Better Left  : [0, 0, 1, 3, 12]
-Optimal Left : [0, 0, 1, 3, 12]
 
-*/
 // ============================================================
-// 1️⃣ BRUTE FORCE (RIGHT)
-// Pattern: Filtering
-// Concept: Separate non-zero + count zeros
+// 1️⃣ BRUTE (RIGHT)
 // Time: O(n), Space: O(n)
 // ============================================================
 
 List<int> moveZerosRightBrute(List<int> nums) {
-  List<int> nonZero = [];
-  int zeroCount = 0;
-
-  for (int n in nums) {
-    if (n == 0) {
-      zeroCount++;
-    } else {
-      nonZero.add(n);
-    }
-  }
-
-  for (int i = 0; i < zeroCount; i++) {
-    nonZero.add(0);
-  }
-
-  return nonZero;
-}
-
-// ============================================================
-// 2️⃣ BETTER (RIGHT)
-// Pattern: Overwrite / Compression
-// Concept:
-// - Move non-zero forward
-// - Fill remaining with zero
-// Time: O(n), Space: O(n) (due to copy)
-// ============================================================
-
-List<int> moveZerosRightBetter(List<int> nums) {
-  List<int> arr = List.from(nums);
-
-  int insertPos = 0;
-
-  // shift non-zero forward
-  for (int i = 0; i < arr.length; i++) {
-    if (arr[i] != 0) {
-      arr[insertPos] = arr[i];
-      insertPos++;
-    }
-  }
-
-  // fill rest with zeros
-  for (int i = insertPos; i < arr.length; i++) {
-    arr[i] = 0;
-  }
-
-  return arr;
-}
-
-// ============================================================
-// 3️⃣ OPTIMAL (RIGHT) ⭐
-// Pattern: Two Pointer + Swap
-// Concept:
-// - Maintain insert position
-// - Swap non-zero with correct position
-// Time: O(n), Space: O(1)
-// ============================================================
-
-List<int> moveZerosRightOptimal(List<int> nums) {
-  List<int> arr = List.from(nums); // remove for true in-place
-
-  int insertPos = 0;
-
-  for (int i = 0; i < arr.length; i++) {
-    if (arr[i] != 0) {
-      int temp = arr[i];
-      arr[i] = arr[insertPos];
-      arr[insertPos] = temp;
-      insertPos++;
-    }
-  }
-
-  return arr;
-}
-
-// ============================================================
-// 4️⃣ BRUTE FORCE (LEFT)
-// Pattern: Filtering
-// ============================================================
-
-List<int> moveZerosLeftBrute(List<int> nums) {
-  List<int> nonZero = [];
-  int zeroCount = 0;
-
-  for (int n in nums) {
-    if (n == 0) {
-      zeroCount++;
-    } else {
-      nonZero.add(n);
-    }
-  }
-
   List<int> result = [];
+  int zeroCount = 0;
 
-  for (int i = 0; i < zeroCount; i++) {
+  for (int n in nums) {
+    if (n == 0) {
+      zeroCount++;
+    } else {
+      result.add(n);
+    }
+  }
+
+  while (zeroCount-- > 0) {
     result.add(0);
   }
-
-  result.addAll(nonZero);
 
   return result;
 }
 
 // ============================================================
-// 5️⃣ BETTER (LEFT)
-// Pattern: Reverse Compression
+// 2️⃣ OPTIMAL (RIGHT) ⭐
+// Time: O(n), Space: O(1)
 // ============================================================
 
-List<int> moveZerosLeftBetter(List<int> nums) {
-  List<int> arr = List.from(nums);
+void moveZerosRightOptimal(List<int> arr) {
+  int insertPos = 0;
 
-  int insertPos = arr.length - 1;
-
-  for (int i = arr.length - 1; i >= 0; i--) {
+  for (int i = 0; i < arr.length; i++) {
     if (arr[i] != 0) {
-      arr[insertPos] = arr[i];
-      insertPos--;
+      int temp = arr[i];
+      arr[i] = arr[insertPos];
+      arr[insertPos] = temp;
+      insertPos++;
     }
   }
-
-  for (int i = insertPos; i >= 0; i--) {
-    arr[i] = 0;
-  }
-
-  return arr;
 }
 
 // ============================================================
-// 6️⃣ OPTIMAL (LEFT) ⭐
-// Pattern: Two Pointer (reverse)
+// 3️⃣ BRUTE (LEFT)
+// Time: O(n), Space: O(n)
 // ============================================================
 
-List<int> moveZerosLeftOptimal(List<int> nums) {
-  List<int> arr = List.from(nums); // remove for true in-place
+List<int> moveZerosLeftBrute(List<int> nums) {
+  List<int> result = [];
+  int zeroCount = 0;
 
+  for (int n in nums) {
+    if (n == 0) {
+      zeroCount++;
+    } else {
+      result.add(n);
+    }
+  }
+
+  List<int> finalList = [];
+
+  while (zeroCount-- > 0) {
+    finalList.add(0);
+  }
+
+  finalList.addAll(result);
+
+  return finalList;
+}
+
+// ============================================================
+// 4️⃣ OPTIMAL (LEFT) ⭐
+// Time: O(n), Space: O(1)
+// ============================================================
+
+void moveZerosLeftOptimal(List<int> arr) {
   int insertPos = arr.length - 1;
 
   for (int i = arr.length - 1; i >= 0; i--) {
@@ -212,36 +160,28 @@ List<int> moveZerosLeftOptimal(List<int> nums) {
       arr[insertPos] = temp;
       insertPos--;
     }
-  } 
-
-  return arr;
+  }
 }
 
 // ============================================================
-// 🧠 FINAL INTERVIEW SUMMARY
+// 🎯 SUMMARY
 // ============================================================
 
 /*
 BRUTE:
-- Pattern → Filtering
-- Space → O(n)
-- Easy but not optimal
-
-BETTER:
-- Pattern → Overwrite / Compression
-- Cleaner logic
-- Still O(n) space (copy)
+- Uses extra array
+- O(n) space
 
 OPTIMAL:
-- Pattern → Two Pointer + Swap
-- True in-place
-- Space → O(1)
+- Two-pointer
+- In-place (O(1) space)
 
-WHEN TO USE:
-- Quick solution → Brute
-- Cleaner logic → Better
-- Interview best → Optimal
+RIGHT:
+- i → 0 → n-1
+- insertPos = 0
 
-KEY IDEA:
-"Shift non-zero elements and manage positions using pointer"
+LEFT:
+- i → n-1 → 0
+- insertPos = n-1
+*/"Shift non-zero elements and manage positions using pointer"
 */
