@@ -1,75 +1,67 @@
-// File: balanced_bracket_interview.dart
-
-// PATTERN:
-// 1. Brute Force (String Replacement / Simulation)
-// 2. Stack (LIFO) ⭐
-
-// PROBLEM:
-// Given a string of brackets (), {}, []
-// check if it is balanced.
-//
-// Example:
-// "{[()]}" → true
-// "{[(])}" → false
-
 void main() {
-  List<String> tests = [
-    "{[()()]}",
-    "{[(])}",
-    "((()))",
-    "([)]",
-    "]",
-    "",
+  // ================================
+  // TEST CASES (EDGE + NORMAL)
+  // ================================
+
+  List<String> testCases = [
+    "",           // empty → true
+    "()",         // simple valid
+    "()[]{}",     // multiple valid
+    "({[]})",     // nested valid
+    "(]",         // mismatch
+    "([)]",       // wrong order
+    "(((",        // only opening
+    ")))",        // only closing
+    "]",          // starts with closing
+    "()}",        // extra closing at end
+    "{[()]}",     // complex valid
   ];
 
-  for (var s in tests) {
-    print("Input: $s");
-    print("Brute Force → ${isBalancedBruteForce(s)}");
-    print("Optimized   → ${isBalancedStack(s)}");
-    print("-------------------------------");
+  for (String input in testCases) {
+    print("Input: $input");
+
+    print("Brute: ${isBalancedBrute(input)}");
+    print("Stack(Map): ${isBalancedStack(input)}");
+    print("Stack(No Map): ${isBalancedOptimal(input)}");
+
+    print("---------------------------");
   }
 }
 
-// ============================================================
-// 🎯 INTERVIEW FLOW (WHAT TO SAY)
-// ============================================================
-
-// 1️⃣ Understanding:
-// "We need to check if brackets are properly matched and ordered."
-
-// 2️⃣ Brute Force:
-// "Repeatedly remove valid pairs → O(n²)"
-
-// 3️⃣ Optimal ⭐:
-// "Use stack to track opening brackets → O(n) time"
-
-
-// ============================================================
+//////////////////////////////////////////////////////////////
 // 1️⃣ BRUTE FORCE
-// Pattern: Simulation / String Manipulation
 // Time: O(n²)
-// ============================================================
+// Space: O(1) (ignoring string recreation)
+//////////////////////////////////////////////////////////////
 
-bool isBalancedBruteForce(String s) {
-  String prev;
+bool isBalancedBrute(String s) {
+  bool changed = true;
 
-  do {
-    prev = s;
-    s = s.replaceAll("()", "");
-    s = s.replaceAll("{}", "");
-    s = s.replaceAll("[]", "");
-  } while (s != prev);
+  while (changed) {
+    changed = false;
+
+    if (s.contains("()")) {
+      s = s.replaceAll("()", "");
+      changed = true;
+    }
+    if (s.contains("[]")) {
+      s = s.replaceAll("[]", "");
+      changed = true;
+    }
+    if (s.contains("{}")) {
+      s = s.replaceAll("{}", "");
+      changed = true;
+    }
+  }
 
   return s.isEmpty;
 }
 
-
-// ============================================================
-// 2️⃣ OPTIMAL ⭐
-// Pattern: Stack (LIFO)
+//////////////////////////////////////////////////////////////
+// 2️⃣ STACK + MAP (STANDARD)
 // Time: O(n)
 // Space: O(n)
-// ============================================================
+//////////////////////////////////////////////////////////////
 
 bool isBalancedStack(String s) {
   List<String> stack = [];
@@ -83,17 +75,47 @@ bool isBalancedStack(String s) {
   for (int i = 0; i < s.length; i++) {
     String ch = s[i];
 
-    // opening bracket → push
+    // Opening
     if (ch == '(' || ch == '[' || ch == '{') {
       stack.add(ch);
     }
 
-    // closing bracket → check + pop
+    // Closing
     else if (pairs.containsKey(ch)) {
       if (stack.isEmpty || stack.last != pairs[ch]) {
         return false;
       }
       stack.removeLast();
+    }
+  }
+
+  return stack.isEmpty;
+}
+
+//////////////////////////////////////////////////////////////
+// 3️⃣ STACK (NO MAP) → CLEAN / INTERVIEW FRIENDLY
+// Time: O(n)
+// Space: O(n)
+//////////////////////////////////////////////////////////////
+
+bool isBalancedOptimal(String s) {
+  List<String> stack = [];
+
+  for (int i = 0; i < s.length; i++) {
+    String ch = s[i];
+
+    if (ch == '(' || ch == '[' || ch == '{') {
+      stack.add(ch);
+    } else {
+      if (stack.isEmpty) return false;
+
+      String top = stack.removeLast();
+
+      if ((ch == ')' && top != '(') ||
+          (ch == ']' && top != '[') ||
+          (ch == '}' && top != '{')) {
+        return false;
+      }
     }
   }
 
