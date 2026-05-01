@@ -10,21 +10,6 @@
 //
 // ============================================================
 
-void main() {
-  String input = "hello world from dart";
-
-  print("Input        : $input");
-
-  print("\n--- BRUTE ---");
-  print("Brute        : ${reverseWordsBruteForce(input)}");
-
-  print("\n--- BETTER ---");
-  print("Better       : ${reverseWordsBetter(input)}");
-
-  print("\n--- OPTIMAL ---");
-  print("Optimal      : ${reverseWordsOptimized(input)}");
-}
-
 ///////////////////////////////////////////////////////////////
 // 🔴 1. BRUTE FORCE → O(n²)
 //

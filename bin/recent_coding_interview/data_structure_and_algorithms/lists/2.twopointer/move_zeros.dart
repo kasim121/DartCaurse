@@ -183,5 +183,5 @@ RIGHT:
 LEFT:
 - i → n-1 → 0
 - insertPos = n-1
-*/"Shift non-zero elements and manage positions using pointer"
+
 */
