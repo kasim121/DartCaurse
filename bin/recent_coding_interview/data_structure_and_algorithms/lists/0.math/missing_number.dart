@@ -1,4 +1,127 @@
 void main() {
+  // XOR operator in Dart = ^
+  // It works on binary bits
+
+  // -----------------------------------
+  // BASIC XOR RULES
+  // -----------------------------------
+
+  // Same bits -> 0
+  // 0 ^ 0 = 0
+  // 1 ^ 1 = 0
+
+  // Different bits -> 1
+  // 0 ^ 1 = 1
+  // 1 ^ 0 = 1
+
+  // -----------------------------------
+  // Example:
+  // 5 ^ 3
+  // -----------------------------------
+
+  // 5 in binary = 101
+  // 3 in binary = 011
+
+  //   101
+  // ^ 011
+  // -----
+  //   110
+
+  // 110 in decimal = 6
+
+  int ans1 = 5 ^ 3;
+
+  // ans1 = 6
+
+  // -----------------------------------
+  // PROPERTY 1
+  // Same number XOR same number = 0
+  // -----------------------------------
+
+  int ans2 = 5 ^ 5;
+
+  // 101
+  // 101
+  // ---
+  // 000
+
+  // ans2 = 0
+
+  // -----------------------------------
+  // PROPERTY 2
+  // Any number XOR 0 = same number
+  // -----------------------------------
+
+  int ans3 = 7 ^ 0;
+
+  // 111
+  // 000
+  // ---
+  // 111
+
+  // ans3 = 7
+
+  // -----------------------------------
+  // PROPERTY 3
+  // XOR removes duplicates
+  // -----------------------------------
+
+  int ans4 = 1 ^ 2 ^ 3 ^ 2 ^ 1;
+
+  // Rearranged:
+
+  // (1 ^ 1) ^ (2 ^ 2) ^ 3
+
+  // 1 ^ 1 = 0
+  // 2 ^ 2 = 0
+
+  // 0 ^ 0 ^ 3
+
+  // ans4 = 3
+
+  // -----------------------------------
+  // WHY XOR WORKS IN MISSING NUMBER
+  // -----------------------------------
+
+  // Expected numbers:
+  // 1 2 3 4 5
+
+  // Given array:
+  // 1 2 4 5
+
+  int xor1 = 1 ^ 2 ^ 3 ^ 4 ^ 5;
+
+  // xor1 = XOR of all expected numbers
+
+  int xor2 = 1 ^ 2 ^ 4 ^ 5;
+
+  // xor2 = XOR of array elements
+
+  int missing = xor1 ^ xor2;
+
+  // (1 ^ 2 ^ 3 ^ 4 ^ 5)
+  // ^
+  // (1 ^ 2 ^ 4 ^ 5)
+
+  // Same numbers cancel each other
+
+  // 1 ^ 1 = 0
+  // 2 ^ 2 = 0
+  // 4 ^ 4 = 0
+  // 5 ^ 5 = 0
+
+  // Only left:
+  // 3
+
+  // missing = 3
+
+  // -----------------------------------
+  // IMPORTANT POINT
+  // -----------------------------------
+
+  // XOR keeps only the unique number
+  // and removes duplicate pairs
+  
   List<int> arr = [1, 2, 3, 5]; // missing = 4
 
   print(missingNoBrute(arr));    // 4
