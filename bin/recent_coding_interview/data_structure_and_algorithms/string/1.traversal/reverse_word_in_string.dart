@@ -7,8 +7,20 @@
 // Example:
 // Input  : "hello world from dart"
 // Output : "dart from world hello"
-//
 // ============================================================
+
+void main() {
+
+  String input = "hello world from dart";
+
+  print("Input     : $input");
+
+  print("Brute     : ${reverseWordsBrute(input)}");
+
+  print("Better    : ${reverseWordsBetter(input)}");
+
+  print("Optimized : ${reverseWordsOptimized(input)}");
+}
 
 ///////////////////////////////////////////////////////////////
 // 🔴 1. BRUTE FORCE → O(n²)
@@ -17,81 +29,21 @@
 // Creates new string repeatedly
 ///////////////////////////////////////////////////////////////
 
-// File: trace_reverse_words_bruteforce.dart
+String reverseWordsBrute(String s) {
 
-void main() {
-  String input = "hello world from dart";
-
-  String result = reverseWordsBruteForce(input);
-
-  print(result); // Final Output: dart from world hello
-}
-
-String reverseWordsBruteForce(String s) {
   List<String> words = s.split(" ");
-  String result = "";
 
-  // Initial:
-  // s = "hello world from dart"
-  // words = ["hello", "world", "from", "dart"]
-  // result = ""
+  String result = "";
 
   for (int i = words.length - 1; i >= 0; i--) {
 
-    // ==================================================
-    // ITERATION 1
-    // i = 3 → words[3] = "dart"
-    // ==================================================
-
     result += words[i];
-    // result = "dart"
 
-    if (i != 0) { // 3 != 0 → true
+    // Avoid extra space at end
+    if (i != 0) {
       result += " ";
-      // result = "dart "
-    }
-
-    // ==================================================
-    // ITERATION 2
-    // i = 2 → words[2] = "from"
-    // ==================================================
-
-    result += words[i];
-    // result = "dart from"
-
-    if (i != 0) { // 2 != 0 → true
-      result += " ";
-      // result = "dart from "
-    }
-
-    // ==================================================
-    // ITERATION 3
-    // i = 1 → words[1] = "world"
-    // ==================================================
-
-    result += words[i];
-    // result = "dart from world"
-
-    if (i != 0) { // 1 != 0 → true
-      result += " ";
-      // result = "dart from world "
-    }
-
-    // ==================================================
-    // ITERATION 4
-    // i = 0 → words[0] = "hello"
-    // ==================================================
-
-    result += words[i];
-    // result = "dart from world hello"
-
-    if (i != 0) { // 0 != 0 → false
-      // NO space added
     }
   }
-
-  // Final:
-  // result = "dart from world hello"
 
   return result;
 }
@@ -99,16 +51,21 @@ String reverseWordsBruteForce(String s) {
 ///////////////////////////////////////////////////////////////
 // 🟡 2. BETTER → O(n)
 //
-// Uses StringBuffer to avoid repeated string creation
+// Uses StringBuffer to avoid repeated
+// string creation
 ///////////////////////////////////////////////////////////////
 
 String reverseWordsBetter(String s) {
+
   List<String> words = s.split(" ");
+
   StringBuffer sb = StringBuffer();
 
   for (int i = words.length - 1; i >= 0; i--) {
+
     sb.write(words[i]);
 
+    // Avoid extra space at end
     if (i != 0) {
       sb.write(" ");
     }
@@ -118,12 +75,15 @@ String reverseWordsBetter(String s) {
 }
 
 ///////////////////////////////////////////////////////////////
-// 🟢 3. OPTIMAL → O(n)
+// 🟢 3. OPTIMIZED → O(n)
 //
-// Uses built-in methods: split + reversed + join
+// Uses built-in methods:
+// split + reversed + join
+//
 // Clean and concise
 ///////////////////////////////////////////////////////////////
 
 String reverseWordsOptimized(String s) {
+
   return s.split(" ").reversed.join(" ");
 }

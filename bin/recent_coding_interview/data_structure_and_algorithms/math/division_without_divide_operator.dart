@@ -117,10 +117,15 @@ int divideBruteForce(int dividend, int divisor) {
     throw ArgumentError("Divisor cannot be zero");
   }
 
-  bool isNegative = (dividend < 0) ^ (divisor < 0);
+  bool isNegative = (dividend < 0) ^ (divisor < 0);// false ^ false = false
+                                                   // true ^ true = false
+                                                   // false ^ true = true
+                                                   // true ^ false = true
 
-  int a = dividend.abs();
-  int b = divisor.abs();
+  int a = dividend.abs();// absolute value of dividend
+  // We use absolute values to handle negative numbers uniformly.
+  int b = divisor.abs();// absolute value of divisor
+  // We use absolute values to handle negative numbers uniformly.
 
   int quotient = 0;
 

@@ -71,7 +71,8 @@ Map<String, int> charFreqOptimized(String s) {
   for (int i = 0; i < s.length; i++) {
     String ch = s[i];
 
-    freq[ch] = (freq[ch] ?? 0) + 1;
+    freq[ch] = (freq[ch] ?? 0) + 1; // freq[ch] ?? 0 means "if freq[ch] is null, use 0" => 0+1 becomes = 1
+    //let say if ch = 'a' and freq['a'] is not null, then freq['a'] ?? 0 will evaluate to 1, and then we add 1 to it, resulting in freq['a'] being set to 2.
   }
 
   return freq;

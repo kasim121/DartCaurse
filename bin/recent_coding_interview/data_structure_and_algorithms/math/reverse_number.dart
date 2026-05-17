@@ -1,10 +1,5 @@
 // File: reverse_number_interview.dart
 
-// PATTERN:
-// 1. Brute Force → String conversion
-// 2. Better → StringBuffer
-// 3. Optimal → Math (Digit Extraction) ⭐
-
 // PROBLEM:
 // Reverse a number.
 //
@@ -12,71 +7,53 @@
 // 2345 → 5432
 
 void main() {
+
   int num = 2345;
 
   print("Number: $num");
-  print("Brute (String)   → ${reverseBrute(num)}");
-  print("Better (Buffer)  → ${reverseBetter(num)}");
-  print("Optimal (Math)   → ${reverseOptimal(num)}");
+
+  print("Brute Force → ${reverseBrute(num)}");
+
+  print("Optimal     → ${reverseOptimal(num)}");
 }
 
 // ============================================================
-// 🎯 INTERVIEW FLOW
-// ============================================================
-
-// 1️⃣ Brute:
-// "Convert number to string and reverse"
-
-// 2️⃣ Better:
-// "Use StringBuffer for efficient string handling"
-
-// 3️⃣ Optimal ⭐:
-// "Use digit extraction using % and /"
-
-
-// ============================================================
-// 1️⃣ BRUTE FORCE (STRING)
-// Time: O(n)
+// 1️⃣ BRUTE FORCE (String)
+// Time: O(d)
+// Space: O(d)
 // ============================================================
 
 int reverseBrute(int num) {
+
+  // Convert number to string
   String s = num.toString();
+
+  // Reverse string
   String rev = s.split("").reversed.join();
+
+  // Convert back to int
   return int.parse(rev);
 }
 
-
 // ============================================================
-// 2️⃣ BETTER (STRINGBUFFER)
-// Time: O(n)
-// ============================================================
-
-int reverseBetter(int num) {
-  String s = num.toString();
-  StringBuffer sb = StringBuffer();
-
-  for (int i = s.length - 1; i >= 0; i--) {
-    sb.write(s[i]);
-  }
-
-  return int.parse(sb.toString());
-}
-
-
-// ============================================================
-// 3️⃣ OPTIMAL ⭐ (MATH)
-// Time: O(d)
-
-// ✅ O(d) = time proportional to number of digits
-// ⭐ Equivalent to O(log n)
+// 2️⃣ OPTIMAL ⭐ (Math)
+// Time: O(d) = O(log n)
+// Space: O(1)
 // ============================================================
 
 int reverseOptimal(int num) {
+
   int rev = 0;
 
   while (num > 0) {
+
+    // Extract last digit
     int rem = num % 10;
+
+    // Build reversed number
     rev = rev * 10 + rem;
+
+    // Remove last digit
     num ~/= 10;
   }
 
