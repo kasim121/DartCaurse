@@ -4,10 +4,7 @@ SUPER KEYWORD IN DART & FLUTTER
 ========================================================
 
 DEFINITION:
-The super keyword is used by a child class to access the
-parent class’s constructor, variables, methods, getters,
-or setters so the child can reuse existing behavior
-instead of rewriting it.
+The super keyword is used by a child class to access the parent class’s constructor, variables, or methods instead of writing them again.
 
 MAIN USES:
 1. Call parent constructor
