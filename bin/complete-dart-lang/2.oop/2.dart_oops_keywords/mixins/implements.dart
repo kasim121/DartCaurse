@@ -1,116 +1,36 @@
 /*
 ========================================================
-ABSTRACT CLASS — EASY INTERVIEW VERSION
+IMPLEMENTS — EASY INTERVIEW VERSION
 ========================================================
 
-DEFINITION:
+CORE DEFINITION:
 
-An abstract class is an incomplete class.
+implements is used to force a class to follow
+the same structure or rules.
 
-It is used to define common rules or structure
-that child classes must follow.
+It works like a contract.
 
-We cannot create objects of an abstract class.
+If a class implements another class,
+it MUST write all methods again.
 
-Abstract classes are mainly used with:
-1. extends
-2. implements
+implements does NOT reuse code.
 
-========================================================
-CASE 1:
-ABSTRACT WITH EXTENDS
-========================================================
+It only takes:
+- method structure
+- rules/contract
 
-extends:
-- Reuses code
-- Child gets parent functionality
-- Child can also override methods
-*/
+NOT:
+- method body
+- implementation
+- functionality
 
-abstract class Animal {
-
-  // Normal method with body
-  void eat() {
-
-    print('Animal is eating');
-  }
-
-  // Abstract method
-  void sound();
-}
-
-/*
-Dog extends Animal.
-
-Dog gets:
-1. eat() method automatically
-2. Must implement sound()
-*/
-
-class Dog extends Animal {
-
-  @override
-  void sound() {
-
-    print('Dog barks');
-  }
-}
-
-/*
-========================================================
-MAIN FUNCTION — EXTENDS
-========================================================
-*/
-
-void main() {
-
-  Dog dog = Dog();
-
-  // Reused from parent
-  dog.eat();
-
-  // Implemented in child
-  dog.sound();
-
-  print('----------------');
-}
-
-/*
-========================================================
-OUTPUT — EXTENDS
-========================================================
-
-Animal is eating
-Dog barks
+implements can work with:
+1. abstract class
+2. normal class
 
 ========================================================
-IMPORTANT UNDERSTANDING
+IMPLEMENTS WITH ABSTRACT CLASS
 ========================================================
-
-extends:
-- Reuses parent code
-- Child gets existing functionality
-- Child-parent relationship
-
-Dog extends Animal
-→ Dog IS AN Animal
-*/
-
-
-
-
-
-
-/*
-========================================================
-CASE 2:
-ABSTRACT WITH IMPLEMENTS
-========================================================
-
-implements:
-- Does NOT reuse code
-- Forces child to write all methods again
-- Works like a contract
 */
 
 abstract class Payment {
@@ -121,13 +41,7 @@ abstract class Payment {
 }
 
 /*
-UPIPayment implements Payment.
-
-UPIPayment MUST write:
-1. pay()
-2. refund()
-
-Even though Payment already has methods.
+UPIPayment MUST write all methods.
 */
 
 class UPIPayment implements Payment {
@@ -147,51 +61,88 @@ class UPIPayment implements Payment {
 
 /*
 ========================================================
-MAIN FUNCTION — IMPLEMENTS
+MAIN FUNCTION — ABSTRACT CLASS
 ========================================================
 */
 
-void main2() {
+void main() {
 
   UPIPayment upi = UPIPayment();
 
   upi.pay();
 
   upi.refund();
+
+  print('----------------');
 }
 
 /*
 ========================================================
-OUTPUT — IMPLEMENTS
+OUTPUT
 ========================================================
 
 UPI Payment Success
 UPI Refund Success
+*/
 
+
+
+
+
+
+/*
 ========================================================
-IMPORTANT UNDERSTANDING
+IMPLEMENTS WITH NORMAL CLASS
+========================================================
+*/
+
+class Vehicle {
+
+  void start() {
+
+    print('Vehicle started');
+  }
+}
+
+/*
+Even though Vehicle already has start() method,
+Car MUST rewrite it again.
+
+Because:
+implements does NOT reuse code.
+*/
+
+class Car implements Vehicle {
+
+  @override
+  void start() {
+
+    print('Car started');
+  }
+}
+
+/*
+========================================================
+MAIN FUNCTION — NORMAL CLASS
+========================================================
+*/
+
+void main2() {
+
+  Car car = Car();
+
+  car.start();
+}
+
+/*
+========================================================
+OUTPUT
 ========================================================
 
-implements:
-- No code reuse
-- Forces structure/rules
-- Child must write everything again
-
-UPIPayment implements Payment
-→ UPIPayment follows Payment contract
+Car started
 
 ========================================================
 MOST IMPORTANT INTERVIEW DIFFERENCE
-========================================================
-
-ABSTRACT + extends
-→ Reuse code + force some methods
-
-ABSTRACT + implements
-→ Only force rules, no code reuse
-
-========================================================
-SHORT MEMORY TRICK
 ========================================================
 
 extends
@@ -199,4 +150,14 @@ extends
 
 implements
 → WRITE all code yourself
+
+========================================================
+SHORT MEMORY TRICK
+========================================================
+
+extends
+→ Reuse code
+
+implements
+→ Follow rules
 */
