@@ -1,3 +1,10 @@
+/*
+
+The this keyword is used to refer to the current object, 
+and it helps Dart identify the class variable when constructor parameter names and class variable names are the same.
+If the names are different, then this is not needed.
+*/
+
 class Person {
   String? name;
   int? age;
