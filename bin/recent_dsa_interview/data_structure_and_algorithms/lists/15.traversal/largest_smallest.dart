@@ -1,4 +1,5 @@
 /*
+//60/1
 Maximum and minimum of an array using minimum number of comparisons
 Last Updated : 25 Oct, 2025
 Given an array of integers arr[], the task is to find the maximum and minimum elements in the array using the minimum number of comparisons.

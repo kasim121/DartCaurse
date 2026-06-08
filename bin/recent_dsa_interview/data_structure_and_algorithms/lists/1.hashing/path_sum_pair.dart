@@ -18,7 +18,7 @@
 
 void main() {
   List<int> nums1 = [2, 7, 11, 15];
-  List<int> nums2 = [3, 5, 1, 9];
+
 
   print("=== Brute ===");
   print(pairSumBruteForce(nums1, 9));   // true
