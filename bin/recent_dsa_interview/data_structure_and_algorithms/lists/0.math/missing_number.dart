@@ -36,24 +36,23 @@ Space Complexity: O(1)
 int missingNumberBrute(List<int> nums) {
   int n = nums.length;
 
-  for (int candidate = 0; candidate <= n; candidate++) {
+  for (int missing = 0; missing <= n; missing++) {
     bool found = false;
 
     for (int num in nums) {
-      if (num == candidate) {
+      if (num == missing) {
         found = true;
         break;
       }
     }
 
     if (!found) {
-      return candidate;
+      return missing;
     }
   }
 
   return -1;
 }
-
 /*
 ==================================================
 APPROACH 2: BETTER
