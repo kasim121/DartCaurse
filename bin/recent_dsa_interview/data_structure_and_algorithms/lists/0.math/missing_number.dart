@@ -1,5 +1,4 @@
 /*
-60/10
 ==================================================
 268. MISSING NUMBER
 LeetCode - Easy
@@ -8,12 +7,13 @@ LeetCode - Easy
 Problem:
 
 Given an array nums containing n distinct numbers
-in the range [0,n].
+in the range [0, n].
 
 Return the missing number.
 
 Example:
 
+Input:
 nums = [3,0,1]
 
 Output:
@@ -24,7 +24,6 @@ APPROACH 1: BRUTE FORCE
 PATTERN: LINEAR SEARCH
 ==================================================
 
-Definition:
 For every number from 0 to n,
 search the entire array.
 
@@ -34,7 +33,7 @@ Space Complexity: O(1)
 --------------------------------------------------
 */
 
-int missingNumberBruteForce(List<int> nums) {
+int missingNumberBrute(List<int> nums) {
   int n = nums.length;
 
   for (int candidate = 0; candidate <= n; candidate++) {
@@ -57,14 +56,13 @@ int missingNumberBruteForce(List<int> nums) {
 
 /*
 ==================================================
-APPROACH 2: HASHSET
+APPROACH 2: BETTER
 PATTERN: HASHING
 ==================================================
 
-Definition:
 Store all numbers in a HashSet.
 
-Then find which number from 0..n
+Check which number from 0 to n
 is missing.
 
 Time Complexity : O(n)
@@ -73,7 +71,7 @@ Space Complexity: O(n)
 --------------------------------------------------
 */
 
-int missingNumberHashSet(List<int> nums) {
+int missingNumberBetter(List<int> nums) {
   Set<int> set = nums.toSet();
 
   for (int i = 0; i <= nums.length; i++) {
@@ -87,40 +85,9 @@ int missingNumberHashSet(List<int> nums) {
 
 /*
 ==================================================
-APPROACH 3: SORTING
-PATTERN: SORTING
-==================================================
-
-Definition:
-Sort the array.
-
-Every value should equal its index.
-
-Time Complexity : O(n log n)
-Space Complexity: O(1)
-
---------------------------------------------------
-*/
-
-int missingNumberSorting(List<int> nums) {
-  nums.sort();
-
-  for (int i = 0; i < nums.length; i++) {
-    if (nums[i] != i) {
-      return i;
-    }
-  }
-
-  return nums.length;
-}
-
-/*
-==================================================
-APPROACH 4: MATH FORMULA
+APPROACH 3: OPTIMAL
 PATTERN: MATHEMATICS
 ==================================================
-
-Definition:
 
 Expected Sum:
 
@@ -140,7 +107,7 @@ Space Complexity: O(1)
 --------------------------------------------------
 */
 
-int missingNumberMath(List<int> nums) {
+int missingNumberOptimal(List<int> nums) {
   int n = nums.length;
 
   int expectedSum = n * (n + 1) ~/ 2;
@@ -156,89 +123,6 @@ int missingNumberMath(List<int> nums) {
 
 /*
 ==================================================
-APPROACH 5: XOR
-PATTERN: BIT MANIPULATION
-==================================================
-
-Property:
-
-a ^ a = 0
-a ^ 0 = a
-
-All matching numbers cancel out.
-
-Time Complexity : O(n)
-Space Complexity: O(1)
-
---------------------------------------------------
-*/
-
-int missingNumberXOR(List<int> nums) {
-  int xor = nums.length;
-
-  for (int i = 0; i < nums.length; i++) {
-    xor ^= i;
-    xor ^= nums[i];
-  }
-
-  return xor;
-}
-
-/*
-==================================================
-APPROACH 6: OPTIMAL
-PATTERN: INDEX MAPPING
-==================================================
-
-Observation:
-
-Numbers belong to range [0,n]
-
-Each value ideally belongs to:
-
-value -> index
-
-Example:
-
-0 -> index 0
-1 -> index 1
-2 -> index 2
-
-Use Cyclic Sort idea.
-
-Time Complexity : O(n)
-Space Complexity: O(1)
-
---------------------------------------------------
-*/
-
-int missingNumberOptimal(List<int> nums) {
-  int i = 0;
-
-  while (i < nums.length) {
-    int current = nums[i];
-
-    if (current < nums.length &&
-        nums[i] != nums[current]) {
-      int temp = nums[i];
-      nums[i] = nums[current];
-      nums[current] = temp;
-    } else {
-      i++;
-    }
-  }
-
-  for (int index = 0; index < nums.length; index++) {
-    if (nums[index] != index) {
-      return index;
-    }
-  }
-
-  return nums.length;
-}
-
-/*
-==================================================
 MAIN
 ==================================================
 */
@@ -246,17 +130,14 @@ MAIN
 void main() {
   List<int> nums = [3, 0, 1];
 
-  print(missingNumberBruteForce(List.from(nums)));
-  print(missingNumberHashSet(List.from(nums)));
-  print(missingNumberSorting(List.from(nums)));
-  print(missingNumberMath(List.from(nums)));
-  print(missingNumberXOR(List.from(nums)));
-  print(missingNumberOptimal(List.from(nums)));
+  print("Brute Force : ${missingNumberBrute(List.from(nums))}");
+  print("Better      : ${missingNumberBetter(List.from(nums))}");
+  print("Optimal     : ${missingNumberOptimal(List.from(nums))}");
 }
 
 /*
 ==================================================
-DRY RUN (MATH)
+DRY RUN
 ==================================================
 
 nums = [3,0,1]
@@ -265,13 +146,13 @@ n = 3
 
 Expected Sum:
 
-0+1+2+3 = 6
+0 + 1 + 2 + 3 = 6
 
 Actual Sum:
 
-3+0+1 = 4
+3 + 0 + 1 = 4
 
-Missing:
+Missing Number:
 
 6 - 4 = 2
 
@@ -279,30 +160,21 @@ Missing:
 INTERVIEW SUMMARY
 ==================================================
 
-Approach               Pattern
---------------------------------------------------
-Brute Force            Linear Search
-HashSet                Hashing
-Sorting                Sorting
-Math Formula           Mathematics
-XOR                    Bit Manipulation
-Optimal                Index Mapping
+Brute Force -> Linear Search
+Better      -> Hashing
+Optimal     -> Mathematics
 
---------------------------------------------------
-PRIMARY PATTERN
+Primary Pattern:
 
-✓ Index Mapping
+✓ Mathematics
 
-Other Important Patterns
+Related Pattern:
 
-✓ Math
-✓ XOR
 ✓ Hashing
 
---------------------------------------------------
-Folder
+Folder:
 
-10.indexmapping/
+01.Arrays/
 └── missing_number.dart
 
 ==================================================
