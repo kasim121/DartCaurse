@@ -1,203 +1,269 @@
-// FILE: complete_bitwise_and_division_guide.dart
+/*
+// &  (AND)         -> 1 only if BOTH bits are 1.
+// |  (OR)          -> 1 if ANY one bit is 1.
+// ^  (XOR)         -> 1 if bits are DIFFERENT.
+// ~  (NOT)         -> Flips every bit (0↔1).
+// << (Left Shift)  -> Moves bits left (×2 each shift).
+// >> (Right Shift) -> Moves bits right (÷2 each shift).
+*/
+/*
+==================================================
+29. DIVIDE TWO INTEGERS
+LeetCode - Medium
+==================================================
 
-// ======================================================
-// 🧾 MASTER FILE: SHIFT OPERATORS + DIVISION PROBLEM
-// ======================================================
-//
-// This file covers:
-// 1. Comparison operators (<, >)
-// 2. Bitwise shift operators (<<, >>)
-// 3. Binary understanding
-// 4. abs() concept
-// 5. Divide Two Integers (Brute Force)
-// 6. Divide Two Integers (Optimized using <<)
-//
-// ======================================================
+Problem:
 
-void main() {
+Given two integers dividend and divisor,
+divide two integers without using:
 
-  // ======================================================
-  // 1️⃣ COMPARISON OPERATORS
-  // ======================================================
-  int a = 5, b = 10;
+×
+/
+%
 
-  print(a < b); // true
-  print(a > b); // false
+Return the quotient.
 
-  // 👉 Just comparison, no binary involved
+The fractional part should be truncated.
 
+Example:
 
-  // ======================================================
-  // 2️⃣ LEFT SHIFT (<<)
-  // ======================================================
-  //
-  // Rule:
-  // x << n = x * (2^n)
+Input:
+dividend = 10
+divisor = 3
 
-  int x = 5;
+Output:
+3
 
-  print(x << 1); // 10
-  print(x << 2); // 20
+==================================================
+APPROACH 1: BRUTE FORCE
+PATTERN: MATHEMATICS
+==================================================
 
-  // 🔍 WHY?
-  //
-  // 5 = 00000101
-  //
-  // 5 << 1 → 00001010 = 10
-  // 5 << 2 → 00010100 = 20
-  //
-  // Binary weights:
-  // 128 64 32 16 8 4 2 1
-  //
-  // 00001010 → 8 + 2 = 10
-  // 00010100 → 16 + 4 = 20
+Definition:
 
+Keep subtracting divisor from dividend.
 
-  // ======================================================
-  // 3️⃣ RIGHT SHIFT (>>)
-  // ======================================================
-  //
-  // Rule:
-  // x >> n = x / (2^n)
+Every subtraction increases the quotient.
 
-  int y = 10;
+Time Complexity : O(dividend / divisor)
+Space Complexity: O(1)
 
-  print(y >> 1); // 5
-  print(y >> 2); // 2
+--------------------------------------------------
+*/
 
-  // 10 = 00001010
-  // 10 >> 1 → 00000101 = 5
-  // 10 >> 2 → 00000010 = 2
-
-
-  // ======================================================
-  // 4️⃣ MEMORY TRICKS
-  // ======================================================
-  //
-  // << → LEFT → LOAD → INCREASE → MULTIPLY
-  // >> → RIGHT → REMOVE → DECREASE → DIVIDE
-  //
-  // Short:
-  // << = double
-  // >> = half
-
-
-  // ======================================================
-  // 5️⃣ abs() CONCEPT
-  // ======================================================
-  //
-  // abs(x):
-  // if x >= 0 → x
-  // if x < 0  → -x
-  //
-  // Example:
-  print((-10).abs()); // 10
-  print((5).abs());   // 5
-
-
-  // ======================================================
-  // 6️⃣ DIVISION - BRUTE FORCE
-  // ======================================================
-  print(divideBruteForce(10, 3)); // 3
-
-
-  // ======================================================
-  // 7️⃣ DIVISION - OPTIMIZED
-  // ======================================================
-  print(divideOptimized(10, 3)); // 3
-}
-
-
-// ======================================================
-// 🔹 BRUTE FORCE DIVISION
-// ======================================================
 int divideBruteForce(int dividend, int divisor) {
-
+  // dividend = 10 | divisor = 3
   if (divisor == 0) {
+    //(divisor = 3 == 0 false)
     throw ArgumentError("Divisor cannot be zero");
   }
 
-  bool isNegative = (dividend < 0) ^ (divisor < 0);// false ^ false = false
-                                                   // true ^ true = false
-                                                   // false ^ true = true
-                                                   // true ^ false = true
+  bool isNegative =
+      (dividend < 0) ^
+      (divisor < 0); // 10 < 0 ^ divisor < 0 => isNegative = false;
 
-  int a = dividend.abs();// absolute value of dividend
-  // We use absolute values to handle negative numbers uniformly.
-  int b = divisor.abs();// absolute value of divisor
-  // We use absolute values to handle negative numbers uniformly.
+  int a = dividend.abs(); // a = 10
+  int b = divisor.abs(); // b = 3
 
   int quotient = 0;
 
-  // TRACE:
-  // 10 - 3 = 7 → q=1
-  // 7 - 3 = 4 → q=2
-  // 4 - 3 = 1 → q=3
-
   while (a >= b) {
+    // 10 >= 3 true
+    // 7 >= 3  tue
+    // 5 >= 3  true
+    // 2 >= 3  false;
     a -= b;
+    // 10 - 3 = 7
+    // 7 = 7 - 3 = 5
+    // 5 - 3 = 2
     quotient++;
+    // quotient = 0+1
+    // quotient = 1+1 = 2
+    // quotient = 2+1 = 3
   }
-
   return isNegative ? -quotient : quotient;
 }
 
+// Why this approach gets TLE:
+//
+// We subtract the divisor only once in each loop.
+//
+// Example:
+// 100 / 2
+// 100 -> 98 -> 96 -> ... -> 0
+// Total loops = 50
+//
+// Worst case:
+// 2147483647 / 1
+// Total loops = 2,147,483,647 ❌
+//
+// Time Complexity: O(dividend / divisor)
+//
+// Optimal solution uses bit manipulation (left shifts)
+// to subtract large multiples at once.
+//
+// Time Complexity: O(log n) ✅
 
-// ======================================================
-// 🔹 OPTIMIZED DIVISION USING <<
-// ======================================================
-int divideOptimized(int dividend, int divisor) {
+/*
+==================================================
+APPROACH 2: OPTIMAL
+PATTERN: BIT MANIPULATION
+==================================================
 
+Definition:
+
+Instead of subtracting one divisor at a time,
+keep doubling the divisor using left shift (<<).
+
+Example:
+
+3
+6
+12
+24
+
+Subtract the largest possible value each time.
+
+Time Complexity : O(log² n)
+Space Complexity: O(1)
+
+--------------------------------------------------
+*/
+
+/*
+// ==========================================================
+// MAIN DIFFERENCE: LEFT SHIFT (<<) vs RIGHT SHIFT (>>
+// ==========================================================
+//
+// LEFT SHIFT (<<)
+// ----------------
+// • Moves bits to the LEFT.
+// • Multiplies the number by 2 for each shift.
+//
+// Formula:
+// n << k = n * (2^k)
+//
+// Example:
+// 5 << 1 = 10
+// 5 << 2 = 20
+// 5 << 3 = 40
+//
+// Binary:
+// 5 = 00000101
+// 5 << 1 = 00001010 (10)
+//
+// ----------------------------------------------------------
+//
+// RIGHT SHIFT (>>
+// ----------------
+// • Moves bits to the RIGHT.
+// • Divides the number by 2 for each shift.
+//
+// Formula:
+// n >> k = n / (2^k)
+//
+// Example:
+// 40 >> 1 = 20
+// 40 >> 2 = 10
+// 40 >> 3 = 5
+//
+// Binary:
+// 40 = 00101000
+// 40 >> 1 = 00010100 (20)
+//
+// ==========================================================
+// EASY TRICK TO REMEMBER
+// ==========================================================
+//
+// <<  = Increase value (Multiply by 2)
+//
+// >>  = Decrease value (Divide by 2)
+//
+// Think of:
+//
+// <<  ← Moving LEFT  → Number gets BIGGER 📈
+//
+// >>  → Moving RIGHT → Number gets SMALLER 📉
+//
+// ==========================================================
+// USED IN "DIVIDE TWO INTEGERS"
+// ==========================================================
+//
+// Left Shift (<<):
+// Used to quickly find larger multiples of the divisor.
+//
+// Example:
+// 3 << 5 = 96
+//
+// Right Shift (>>):
+// Sometimes used to reduce/search values efficiently,
+// but the main division algorithm primarily relies on
+// LEFT SHIFT to build large multiples.
+// ==========================================================
+*/
+
+int divideOptimal(int dividend, int divisor) {
   if (divisor == 0) {
     throw ArgumentError("Divisor cannot be zero");
   }
 
-  bool isNegative = (dividend < 0) ^ (divisor < 0);
+  bool isNegative = (dividend < 0) ^ (divisor < 0); // 10 < 0 ^ 3 < 0 => false
 
-  int a = dividend.abs(); // 10
-  int b = divisor.abs();  // 3
+  int a = dividend.abs(); // a = |10| = 10
+  int b = divisor.abs(); // b = |3| = 3
 
   int quotient = 0;
 
-  // ===============================================
-  // 🔍 TRACE (10 / 3)
-  // ===============================================
-  //
-  // Step 1:
-  // temp = 3
-  // temp << 1 = 6 (valid)
-  // temp << 2 = 12 (too big)
-  //
-  // Use 6:
-  // a = 10 - 6 = 4
-  // quotient = 2
-  //
-  // Step 2:
-  // temp = 3
-  // temp << 1 = 6 (too big)
-  //
-  // Use 3:
-  // a = 4 - 3 = 1
-  // quotient = 3
-  //
-  // Done
+  // a = 10                                | a = 4
+  // b = 3                                 | b = 3
+  // quotient = 0                          | quotient = 2
 
   while (a >= b) {
+    // 10 >= 3 -> true                     | 4 >= 3 -> true
 
     int temp = b;
-    int multiple = 1;
+    // temp = 3                            | temp = 3
 
-    // doubling using <<
+    int multiple = 1;
+    // multiple = 1                        | multiple = 1
+
     while (a >= (temp << 1)) {
-      temp <<= 1;        // multiply by 2
-      multiple <<= 1;    // multiply by 2
+      // (10 >= (3 << 1))                  | (4 >= (3 << 1))
+      // (10 >= (3 * (2^1)))               | (4 >= (3 * (2^1)))
+      // (10 >= (3 * 2))                   | (4 >= (3 * 2))
+      // (10 >= 6) -> true                 | (4 >= 6) -> false
+
+      temp <<= 1;
+      // temp = 3 * 2                      |
+      // temp = 6                          |
+
+      multiple <<= 1;
+      // multiple = 1 * 2                  |
+      // multiple = 2                      |
+
+      // (10 >= (6 << 1))
+      // (10 >= (6 * (2^1)))
+      // (10 >= (6 * 2))
+      // (10 >= 12) -> false
     }
 
     a -= temp;
+    // a = 10 - 6 = 4                      | a = 4 - 3 = 1
+
     quotient += multiple;
+    // quotient = 0 + 2 = 2               | quotient = 2 + 1 = 3
   }
+
+  // 1 >= 3 -> false
+  // return 3
 
   return isNegative ? -quotient : quotient;
 }
 
+void main() {
+  int dividend = 10;
+  int divisor = 3;
 
+  print(divideBruteForce(dividend, divisor));
+  print(divideOptimal(dividend, divisor));
+}

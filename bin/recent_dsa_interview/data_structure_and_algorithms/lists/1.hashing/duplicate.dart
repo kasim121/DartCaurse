@@ -57,20 +57,20 @@ bool checkDuplicateSorting(List<int> nums) {
   return true;
 }
 
-// ----------------------------------------------------------------------
 // 3️⃣ HASHING (Optimal) ⭐
 // Pattern: Hashing (Set / Seen Elements)
 // Time: O(n), Space: O(n)
-// ----------------------------------------------------------------------
+
 bool checkDuplicateOptimized(List<int> nums) {
-  Set<int> seen = {};
+  Set<int> set = {};
 
   for (int num in nums) {
-    if (seen.contains(num)) {
-      return false;
+    if (set.contains(num)) {
+      return true; // Duplicate found
     }
-    seen.add(num);
+
+    set.add(num);
   }
 
-  return true;
+  return false; // No duplicate found
 }

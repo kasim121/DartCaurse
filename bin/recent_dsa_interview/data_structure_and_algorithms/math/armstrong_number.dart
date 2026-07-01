@@ -1,166 +1,93 @@
-// File: armstrong_number_interview.dart
-
-import 'dart:math';
-
-// PATTERN:
-// 1. Math (Digit Extraction)
-// 2. Power Calculation
-
-// PROBLEM:
-// Check if a number is an Armstrong number.
+// ============================================================
+// ARMSTRONG NUMBER
+// ============================================================
+//
+// Pattern:
+// Mathematics (Digit Extraction)
+//
+// Problem:
+// Check whether a number is an Armstrong number.
 //
 // Example:
-// 153 → 1³ + 5³ + 3³ = 153 → true
+//
+// 153
+//
+// Digits = 3
+//
+// 1³ + 5³ + 3³ = 153
+//
+// Output:
+// true
+//
+// Time Complexity : O(d)
+// Space Complexity: O(1)
+//
+// ============================================================
 
 void main() {
   List<int> tests = [153, 370, 371, 407, 123, 9474];
 
   for (int num in tests) {
-    print("Number: $num");
-
-    print("Brute Force (Custom Power) → ${isArmstrongBrute(num)}");
-
-    print("Optimized (Custom Power)  → ${isArmstrongOptimized(num)}");
-
-    print("Brute Force (pow)         → ${isArmstrongBrutePow(num)}");
-
-    print("Optimized (pow)           → ${isArmstrongOptimizedPow(num)}");
-
-    print("---------------------------------------------");
+    print("$num -> ${isArmstrong(num)}");
   }
 }
 
-// ============================================================
-// 🎯 INTERVIEW FLOW
-// ============================================================
-
-// 1️⃣ Understanding:
-// "Extract digits, raise to power, sum them."
-
-// 2️⃣ Brute:
-// "Store digits first, then process → extra space"
-
-// 3️⃣ Optimal ⭐:
-// "Process digits in single loop → O(d), O(1)"
-
-// ============================================================
-// 1️⃣ BRUTE FORCE (Custom Power Function)
-// Time: O(d)
-// Space: O(d)
-// ============================================================
 // ============================================================
 // CUSTOM POWER FUNCTION
 // ============================================================
 
-int power(int base, int exp) {
+int power(int base, int exponent) {
+  //base = 3, exponent = 3
   int result = 1;
 
-  for (int i = 0; i < exp; i++) {
+  for (int i = 0; i < exponent; i++) {
+    // i = 0; 0 < 3   true
+    // i = 1; 1 < 3;  true
+    // i = 2; 2 < 3;  true
+    // i = 3; 3 < 3   false;
     result *= base;
+    // for 1 = 0; result = ( 1 * 3 = 3 )
+    // for i = 1; result = ( 3 * 3 = 9 )
+    // for i = 2; result = ( 9 * 3 = 27)
   }
 
-  return result;
-}
-
-bool isArmstrongBrute(int num) {
-  int original = num;
-
-  List<int> digits = [];
-
-  // Store digits
-  while (num > 0) {
-    digits.add(num % 10);
-
-    num ~/= 10;
-  }
-
-  int expValue = digits.length;
-
-  int sum = 0;
-
-  // Compute power sum
-  for (int baseValue in digits) {
-    sum += power(baseValue, expValue);
-  }
-
-  return sum == original;
+  return result; //27
 }
 
 // ============================================================
-// 2️⃣ OPTIMIZED ⭐ (Custom Power Function)
-// Time: O(d)
-// Space: O(1)
+// OPTIMAL
+// Pattern: Mathematics (Digit Extraction)
 // ============================================================
 
-bool isArmstrongOptimized(int num) {
-  int original = num;
+bool isArmstrong(int num) {
+  //153
+  int original = num; // original = 153
 
-  int expValue = num.toString().length;
+  // Number of digits
+  int exponent = num.toString().length; // exponent = nums."153" = 3
 
   int sum = 0;
 
   while (num > 0) {
-    int baseValue = num % 10;
+    // 153 > 0 true
+    // 15  > 0 true
+    // 1   > 0 true
+    // 0 > 0   false
+    int digit = num % 10;
+    // digit = 153 % 10 = 3
+    // digit = 15  % 10 = 5
+    // digit = 1 % 10 = 1
+    sum += power(digit, exponent);
 
-    sum += power(baseValue, expValue);
-
-    num ~/= 10;
-  }
-
-  return sum == original;
-}
-
-// ============================================================
-// 3️⃣ BRUTE FORCE (Using Inbuilt pow())
-// Time: O(d)
-// Space: O(d)
-// ============================================================
-
-bool isArmstrongBrutePow(int num) {
-  int original = num;
-
-  List<int> digits = [];
-
-  while (num > 0) {
-    digits.add(num % 10);
+    // sum = 0 + [pow(3,3) = result = 27] = sum = 0 + 27 = sum = 27
+    // sum = 27 + [pow(5,3) = result = 125] = sum = 27 + 125  = 152
+    //sum = 152 + [pow(1,3) = result = 1] = sum = 152 + 1 = sum 153
 
     num ~/= 10;
+    // 153~/10 = 15
+    // 15~/10 = 1
+    // 1~/10 = 0
   }
 
-  int expValue = digits.length;
-
-  int sum = 0;
-
-  for (int baseValue in digits) {
-    /// pow() returns num
-    /// so convert to int
-    sum += pow(baseValue, expValue).toInt();
-  }
-
-  return sum == original;
-}
-
-// ============================================================
-// 4️⃣ OPTIMIZED ⭐ (Using Inbuilt pow())
-// Time: O(d)
-// Space: O(1)
-// ============================================================
-
-bool isArmstrongOptimizedPow(int num) {
-  int original = num;
-
-  int expValue = num.toString().length;
-
-  int sum = 0;
-
-  while (num > 0) {
-    int baseValue = num % 10;
-
-    /// Using inbuilt pow()
-    sum += pow(baseValue, expValue).toInt();
-
-    num ~/= 10;
-  }
-
-  return sum == original;
+  return sum == original; // (sum 153 == original = 153)  => true
 }
