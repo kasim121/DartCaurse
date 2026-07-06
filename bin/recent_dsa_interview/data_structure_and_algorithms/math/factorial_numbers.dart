@@ -11,7 +11,7 @@
 // 5! = 5 × 4 × 3 × 2 × 1 = 120
 
 void main() {
-  List<int> tests = [0, 1, 5, 7];
+  List<int> tests = [0, 1, 5, 7,4];
 
   for (int n in tests) {
     print("n = $n");

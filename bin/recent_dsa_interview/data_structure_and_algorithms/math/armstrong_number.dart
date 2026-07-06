@@ -30,6 +30,10 @@ void main() {
   for (int num in tests) {
     print("$num -> ${isArmstrong(num)}");
   }
+
+    List<int> tests1 = [153, 370, 371, 407, 123, 9474];
+
+  print(getArmstrongNumbers(tests1));
 }
 
 // ============================================================
@@ -90,4 +94,13 @@ bool isArmstrong(int num) {
   }
 
   return sum == original; // (sum 153 == original = 153)  => true
+}
+List<int> getArmstrongNumbers(List<int> nums){
+  List<int> result = [];
+  for(var num in nums){
+    if(isArmstrong(num)){
+      result.add(num);
+    }
+  }
+  return result;
 }

@@ -24,10 +24,10 @@
 // ======================================================
 
 void main() {
-  int n = 29;
+  int n = 29; 
   int range = 50;
 
-  print("Is $n Prime? (Brute)  : ${isPrimeBrute(n)}");
+  print("Is 4 Prime? (Brute)  : ${isPrimeBrute(4)}");
   print("Is $n Prime? (Better) : ${isPrimeBetter(n)}");
 
   print("\nPrimes up to $range (Brute)");
@@ -268,7 +268,7 @@ List<int> primesBrute(int n) {
 // PRINT PRIMES (OPTIMAL)
 //
 // Sieve of Eratosthenes
-//
+// 
 // Time : O(n log log n)
 // Space: O(n)
 // ======================================================

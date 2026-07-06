@@ -207,19 +207,19 @@ int divideOptimal(int dividend, int divisor) {
     throw ArgumentError("Divisor cannot be zero");
   }
 
-  bool isNegative = (dividend < 0) ^ (divisor < 0); // 10 < 0 ^ 3 < 0 => false
+  bool isNegative = (dividend < 0) ^ (divisor < 0); // 100 < 0 ^ 3 < 0 => false
 
-  int a = dividend.abs(); // a = |10| = 10
+  int a = dividend.abs(); // a = |100| = 100
   int b = divisor.abs(); // b = |3| = 3
 
   int quotient = 0;
 
-  // a = 10                                | a = 4
+  // a = 100                               | a = 4
   // b = 3                                 | b = 3
-  // quotient = 0                          | quotient = 2
+  // quotient = 0                          | quotient = 32
 
   while (a >= b) {
-    // 10 >= 3 -> true                     | 4 >= 3 -> true
+    // 100 >= 3 -> true                    | 4 >= 3 -> true
 
     int temp = b;
     // temp = 3                            | temp = 3
@@ -228,38 +228,54 @@ int divideOptimal(int dividend, int divisor) {
     // multiple = 1                        | multiple = 1
 
     while (a >= (temp << 1)) {
-      // (10 >= (3 << 1))                  | (4 >= (3 << 1))
-      // (10 >= (3 * (2^1)))               | (4 >= (3 * (2^1)))
-      // (10 >= (3 * 2))                   | (4 >= (3 * 2))
-      // (10 >= 6) -> true                 | (4 >= 6) -> false
+      // (100 >= (3 << 1))                 | (4 >= (3 << 1))
+      // (100 >= (3 * (2^1)))              | (4 >= (3 * (2^1)))
+      // (100 >= (3 * 2))                  | (4 >= (3 * 2))
+      // (100 >= 6) -> true                | (4 >= 6) -> false
 
       temp <<= 1;
-      // temp = 3 * 2                      |
-      // temp = 6                          |
+      // temp = 3 * 2 = 6
+      // temp = 6
 
       multiple <<= 1;
-      // multiple = 1 * 2                  |
-      // multiple = 2                      |
+      // multiple = 1 * 2 = 2
 
-      // (10 >= (6 << 1))
-      // (10 >= (6 * (2^1)))
-      // (10 >= (6 * 2))
-      // (10 >= 12) -> false
+      // (100 >= (6 << 1))
+      // (100 >= 12) -> true
+      //
+      // temp = 12
+      // multiple = 4
+      //
+      // (100 >= 24) -> true
+      //
+      // temp = 24
+      // multiple = 8
+      //
+      // (100 >= 48) -> true
+      //
+      // temp = 48
+      // multiple = 16
+      //
+      // (100 >= 96) -> true
+      //
+      // temp = 96
+      // multiple = 32
+      //
+      // (100 >= 192) -> false
     }
 
     a -= temp;
-    // a = 10 - 6 = 4                      | a = 4 - 3 = 1
+    // a = 100 - 96 = 4                    | a = 4 - 3 = 1
 
     quotient += multiple;
-    // quotient = 0 + 2 = 2               | quotient = 2 + 1 = 3
+    // quotient = 0 + 32 = 32             | quotient = 32 + 1 = 33
   }
 
   // 1 >= 3 -> false
-  // return 3
+  // return 33
 
   return isNegative ? -quotient : quotient;
 }
-
 void main() {
   int dividend = 10;
   int divisor = 3;
