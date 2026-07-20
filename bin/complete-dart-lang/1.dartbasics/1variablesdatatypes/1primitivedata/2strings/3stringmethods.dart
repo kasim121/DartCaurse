@@ -41,71 +41,182 @@ These methods, techniques, and algorithms will help you handle a wide variety of
 void main() {
   String text = "  Dart Programming Language  ";
 
+  // ==========================================================
+  // Input:
+  // "  Dart Programming Language  "
+  // Output:
+  // "  DART PROGRAMMING LANGUAGE  "
+  // ==========================================================
   // 1. toUpperCase() - Converts all characters to uppercase
   String upperText = text.toUpperCase();
   print('Uppercase: $upperText');
 
+  // ==========================================================
+  // Input:
+  // "  Dart Programming Language  "
+  // Output:
+  // "  dart programming language  "
+  // ==========================================================
   // 2. toLowerCase() - Converts all characters to lowercase
   String lowerText = text.toLowerCase();
   print('Lowercase: $lowerText');
 
-  // 3. trim() - Removes whitespace from both ends of a string
+  // ==========================================================
+  // Input:
+  // "  Dart Programming Language  "
+  // Output:
+  // "Dart Programming Language"
+  // ==========================================================
+  // 3. trim() - Removes whitespace from both ends
   String trimmedText = text.trim();
   print('Trimmed: "$trimmedText"');
 
-  // 4. leftTrim() - Removes whitespace from the start of a string
+  // ==========================================================
+  // Input:
+  // "  Dart Programming Language  "
+  // Output:
+  // "Dart Programming Language  "
+  // ==========================================================
+  // 4. leftTrim() - Removes whitespace from the start
   String leftTrimmedText = text.replaceFirst(RegExp(r'^\s+'), '');
   print('Left Trimmed: "$leftTrimmedText"');
 
-  // 5. rightTrim() - Removes whitespace from the end of a string
+  // ==========================================================
+  // Input:
+  // "  Dart Programming Language  "
+  // Output:
+  // "  Dart Programming Language"
+  // ==========================================================
+  // 5. rightTrim() - Removes whitespace from the end
   String rightTrimmedText = text.replaceFirst(RegExp(r'\s+$'), '');
   print('Right Trimmed: "$rightTrimmedText"');
 
-  // 6. split() - Splits a string into an array of substrings based on a delimiter
+  // ==========================================================
+  // Input:
+  // "  Dart Programming Language  "
+  // Delimiter:
+  // " "
+  // Output:
+  // [, , Dart, Programming, Language, , ]
+  // ==========================================================
+  // 6. split() - Splits a string into a list
   List<String> words = text.split(' ');
   print('Split: $words');
 
-  // 7. substring(start, end) - Extracts characters from a string between specified indices
+  // ==========================================================
+  // Input:
+  // "  Dart Programming Language  "
+  // Start Index: 2
+  // End Index: 6
+  // Output:
+  // "Dart"
+  // ==========================================================
+  // 7. substring(start, end) - Extracts part of the string
   String substringText = text.substring(2, 6);
   print('Substring (2, 6): "$substringText"');
 
-  // 8. replace(old, new) - Replaces occurrences of a specified substring with another substring
+  // ==========================================================
+  // Input:
+  // "  Dart Programming Language  "
+  // Replace:
+  // Dart -> Flutter
+  // Output:
+  // "  Flutter Programming Language  "
+  // ==========================================================
+  // 8. replaceFirst() - Replaces first occurrence
   String replacedText = text.replaceFirst('Dart', 'Flutter');
   print('Replaced "Dart" with "Flutter": "$replacedText"');
 
-  // 9. replaceAll(pattern, replacement) - Replaces all occurrences of a pattern with a new substring
+  // ==========================================================
+  // Input:
+  // "  Dart Programming Language  "
+  // Replace:
+  // a -> @
+  // Output:
+  // "  D@rt Progr@mming L@ngu@ge  "
+  // ==========================================================
+  // 9. replaceAll() - Replaces all occurrences
   String replacedAllText = text.replaceAll('a', '@');
   print('Replaced all "a" with "@": "$replacedAllText"');
 
-  // 10. indexOf(substring) - Returns the index of the first occurrence of a substring
+  // ==========================================================
+  // Input:
+  // "Programming"
+  // Output:
+  // 7
+  // ==========================================================
+  // 10. indexOf() - Finds first occurrence
   int index = text.indexOf('Programming');
   print('Index of "Programming": $index');
 
-  // 11. lastIndexOf(substring) - Returns the index of the last occurrence of a substring
+  // ==========================================================
+  // Input:
+  // "a"
+  // Output:
+  // 22
+  // ==========================================================
+  // 11. lastIndexOf() - Finds last occurrence
   int lastIndex = text.lastIndexOf('a');
   print('Last index of "a": $lastIndex');
 
-  // 12. contains(substring) - Checks if a string contains a specified substring
+  // ==========================================================
+  // Input:
+  // "Dart"
+  // Output:
+  // true
+  // ==========================================================
+  // 12. contains() - Checks substring exists
   bool containsDart = text.contains('Dart');
   print('Contains "Dart": $containsDart');
 
-  // 13. charAt(index) - Accesses the character at a specific index in the string
-  String charAt = text[3]; // Accessing character at index 3
+  // ==========================================================
+  // Input:
+  // Index: 3
+  // Output:
+  // "a"
+  // ==========================================================
+  // 13. [] (Character at index)
+  String charAt = text[3];
   print('Character at index 3: "$charAt"');
 
-  // 14. length - Retrieves the length of the string
+  // ==========================================================
+  // Input:
+  // "  Dart Programming Language  "
+  // Output:
+  // 29
+  // ==========================================================
+  // 14. length - Returns total characters
   int length = text.length;
   print('Length of string: $length');
 
-  // 15. startsWith(prefix) - Checks if a string starts with a specific prefix
+  // ==========================================================
+  // Input:
+  // "  Dart"
+  // Output:
+  // true
+  // ==========================================================
+  // 15. startsWith() - Checks starting text
   bool startsWithDart = text.startsWith('  Dart');
   print('Starts with "  Dart": $startsWithDart');
 
-  // 16. endsWith(suffix) - Checks if a string ends with a specific suffix
+  // ==========================================================
+  // Input:
+  // "Language  "
+  // Output:
+  // true
+  // ==========================================================
+  // 16. endsWith() - Checks ending text
   bool endsWithLanguage = text.endsWith('Language  ');
   print('Ends with "Language  ": $endsWithLanguage');
 
-  // 17. Pattern Matching (Regular Expressions) - Example for complex pattern validation
+  // ==========================================================
+  // Input:
+  // Pattern:
+  // \bDart\b
+  // Output:
+  // true
+  // ==========================================================
+  // 17. RegExp - Pattern matching
   RegExp regExp = RegExp(r'\bDart\b');
   bool matches = regExp.hasMatch(text);
   print('Matches "Dart" in text: $matches');
