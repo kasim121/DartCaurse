@@ -1,74 +1,29 @@
-/*
-CONST vs FINAL (INTERVIEW)
-
-  // In Dart, we use var and dynamic when we want to store values.
+void main() {
+  // In Dart, we use final and const when we don’t want a value to change.
   //
-  // var is used when Dart can understand the type from the value.
-  // Once the type is set, we cannot change it to another type.
-  // So it keeps the code safe and helps avoid type mistakes.
+  // final is used for values that come while the app is running.
+  // Once we assign it, we cannot change it again.
+  // So if someone tries to update that value later by mistake,
+  // Dart will not allow it. This keeps the data safe and helps avoid bugs in the app.
   //
-  // dynamic is used when the type can change.
-  // We can store any type of value in it, and later change it to another type.
-  // It is flexible, but we have to be careful because mistakes can happen at runtime.
+  // const is used for values that are already known before the app starts.
+  // Like app name, colors, or route names.
+  // Dart creates them once and reuses them, so it also saves memory.
   //
   // So the simple difference is —
-  // var has a fixed type after assignment, and dynamic can change type anytime.
+  // final is for runtime values, and const is for compile-time values.
 
-What it is:
-- const: compile-time constant. Value must be known before the program runs.
-- final: runtime constant. Assigned exactly once, but value can depend on runtime.
+  // final example (runtime)
+  final employeeId = "EMP123";
+  final currentTime = DateTime.now();
 
-Why it matters:
-const enables optimizations (objects can be canonicalized / reused).
-final is for values computed at runtime (DateTime.now(), API responses).
+  print(employeeId);
+  print(currentTime);
 
-Common Q&A:
-- const int x = 5;     → known at compile time.
-- final time = DateTime.now(); → known only at runtime.
-- const list elements must also be const.
-- const constructors create compile-time constant objects (e.g. const Point(1, 2)).
-- Instance fields: only final or const (not var).
-*/
-
-void main() {
-  // --- const: compile-time ---
+  // const example (compile-time)
+  const appName = "eHRMS";
   const pi = 3.14159;
-  const greeting = 'Hello';
-  const numbers = [1, 2, 3];
 
-  print('const pi = $pi');
-  print('const greeting = $greeting');
-  print('const numbers = $numbers');
-
-  // pi = 3.14;           // Compile error: const cannot be reassigned
-  // const runtime = DateTime.now(); // Compile error: not compile-time constant
-
-  // --- final: runtime, assign once ---
-  final now = DateTime.now();
-  final userId = fetchUserId();
-  print('\nfinal now = $now');
-  print('final userId = $userId');
-
-  // now = DateTime.now(); // Compile error: final cannot be reassigned
-
-  // --- const constructor ---
-  const origin = Point(0, 0);
-  const alsoOrigin = Point(0, 0);
-  print('\nconst origin = $origin');
-  print('Same instance? ${identical(origin, alsoOrigin)}'); // true — canonicalized
-
-  final dynamicPoint = Point(3, 4); // non-const constructor call
-  print('final dynamicPoint = $dynamicPoint');
-}
-
-int fetchUserId() => 42;
-
-class Point {
-  final int x;
-  final int y;
-
-  const Point(this.x, this.y);
-
-  @override
-  String toString() => 'Point($x, $y)';
+  print(appName);
+  print(pi);
 }
