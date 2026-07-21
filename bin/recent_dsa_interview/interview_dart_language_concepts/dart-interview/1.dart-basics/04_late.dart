@@ -1,6 +1,18 @@
 /*
 LATE KEYWORD (INTERVIEW)
 
+Speaking as:
+"In Dart, `late` means I’m telling the compiler: this non-nullable variable will
+definitely be initialized before it’s used — just not right now.
+There are two main cases I use it for.
+First, deferred assignment: like `late String name;` — I promise I’ll assign it
+before reading it, otherwise I get a LateInitializationError at runtime.
+Second, lazy initialization: like `late final db = openDatabase();` — the
+initializer runs only on first access, and for `late final` only once.
+I use it in Flutter for things set in `initState`, dependency injection, or to
+break circular dependencies — not as a shortcut to dodge null safety. If
+something might truly be null, I use `String?`, not `late`."
+
 What it is:
 `late` tells Dart a non-nullable variable will be initialized before first use.
 It supports lazy initialization (initializer runs on first access).
