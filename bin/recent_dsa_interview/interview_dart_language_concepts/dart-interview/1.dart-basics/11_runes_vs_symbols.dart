@@ -1,49 +1,82 @@
 /*
-Runes vs Symbols (INTERVIEW)
+==========================================================
+SPEAKING ANSWER (easy)
+==========================================================
+"Runes are for Unicode characters like emoji.
+Normal string length can be wrong for emoji,
+so we use .runes to count real characters.
 
-What it is:
-- Runes: Unicode code points of a string (handles emoji, multi-byte chars).
-- Symbol: compile-time constant identifier for reflection (#name).
+Symbol is just a name tag like #username.
+We rarely use Symbol in normal Flutter apps.
+Runes matter more for interview."
+==========================================================
 
-Why it matters:
-Strings in Dart are UTF-16 sequences; emoji/special chars may use multiple
-code units. Runes give correct character-level iteration. Symbols are used
-for mirrors/reflection and library-private identifiers.
-
-Common Q&A:
-- 'A'.runes → (65,) — Unicode code point of 'A'.
-- '😀'.length may be 2 (UTF-16 units), but '😀'.runes.length is 1.
-- String.fromCharCodes(runes) rebuilds a string from code points.
-- Symbol('name') vs #name — #name is const and preferred.
-- Symbols are rarely used in day-to-day Flutter; runes matter for i18n/emoji.
+HOW THIS CAME IN PICTURE (from start)
+==========================================================
+1) Regular code: we use String every day
+2) Problem: emoji is special — one emoji can take 2 units
+3) So Dart gave us Runes → correct character count
+4) Symbol is separate → used for reflection / name identity
+   (not needed for normal app code)
+==========================================================
 */
 
 void main() {
-  // --- Runes: Unicode code points ---
-  const text = 'A';
-  print("'A' runes: ${text.runes}"); // (65,)
+  // =====================================================
+  // PART 1: REGULAR STRING (normal code)
+  // =====================================================
+  String name = 'Kasim';
+  print(name); // Kasim
+  print(name.length); // 5  ← normal, works fine
 
-  const emoji = '😀';
-  print("'😀' length (UTF-16 units): ${emoji.length}");
-  print("'😀' runes length: ${emoji.runes.length}");
-  print("'😀' runes: ${emoji.runes}");
 
-  const mixed = 'Hi 👋';
-  print('\nIterate by rune (correct for emoji):');
-  for (final rune in mixed.runes) {
-    print('  ${String.fromCharCode(rune)} → U+${rune.toRadixString(16).toUpperCase()}');
-  }
+  // =====================================================
+  // PART 2: THE PROBLEM (why Runes came)
+  // =====================================================
+  // Emoji looks like 1 character, but String.length
+  // counts UTF-16 units, not real characters.
 
-  // --- Symbol: compile-time identifier ---
-  const sym1 = #username;
-  const sym2 = #username;
-  const sym3 = #password;
+  String emoji = '😀';
 
-  print('\nSymbol #username: $sym1');
-  print('identical(#username, #username)? ${identical(sym1, sym2)}');
-  print('identical(#username, #password)? ${identical(sym1, sym3)}');
+  // WITHOUT Runes (regular String)
+  print(emoji.length); // 2  ← problem! looks wrong for interview
+  // why? emoji uses 2 code units inside String
 
-  // --- Symbol use case: reflection / code generation ---
-  print('\nSymbol toString: $sym1'); // Symbol("username")
-  // Symbols are used in dart:mirrors, NoSuchMethod forwarding, and codegen.
+  // WITH Runes
+  print(emoji.runes.length); // 1  ← correct: 1 real character
+  // why? runes count Unicode code points (real characters)
+
+
+  // =====================================================
+  // PART 3: WITH vs WITHOUT (side by side)
+  // =====================================================
+  String text = 'Hi 👋';
+
+  // WITHOUT runes — may break emoji
+  print(text.length); // 5  (H i space + emoji as 2 units)
+
+  // WITH runes — correct characters
+  print(text.runes.length); // 4  (H, i, space, wave) ← better
+
+
+  // =====================================================
+  // PART 4: SYMBOL (separate topic — rare)
+  // =====================================================
+  // Symbol = a compile-time name tag
+  // Regular code: we use String names
+  String key1 = 'username';
+
+  // Symbol style (advanced / reflection)
+  Symbol key2 = #username;
+
+  print(key1); // username
+  print(key2); // Symbol("username")
+
+  // WHY Symbol exists?
+  // For dart:mirrors / reflection / code tools
+  // NOT for normal Flutter UI code
+
+  // Interview tip:
+  // Focus on Runes (emoji problem).
+  // Symbol = just know it is #name, rarely used.
 }

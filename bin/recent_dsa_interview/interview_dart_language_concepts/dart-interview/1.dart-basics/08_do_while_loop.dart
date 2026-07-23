@@ -1,43 +1,27 @@
 /*
-DO-WHILE vs WHILE (INTERVIEW)
-
-What it is:
-- while: checks condition FIRST, body may never run.
-- do-while: runs body FIRST, then checks condition (runs at least once).
-
-Why it matters:
-Use do-while when you need guaranteed first execution — menus, retries,
-input validation loops ("ask until valid").
-
-Common Q&A:
-- while (cond) { } → 0 iterations if cond is false initially.
-- do { } while (cond); → always 1+ iterations.
-- Dart do-while requires trailing semicolon: do { } while (x);
-- Prefer while when zero iterations is valid; do-while when it is not.
+==========================================================
+SPEAKING ANSWER (easy)
+==========================================================
+"do-while runs the body first, then checks the condition.
+So the loop always runs at least one time."
+==========================================================
 */
 
 void main() {
-  print('=== while loop (may run 0 times) ===');
-  var i = 10;
-  while (i < 5) {
-    print('while body: i = $i');
+  int i = 1;
+
+  // full syntax
+  // do-while = BODY FIRST, then CONDITION
+  // so print(i) with i=1 runs BEFORE checking i <= 5
+  do {
+    print(i); // runs first → prints 1 (before condition)
     i++;
-  }
-  print('while finished without entering body\n');
+  } while (i <= 5); // condition checked AFTER body
 
-  print('=== do-while loop (runs at least once) ===');
-  var j = 10;
-  do {
-    print('do-while body: j = $j');
-    j++;
-  } while (j < 5);
-  print('do-while finished after one iteration\n');
-
-  // --- Practical: menu / retry pattern ---
-  print('=== Practical: execute then validate ===');
-  var attempts = 0;
-  do {
-    attempts++;
-    print('Attempt $attempts: processing...');
-  } while (attempts < 3);
+  // TRACE (what print shows each time)
+  // first:  print(1) → i becomes 2 → 2 <= 5? YES
+  // second: print(2) → i becomes 3 → 3 <= 5? YES
+  // third:  print(3) → i becomes 4 → 4 <= 5? YES
+  // fourth: print(4) → i becomes 5 → 5 <= 5? YES
+  // fifth:  print(5) → i becomes 6 → 6 <= 5? NO → STOP
 }
