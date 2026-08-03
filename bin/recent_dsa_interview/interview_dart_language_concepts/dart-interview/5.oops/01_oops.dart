@@ -1,102 +1,440 @@
-/*
- * INTERVIEW: OOP — Encapsulation, Inheritance, Polymorphism, Abstraction
- *
- * Q: What are the four pillars of OOP?
- * A: Encapsulation (hide internal state), Inheritance (reuse via is-a),
- *    Polymorphism (same interface, different behavior), Abstraction
- *    (expose essentials, hide complexity).
- *
- * Q: How does Dart support encapsulation?
- * A: Private members start with _ (library-private). Public API via
- *    getters/setters. No true "private class" keyword — use _ prefix.
- *
- * Q: What is polymorphism in Dart?
- * A: A parent reference can hold a child object. Method calls resolve
- *    to the runtime type (virtual dispatch). @override in subclasses.
- *
- * Q: Abstraction in Dart?
- * A: abstract classes define contracts without full implementation.
- *    Callers depend on the abstract type, not concrete classes.
- */
+// ============================================================
+// OOP (Object-Oriented Programming) - Flutter/Dart Interview
+// ============================================================
+//
+// OOP has four main pillars:
+// 1. Encapsulation
+// 2. Abstraction
+// 3. Inheritance
+// 4. Polymorphism
+//
+// ============================================================
 
-void main() {
-  // --- Encapsulation: private _balance, public deposit/withdraw ---
-  final account = CurrentAccount('ACC-001');
-  account.deposit(500);
-  account.withdraw(120);
-  print('Balance: ${account.balance}'); // via getter
-  // account._balance = 999; // COMPILE ERROR — _balance is private
 
-  // --- Inheritance: SavingsAccount IS-A BankAccount ---
-  final savings = SavingsAccount('SAV-001', interestRate: 0.05);
-  savings.deposit(1000);
-  savings.applyInterest();
-  print('Savings balance: ${savings.balance}');
 
-  // --- Polymorphism: parent type, child behavior ---
-  final List<BankAccount> accounts = [account, savings];
-  for (final acct in accounts) {
-    print('${acct.accountId} → ${acct.describe()}'); // runtime type decides
-  }
+// ============================================================
+// 1. Encapsulation
+// ============================================================
 
-  // --- Abstraction: depend on PaymentMethod, not concrete class ---
-  void checkout(PaymentMethod method, double amount) {
-    print('Paid \$${amount.toStringAsFixed(2)} via ${method.pay(amount)}');
-  }
+// Definition:
+// Encapsulation means keeping data and the methods that operate
+// on that data together while preventing direct access to the data.
 
-  checkout(CreditCardPayment(), 49.99);
-  checkout(UPIPayment(), 19.50);
+// What problem does it solve?
+// It prevents uncontrolled access to data.
+
+// Interview Answer:
+//
+// "Encapsulation is about protecting an object's data.
+// Without encapsulation, anyone can modify data directly,
+// which can lead to invalid or unexpected values.
+//
+// With encapsulation, we control how data is accessed or modified,
+// making the code safer and easier to maintain."
+
+
+// ---------------------
+// Without Encapsulation (BAD)
+// ---------------------
+// Problem: anyone can set invalid balance directly
+
+class BankAccountWithout {
+  double balance = 1000;
 }
 
-// Encapsulation + Abstraction base
-abstract class BankAccount {
-  BankAccount(this.accountId);
+void withoutEncapsulation() {
+  final account = BankAccountWithout();
+  // input: balance = -5000 (invalid, no check)
+  account.balance = -5000;
+  print(account.balance); // output: -5000
+  // bad: invalid data allowed
+}
 
-  final String accountId;
-  double _balance = 0;
+
+// ------------------
+// With Encapsulation (GOOD)
+// ------------------
+// Solution: private field + controlled deposit method
+
+class BankAccount {
+  double _balance = 1000;
 
   double get balance => _balance;
 
   void deposit(double amount) {
-    if (amount > 0) _balance += amount;
+    if (amount > 0) {
+      _balance += amount;
+    }
   }
+}
 
-  void withdraw(double amount) {
-    if (amount > 0 && amount <= _balance) _balance -= amount;
+void withEncapsulation() {
+  final account = BankAccount();
+  // input: deposit(500)
+  account.deposit(500);
+  print(account.balance); // output: 1500
+  // good: data changed only through safe method
+}
+
+
+
+
+
+// ============================================================
+// 2. Abstraction
+// ============================================================
+
+// Definition:
+// Abstraction means hiding implementation details and exposing
+// only the required functionality.
+
+// What problem does it solve?
+// It hides unnecessary implementation details.
+
+// Interview Answer:
+//
+// "Abstraction hides how something works internally.
+// Without abstraction, every class needs to know the internal
+// implementation.
+//
+// With abstraction, we expose only what's needed,
+// reducing complexity and keeping the code loosely coupled."
+
+
+// ---------------------
+// Without Abstraction (BAD)
+// ---------------------
+// Problem: code depends on concrete ApiService details
+
+class ApiService {
+  List<String> fetchUsers() {
+    print("Calling API...");
+    return ["John", "Alex"];
   }
-
-  String describe(); // abstract — subclasses must implement
 }
 
-class SavingsAccount extends BankAccount {
-  SavingsAccount(super.accountId, {required this.interestRate});
+void withoutAbstraction() {
+  final api = ApiService();
+  // input: fetchUsers() on concrete class
+  final users = api.fetchUsers();
+  // output: Calling API...
+  print(users); // output: [John, Alex]
+  // bad: hard to replace API with local DB later
+}
 
-  final double interestRate;
 
-  void applyInterest() => _balance += _balance * interestRate;
+// ------------------
+// With Abstraction (GOOD)
+// ------------------
+// Solution: depend on abstract UserRepository only
 
+abstract class UserRepository {
+  List<String> getUsers();
+}
+
+class ApiUserRepository implements UserRepository {
   @override
-  String describe() => 'Savings (\$${balance.toStringAsFixed(2)})';
+  List<String> getUsers() {
+    print("Calling API...");
+    return ["John", "Alex"];
+  }
 }
 
-class CurrentAccount extends BankAccount {
-  CurrentAccount(super.accountId);
+void withAbstraction() {
+  UserRepository repository = ApiUserRepository();
+  // input: getUsers() through abstract type
+  final users = repository.getUsers();
+  // output: Calling API...
+  print(users); // output: [John, Alex]
+  // good: can switch implementation without changing call site
+}
 
+
+
+
+
+// ============================================================
+// 3. Inheritance
+// ============================================================
+
+// Definition:
+// Inheritance allows one class to reuse another class's
+// properties and methods.
+
+// What problem does it solve?
+// It reduces duplicate code.
+
+// Interview Answer:
+//
+// "Inheritance allows us to reuse common functionality.
+// Without inheritance, we may write the same code in multiple classes.
+//
+// With inheritance, common functionality is written once
+// and reused by child classes."
+
+
+// ---------------------
+// Without Inheritance (BAD)
+// ---------------------
+// Problem: same start() code copied in Car and Bike
+
+class CarWithoutInheritance {
+  void start() {
+    print("Car Started");
+  }
+}
+
+class BikeWithoutInheritance {
+  void start() {
+    print("Bike Started"); // same idea, duplicated code
+  }
+}
+
+void withoutInheritance() {
+  // input: Car and Bike with their own start()
+  CarWithoutInheritance().start(); // output: Car Started
+  BikeWithoutInheritance().start(); // output: Bike Started
+  // bad: if start() logic changes, update in many places
+}
+
+
+// ------------------
+// With Inheritance (GOOD)
+// ------------------
+// Solution: write start() once in Vehicle, reuse in children
+
+class Vehicle {
+  void start() {
+    print("Started");
+  }
+}
+
+class Car extends Vehicle {}
+
+class Bike extends Vehicle {}
+
+void withInheritance() {
+  // input: Car().start() and Bike().start() (inherited)
+  Car().start(); // output: Started
+  Bike().start(); // output: Started
+  // good: change start() only in Vehicle
+}
+
+
+
+
+
+// ============================================================
+// 4. Polymorphism
+// ============================================================
+
+// Definition:
+// Polymorphism allows the same interface to have
+// different implementations.
+
+// What problem does it solve?
+// It makes the application flexible and easy to extend.
+
+// Interview Answer:
+//
+// "Polymorphism allows different classes to implement
+// the same interface in different ways.
+//
+// Without polymorphism, the code depends on concrete classes.
+//
+// With polymorphism, the code depends on an interface,
+// making it easier to switch implementations."
+
+
+// ---------------------
+// Without Polymorphism (BAD)
+// ---------------------
+// Problem: code depends on concrete classes + if/else
+
+class EmailServiceWithout {
+  void sendEmail() {
+    print("Email Sent");
+  }
+}
+
+class SmsServiceWithout {
+  void sendSms() {
+    print("SMS Sent");
+  }
+}
+
+void withoutPolymorphism() {
+  // input: type = "email" or "sms"
+  String type = "email";
+
+  if (type == "email") {
+    EmailServiceWithout().sendEmail(); // output: Email Sent
+  } else if (type == "sms") {
+    SmsServiceWithout().sendSms(); // output: SMS Sent
+  }
+  // bad: new type (WhatsApp) → change this if/else again
+}
+
+
+// ------------------
+// With Polymorphism (GOOD)
+// ------------------
+// Solution: one interface, many implementations
+
+abstract class NotificationService {
+  void send();
+}
+
+class EmailService implements NotificationService {
   @override
-  String describe() => 'Current (\$${balance.toStringAsFixed(2)})';
+  void send() {
+    print("Email Sent");
+  }
 }
 
-// Abstraction via abstract class
-abstract class PaymentMethod {
-  String pay(double amount);
-}
-
-class CreditCardPayment implements PaymentMethod {
+class SmsService implements NotificationService {
   @override
-  String pay(double amount) => 'CreditCard charged';
+  void send() {
+    print("SMS Sent");
+  }
 }
 
-class UPIPayment implements PaymentMethod {
-  @override
-  String pay(double amount) => 'UPI transfer done';
+void withPolymorphism() {
+  // input: EmailService through same interface
+  NotificationService service = EmailService();
+  service.send(); // output: Email Sent
+
+  // input: switch to SmsService — same .send() call
+  service = SmsService();
+  service.send(); // output: SMS Sent
+  // good: add WhatsApp later without changing call site
 }
+
+
+
+
+
+// ============================================================
+// Quick Interview Revision
+// ============================================================
+
+/*
+
+Encapsulation
+-------------
+Definition:
+Protect data by controlling access.
+
+Solves:
+Uncontrolled access to data.
+
+Without:
+Anyone can modify data directly.
+
+With:
+Data is modified through controlled methods.
+
+
+Abstraction
+-----------
+Definition:
+Hide implementation details.
+
+Solves:
+Reduces complexity and coupling.
+
+Without:
+Classes know internal implementation.
+
+With:
+Classes only use required functionality.
+
+
+Inheritance
+-----------
+Definition:
+Reuse code from another class.
+
+Solves:
+Duplicate code.
+
+Without:
+Same code written multiple times.
+
+With:
+Common code written once and reused.
+
+
+Polymorphism
+------------
+Definition:
+Same interface, different implementations.
+
+Solves:
+Rigid and tightly coupled code.
+
+Without:
+Changing implementation requires changing existing code.
+
+With:
+Implementations can be switched without changing business logic.
+
+*/
+
+void main() {
+  print('=== 1. Encapsulation ===');
+  print('-- WITHOUT (bad) --');
+  withoutEncapsulation();
+  print('-- WITH (good) --');
+  withEncapsulation();
+
+  print('\n=== 2. Abstraction ===');
+  print('-- WITHOUT (bad) --');
+  withoutAbstraction();
+  print('-- WITH (good) --');
+  withAbstraction();
+
+  print('\n=== 3. Inheritance ===');
+  print('-- WITHOUT (bad) --');
+  withoutInheritance();
+  print('-- WITH (good) --');
+  withInheritance();
+
+  print('\n=== 4. Polymorphism ===');
+  print('-- WITHOUT (bad) --');
+  withoutPolymorphism();
+  print('-- WITH (good) --');
+  withPolymorphism();
+}
+/*
+=== 1. Encapsulation ===
+-- WITHOUT (bad) --
+-5000.0
+-- WITH (good) --
+1500.0
+
+=== 2. Abstraction ===
+-- WITHOUT (bad) --
+Calling API...
+[John, Alex]
+-- WITH (good) --
+Calling API...
+[John, Alex]
+
+=== 3. Inheritance ===
+-- WITHOUT (bad) --
+Car Started
+Bike Started
+-- WITH (good) --
+2
+Started
+
+=== 4. Polymorphism ===
+-- WITHOUT (bad) --
+Email Sent
+-- WITH (good) --
+Email Sent
+SMS Sent
+
+Exited.
+*/
