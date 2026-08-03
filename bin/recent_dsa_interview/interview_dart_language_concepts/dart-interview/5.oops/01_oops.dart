@@ -16,9 +16,10 @@
 // 1. Encapsulation
 // ============================================================
 
-// Definition:
-// Encapsulation means keeping data and the methods that operate
-// on that data together while preventing direct access to the data.
+/*
+ Definition:
+Encapsulation is the process of wrapping data and the methods that operate on it into a single class and restricting direct access to the data. Access is typically controlled using private variables and getters/setters.
+*/
 
 // What problem does it solve?
 // It prevents uncontrolled access to data.
