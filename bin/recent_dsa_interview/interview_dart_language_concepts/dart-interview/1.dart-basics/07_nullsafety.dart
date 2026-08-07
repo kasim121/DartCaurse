@@ -416,3 +416,14 @@ String?    -> Can be null
 late       -> Initialize Later
 
 ==============================================================
+
+late       -> Initialize Later
+
+Definition:
+The `late` keyword tells Dart that a non-nullable variable
+will be initialized later, but it must be assigned a value
+before it is used. This allows delayed initialization while
+still keeping null safety.
+
+*/
+
