@@ -1,0 +1,77 @@
+/*
+==========================================================
+SPEAKING ANSWER (easy)
+==========================================================
+"With SRP, each class has only one job.
+UserProfile holds data.
+UserDatabase saves data.
+EmailService sends email.
+So if email changes, I change only EmailService.
+This is easy to maintain."
+==========================================================
+*/
+
+/*
+
+"A class should have only one reason to change."
+This means every class should only have one responsibility or task.
+
+*/
+class UserProfile {
+  String name;
+  String email;
+
+  UserProfile(this.name, this.email);
+}
+
+class UserDatabase {
+  void saveUserToDatabase(UserProfile user) {
+    // Code to save user to database
+    print("Saving user ${user.name} to the database");
+  }
+}
+
+class EmailService {
+  void sendEmail(UserProfile user) {
+    // Code to send email to the user
+    print("Sending email to ${user.email}");
+  }
+}
+
+void main() {
+  UserProfile user = UserProfile("John", "john@example.com");
+
+  // Now responsibilities are separated
+  UserDatabase userDatabase = UserDatabase();
+  EmailService emailService = EmailService();
+
+  userDatabase.saveUserToDatabase(user); // Save user
+  emailService.sendEmail(user); // Send email
+}
+/*
+Explanation:
+In the second example:
+
+The UserProfile class only holds the user data (name and email). It has one responsibility: representing the user's profile.
+The UserDatabase class is responsible for saving users to the database.
+The EmailService class is responsible for sending emails to users.
+This separation allows for better maintainability. If you need to change the way users are saved to the database or how emails are sent, 
+you can do so without affecting other parts of the application.
+
+Why SRP is Important:
+Maintenance: 
+You can modify or add new features without affecting unrelated parts of the code.
+Readability: 
+Your code is easier to understand because each class has one responsibility.
+Testability: 
+You can write tests for each responsibility individually.
+How to Master SRP:
+Identify Responsibilities: Look at your class and identify its responsibilities. 
+If it has more than one, split them into separate classes.
+
+Avoid Large Classes: Large classes with too many methods often indicate that SRP is being violated.
+Refactor Gradually: When you encounter a class that violates SRP, refactor it slowly, 
+breaking it into smaller classes with one responsibility each.
+By mastering SRP, you'll ensure that your code is clean, maintainable, and easy to understand.
+
+*/
