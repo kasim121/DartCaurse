@@ -1,11 +1,21 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Record groups multiple values without making a class.
-I can return name and age together from a function.
-Before records, I had to create a custom class.
-Records reduce boilerplate."
+"Record is a simple way to group multiple values without creating a full class.
+
+Earlier, if function wanted to return name and age together,
+I usually created a model class.
+For small temporary groups, that is extra boilerplate.
+Record allows (String, int) or named fields like ({String name, int age}).
+
+I can return record from function and read values with $1, $2 or by name.
+It is useful for local short data grouping.
+
+But I also say limit: for big business models with methods and validation,
+class is still better.
+So records reduce boilerplate for small cases, classes remain for domain models.
+That balanced answer looks mature."
 ==========================================================
 */
 

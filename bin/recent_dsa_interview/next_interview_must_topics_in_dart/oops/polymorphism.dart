@@ -1,11 +1,21 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Polymorphism means one interface, many implementations.
-I call the same method, but behavior can change.
-Example: NotificationService can be Email or SMS.
-This makes code easy to extend."
+"Polymorphism means one interface or parent type, many implementations.
+
+I call the same method, but actual behavior depends on the real object.
+Example: NotificationService service = EmailService(); service.send();
+Later service = SmsService(); service.send();
+Call site stays same, behavior changes.
+
+Without polymorphism, I write if-else on concrete types again and again.
+Code becomes rigid.
+With polymorphism, I can add WhatsAppService later with less change to old logic.
+
+In Flutter, this is used in repositories, payment methods, auth strategies, etc.
+So I explain definition, without/with, and feature extension benefit.
+That is convincing depth."
 ==========================================================
 */
 

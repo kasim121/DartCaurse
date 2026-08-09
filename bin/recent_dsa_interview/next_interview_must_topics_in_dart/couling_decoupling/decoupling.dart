@@ -1,11 +1,22 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Decoupling means classes depend on abstraction, not concrete class.
-I pass Engine from outside using constructor.
-Then I can use PetrolEngine or ElectricEngine easily.
-This makes code flexible and testable."
+"Decoupling means reducing tight dependency between classes.
+
+Instead of Car creating concrete Engine inside, Car receives Engine from outside.
+Better, Engine is abstract.
+Then PetrolEngine or ElectricEngine can be passed without changing Car logic.
+
+This is loosely coupled design.
+Benefits are clear: I can extend behavior, I can unit test with fake engine,
+and high-level flow does not break when low-level implementation changes.
+
+In Flutter architecture, UI or bloc/provider depends on abstract repository,
+and real API repository is injected. That is decoupling in real project.
+
+So I connect decoupling with DI and SOLID DIP.
+Interviewer sees I understand design, not only one keyword."
 ==========================================================
 */
 

@@ -1,11 +1,22 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Sealed class controls which classes can extend it.
-All subtypes are known in the same library.
-Then switch can check all cases completely.
-This makes state handling safer."
+"Sealed class controls which classes are allowed to extend or implement it.
+
+All known subtypes are in same library.
+Because of that, switch can be exhaustive.
+Compiler can tell me if I forgot one case.
+
+Without sealed, anyone can create new subclass somewhere,
+and my switch may miss that case and cause bugs.
+With sealed, state handling becomes safer.
+
+In Flutter apps this is very useful for result types or UI states,
+like Loading, Success, Error.
+I can switch all cases confidently.
+
+So my answer covers control of hierarchy, exhaustive switch, and real state modeling use."
 ==========================================================
 */
 

@@ -1,10 +1,11 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Without LSP in Flutter, subclass changes expected behavior.
-Parent says one thing, child does another.
-Then reusable widget or logic can fail when I pass child type."
+"Without LSP in Flutter, a subclass or alternate implementation changes expected behavior.
+Reusable logic that depends on parent contract can fail at runtime.
+
+I explain that polymorphism becomes unsafe when child breaks parent rules."
 ==========================================================
 */
 

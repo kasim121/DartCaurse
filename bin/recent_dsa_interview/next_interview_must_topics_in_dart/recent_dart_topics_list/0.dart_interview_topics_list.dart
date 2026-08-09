@@ -1,11 +1,16 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"This file is my Dart interview checklist.
-I revise each topic one by one.
-For every topic I practice a short speaking answer
-and one small code example."
+"This file is my revision checklist for Dart interview topics.
+
+I do not want to only memorize one-line definitions.
+For every topic I practice a deeper speaking answer:
+what it is, why it exists, without vs with, and one real Flutter use.
+
+That way I can convince interviewer I understand concept deeply,
+not only keywords.
+I revise basics first, then OOP, async, SOLID, and patterns."
 ==========================================================
 */
 

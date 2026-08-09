@@ -1,12 +1,18 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"With SRP in Flutter, I split jobs.
-UI only shows data.
-Repository or service calls API.
-Then widget stays clean.
-If API changes, UI code mostly stays same."
+"With SRP in Flutter, I separate concerns.
+
+UI widget shows state and user actions.
+Repository or API service handles network.
+Maybe a mapper handles parsing.
+
+Then I can change API implementation with less UI rewrite.
+Also widget tests and service tests become cleaner.
+
+So SRP in Flutter is not only theory.
+It is about keeping UI and business/data logic separated for long-term maintenance."
 ==========================================================
 */
 

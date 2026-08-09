@@ -1,18 +1,25 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy + impressive)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Dependency Injection means a class should not create what it needs.
-It should receive it from outside.
+"Dependency Injection means a class should not create what it needs inside itself.
+It should receive dependency from outside.
 
-Without DI, Car creates Engine inside itself.
-Then Car is tightly coupled — hard to change, hard to test.
+Without DI, Car creates Engine inside constructor body or field.
+Then Car is tightly coupled to one Engine type.
+Testing becomes hard because I cannot easily pass fake Engine.
+If tomorrow I need ElectricEngine, I may edit Car code.
 
-With DI, main creates Engine and passes it to Car.
-If I use an interface, I can give PetrolEngine or ElectricEngine
-without changing Car code.
+With DI, main or a service locator creates Engine and injects into Car.
+If I inject through interface, Car depends on Engine contract, not PetrolEngine concrete class.
+Then I can pass PetrolEngine in production and FakeEngine in test.
 
-So DI makes code flexible, testable, and loosely coupled."
+In Flutter projects we often combine this with GetIt:
+register dependency once, resolve later, inject into controller or service.
+But core idea is same even without GetIt.
+
+So I justify DI with three points: loose coupling, easy testing, easy replacement.
+That is deeper than only saying "pass object in constructor"."
 ==========================================================
 */
 

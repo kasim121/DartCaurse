@@ -1,10 +1,12 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"With ISP in Flutter, I make small interfaces.
-Widget implements only required actions.
-Code stays simple and each class depends only on what it uses."
+"With ISP in Flutter, interfaces stay small and specific.
+Widget or class depends only on actions it truly uses.
+
+Code becomes cleaner and easier to maintain.
+I connect this to real UI/listener design, not only theory."
 ==========================================================
 */
 

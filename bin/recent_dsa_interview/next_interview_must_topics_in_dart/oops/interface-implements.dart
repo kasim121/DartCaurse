@@ -1,13 +1,22 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"In Dart, every class can act like an interface.
-implements means I must write all methods myself.
-extends means I inherit parent code.
+"In Dart, implements means I follow a contract and write my own implementation.
 
-Use implements when I only want the contract,
-not the parent implementation."
+Dart does not have a separate interface keyword like some languages.
+Any class or abstract class can act as interface.
+When I write class A implements B, I must implement all members of B myself.
+I do not inherit B's method body.
+
+extends is different. extends means I inherit existing code and can reuse parent logic.
+implements means only contract, no reuse of implementation.
+
+When do I use implements?
+When I want shared behavior contract but each class has own full logic,
+like different repositories or services.
+
+This difference between extends and implements is what interviewer wants in depth."
 ==========================================================
 */
 

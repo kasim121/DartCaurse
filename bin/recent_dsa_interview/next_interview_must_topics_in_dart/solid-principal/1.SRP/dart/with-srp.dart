@@ -1,13 +1,19 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"With SRP, each class has only one job.
-UserProfile holds data.
-UserDatabase saves data.
-EmailService sends email.
-So if email changes, I change only EmailService.
-This is easy to maintain."
+"With SRP, I split responsibilities.
+
+User profile data stays in one class.
+Saving to database is another class.
+Email sending is another class.
+Each class has one clear job and one reason to change.
+
+Benefit: if email logic changes, database class stays safe.
+Unit testing also becomes easier because each class is focused.
+
+In Flutter, same idea: UI widget, repository, and service should not all sit in one file forever.
+That is how I apply SRP in real project language."
 ==========================================================
 */
 

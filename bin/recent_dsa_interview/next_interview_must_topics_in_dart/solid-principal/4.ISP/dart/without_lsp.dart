@@ -1,10 +1,14 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Without ISP, one fat interface has print, scan, fax.
-BasicPrinter needs only print, but still must implement all.
-I write empty or fake methods — that is forced and dirty."
+"Without ISP, one fat interface contains print, scan, fax together.
+
+Basic printer only needs print, but still must implement scan and fax.
+Then I write empty methods or throw UnimplementedError.
+That is forced dependency on methods I do not use.
+
+So ISP violation creates noisy classes and fake implementations."
 ==========================================================
 */
 

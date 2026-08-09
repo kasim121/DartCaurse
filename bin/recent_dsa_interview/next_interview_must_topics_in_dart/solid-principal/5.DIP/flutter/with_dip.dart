@@ -1,10 +1,13 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"With DIP in Flutter, UI depends on abstract repository or service.
-I inject real API in app, fake API in test.
-High-level code does not care about concrete class."
+"With DIP in Flutter, UI or bloc/provider depends on abstract repository.
+Real API repository is injected in app.
+Fake repository is injected in tests.
+
+High-level flow stays stable when low-level data source changes.
+This is how I justify DIP with real Flutter project language."
 ==========================================================
 */
 

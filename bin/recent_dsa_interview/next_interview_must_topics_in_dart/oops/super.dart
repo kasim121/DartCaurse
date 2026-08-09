@@ -1,11 +1,21 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"super means the parent class.
-When child overrides a method, child code runs.
-If I also need parent logic, I call super.method().
-super is also used to call parent constructor."
+"super means parent class.
+
+When child overrides parent method, by default child method runs.
+If I still need parent behavior, I call super.method().
+Also in constructors, child can call super(...) to initialize parent part first.
+
+Why this matters: in Flutter, we often call super.initState(), super.dispose().
+If I forget super.dispose(), resources may leak.
+So super is not theory only; it is practical framework rule.
+
+For interview depth:
+super accesses parent,
+override replaces parent method,
+and sometimes I combine both when child wants extra behavior plus parent behavior."
 ==========================================================
 */
 

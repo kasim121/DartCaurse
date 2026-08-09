@@ -1,11 +1,23 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Dart has many function styles: named, arrow, anonymous, async.
-I can pass functions as callbacks and use higher-order functions.
-Parameters can be positional, optional, or named.
-Closures remember variables from outside scope."
+"In Dart, function is not only a normal named method.
+I can write many styles, and each style has a reason.
+
+Named function is clear for reuse.
+Arrow function is short for one expression.
+Anonymous function is useful in forEach, map, listeners.
+Closure can remember outside variables, useful for counters or callbacks.
+Async function returns Future.
+Generator functions can yield many values.
+
+Also Dart treats functions as values.
+I can pass function as parameter, that is callback and higher-order function.
+This is very common in Flutter buttons, streams, and list mapping.
+
+So in interview I do not only list names.
+I explain when I choose each style and why function as value is powerful in Flutter."
 ==========================================================
 */
 

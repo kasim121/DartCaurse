@@ -1,3 +1,25 @@
+/*
+==========================================================
+SPEAKING ANSWER (in-depth for interview)
+==========================================================
+"base class is a Dart class modifier for controlling inheritance.
+
+If I mark a class as base, other libraries cannot implement it freely in unsafe ways.
+Subclass outside must follow inheritance rules, and subclasses themselves are expected
+to be marked base, final, or sealed in valid hierarchy design.
+
+Why this exists: large projects need safer class hierarchy.
+If any class can be extended or implemented carelessly, polymorphism assumptions break.
+
+I compare quickly:
+final class = cannot extend further,
+sealed class = known subtypes in same library,
+base class = inheritance allowed but more controlled.
+
+This comparison shows I understand modern Dart class modifiers, not only old class keyword."
+==========================================================
+*/
+
 // ==========================================================
 // BASE CLASS
 // ==========================================================

@@ -1,12 +1,19 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Equatable means two objects are equal when their values are equal,
-not only when they are the same instance.
+"Equality in Dart by default is reference equality for objects.
+Two User objects with same data can still be not equal if they are different instances.
 
-In Dart we override == and hashCode.
-The Equatable package makes this shorter."
+But in Flutter state and testing, I usually care about value equality.
+If name and age are same, objects should be equal.
+
+I can override == and hashCode manually.
+Equatable package makes this shorter and safer.
+It is very common in research/bloc/state classes.
+
+Without correct equality, UI may not rebuild properly, or set/map behavior becomes wrong.
+So I explain problem of default ==, value equality need, and Equatable benefit with real Flutter state example."
 ==========================================================
 */
 

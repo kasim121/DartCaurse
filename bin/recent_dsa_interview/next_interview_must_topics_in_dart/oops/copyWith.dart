@@ -1,11 +1,21 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"copyWith creates a new object from an old one.
-I change only the fields I pass, other fields stay same.
-Original object does not change.
-It is useful for immutable models in Flutter state."
+"copyWith is a pattern for immutable objects.
+
+In Flutter state, I often do not change old object directly.
+I create new object with some fields updated and other fields kept same.
+copyWith does that.
+
+Example: user.copyWith(age: 30) keeps same name, updates age.
+Original user stays unchanged.
+
+Why this is important: immutable state avoids accidental shared mutation bugs.
+It is common with Freezed, Equatable models, and state notifier patterns.
+
+Also I can mention nullable field update problem and how advanced copyWith handles clearing values.
+Even basic explanation plus immutability reason is already stronger than one line."
 ==========================================================
 */
 

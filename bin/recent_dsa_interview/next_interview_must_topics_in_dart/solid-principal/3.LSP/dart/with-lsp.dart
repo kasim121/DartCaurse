@@ -1,10 +1,16 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"With LSP, child can replace parent without surprise.
-I design hierarchy so subclass keeps same behavior contract.
-If code expects Shape, Dog or any valid child still works correctly."
+"With LSP, subclass remains behavior-safe under parent type.
+
+If function accepts parent type, I should be able to pass child
+without surprising broken results.
+I design hierarchy carefully, or I avoid wrong inheritance and use better abstraction.
+
+In interview I say: inheritance is not only reuse,
+it is also a promise of behavior.
+LSP protects that promise."
 ==========================================================
 */
 

@@ -4,11 +4,16 @@ import 'package:http/http.dart' as http;
 
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Without SRP in Flutter, one screen does UI, API call, and parsing together.
-If API changes, I edit the widget also.
-That mixes UI and business logic — hard to test and hard to maintain."
+"Without SRP in Flutter, one screen does everything:
+UI rendering, API call, JSON parsing, and error handling together.
+
+Then any small backend change forces me to edit UI class.
+Widget becomes large, hard to read, hard to test.
+
+I tell interviewer this is common beginner structure,
+and I explain why it becomes painful as feature grows."
 ==========================================================
 */
 

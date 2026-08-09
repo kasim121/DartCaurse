@@ -1,11 +1,16 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"With OCP, I use an abstract Payment method.
-CreditCard, PayPal each have own class.
-For new payment, I add new class only.
-I do not modify old classes. That is open for extension."
+"With OCP, I define abstract payment behavior.
+Each payment type has own class.
+
+When new payment comes, I add new class that follows same contract.
+Old payment classes remain untouched.
+Caller can work through abstraction.
+
+This is open for extension and closed for modification.
+I also mention this reduces merge conflicts and testing scope in team projects."
 ==========================================================
 */
 

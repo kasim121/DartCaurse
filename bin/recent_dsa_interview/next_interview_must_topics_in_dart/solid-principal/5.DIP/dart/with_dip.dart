@@ -1,11 +1,16 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"With DIP, both high-level and low-level depend on abstraction.
-NotificationService depends on MessageService interface.
-I can inject Email or SMS without changing high-level code.
-This is flexible and testable."
+"With DIP, high-level and low-level both depend on abstraction.
+
+NotificationService depends on abstract message service.
+EmailService and SmsService implement that abstraction.
+I inject needed implementation from outside.
+
+Benefit: I can change delivery method or pass fake service in tests
+without rewriting high-level business flow.
+This is core of testable Flutter architecture."
 ==========================================================
 */
 

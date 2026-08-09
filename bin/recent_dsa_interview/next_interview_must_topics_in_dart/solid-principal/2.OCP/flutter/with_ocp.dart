@@ -1,10 +1,13 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"With OCP in Flutter, I use abstraction and separate classes.
-To add new behavior, I add new class.
-Old UI or old logic stays closed for modification."
+"With OCP in Flutter, I push type-specific behavior into separate classes or strategies.
+UI depends on abstraction.
+
+Adding new option means adding new implementation class,
+not rewriting old UI condition blocks every time.
+That is practical OCP in Flutter feature development."
 ==========================================================
 */
 

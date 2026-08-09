@@ -1,23 +1,24 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Runes are for Unicode characters like emoji.
-Normal string length can be wrong for emoji,
-so we use .runes to count real characters.
+"Runes and Symbols are different topics, so I explain them separately.
 
-Symbol is just a name tag like #username.
-We rarely use Symbol in normal Flutter apps.
-Runes matter more for interview."
-==========================================================
+First Runes. In Dart, String is based on UTF-16 units.
+For normal English text, length looks correct.
+But emoji can take more than one unit.
+So '😀'.length can be 2, even if user sees one character.
+That looks wrong in interview and in some text logic.
+.runes gives Unicode code points, so emoji counts as 1 real character.
+So Runes came because of Unicode and emoji correctness.
 
-HOW THIS CAME IN PICTURE (from start)
-==========================================================
-1) Regular code: we use String every day
-2) Problem: emoji is special — one emoji can take 2 units
-3) So Dart gave us Runes → correct character count
-4) Symbol is separate → used for reflection / name identity
-   (not needed for normal app code)
+Symbol is different. Symbol is like a compile-time name tag, written as #username.
+It is used more in reflection and advanced tooling.
+In day-to-day Flutter UI, I rarely use Symbol.
+
+So if interviewer asks, I focus more on Runes with emoji example,
+and I clearly say Symbol is advanced and not common in normal app screens.
+This shows I understand practical priority, not only definition."
 ==========================================================
 */
 

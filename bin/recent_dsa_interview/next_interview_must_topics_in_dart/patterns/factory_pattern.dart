@@ -1,11 +1,21 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Factory Pattern creates objects without showing exact class.
-A factory method decides which class to create.
-I ask for a Pizza, factory gives CheesePizza or VegPizza.
-Useful when creation logic has conditions."
+"Factory Pattern means I do not create exact class directly everywhere.
+A factory method decides which concrete object to create based on condition.
+
+Example: I ask for Pizza, factory returns CheesePizza or VegPizza.
+Caller depends on abstract Pizza, not concrete classes.
+
+Why useful: creation logic stays in one place.
+When new type comes, I extend factory carefully instead of scattering if-else in UI.
+
+I also compare with Singleton:
+Factory focuses on creating different types.
+Singleton focuses on one shared instance.
+
+That comparison and real creation-logic benefit shows good design understanding."
 ==========================================================
 */
 

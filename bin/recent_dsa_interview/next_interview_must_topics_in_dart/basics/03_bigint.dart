@@ -1,11 +1,25 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"BigInt is for very large whole numbers.
-Normal int has a limit. BigInt has no fixed limit.
-I use BigInt only when number is too big for int,
-because BigInt is slower."
+"BigInt is for very large whole numbers that normal int cannot hold safely.
+
+In Dart, int is fast and enough for normal app values like age, count, id.
+But int has a limit. If number becomes extremely large, like cryptography values,
+huge factorials, or some billing math with very big integers, int is not enough.
+
+That is why BigInt came. BigInt has no fixed small limit like int.
+I can create it using BigInt.parse('very long number') or BigInt.from(n).
+I can still do +, -, *, division with it.
+
+But BigInt is slower than int, so I do not use it everywhere.
+In normal Flutter screens, int is fine.
+I use BigInt only when I know the number can go beyond int range.
+
+So I justify it like this:
+int = fast and limited.
+BigInt = unlimited size but slower.
+Choose based on data size, not habit."
 ==========================================================
 */
 

@@ -1,12 +1,21 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"In Dart, function parameters can be required positional,
-optional positional in [], or named in {}.
+"Parameter types in Dart are a practical interview topic because Flutter APIs use them everywhere.
 
-Use required for named params that must be given.
-I can also set default values."
+Required positional means I must pass values in order, like greet('Kasim').
+Optional positional uses [], I can skip them.
+Named parameters use {}, and call looks clear: login(name: 'Kasim', age: 29).
+required named means that named value must be given.
+Default value is used when caller does not pass anything.
+
+Why this matters: named parameters make Flutter widgets readable.
+Example: Text(style: ..., maxLines: 2) is clearer than many positional values.
+
+In interview I explain each type with one call example,
+and I say I choose named + required in public APIs for clarity and safety.
+That shows practical understanding, not only syntax memory."
 ==========================================================
 */
 

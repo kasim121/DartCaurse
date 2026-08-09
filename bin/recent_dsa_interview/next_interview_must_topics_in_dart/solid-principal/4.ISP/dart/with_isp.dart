@@ -1,11 +1,15 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"With ISP, I split big interface into small ones.
-Printer, Scanner, Fax separate.
+"With ISP, I split large interface into smaller focused interfaces.
+
+Printer, Scanner, Fax can be separate.
 Class implements only what it needs.
-No useless methods. Clean and clear."
+No useless methods.
+
+This keeps contracts clean and classes honest.
+In Flutter/app architecture, small interfaces also make mocking and DI easier."
 ==========================================================
 */
 

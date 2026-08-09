@@ -1,11 +1,16 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Without LSP, child class breaks parent promise.
-Square extends Rectangle but changes width/height behavior.
-If I use Square where Rectangle is expected, area becomes wrong.
-So child is not safely replaceable."
+"Without LSP, subclass breaks expectations of parent class.
+
+Classic example is Square extending Rectangle and changing width/height rules.
+Code that trusts Rectangle behavior gets wrong area with Square.
+So child cannot substitute parent safely.
+
+LSP violation means inheritance looks correct in syntax,
+but behavior contract is broken.
+That is deeper than saying "child replaces parent"."
 ==========================================================
 */
 

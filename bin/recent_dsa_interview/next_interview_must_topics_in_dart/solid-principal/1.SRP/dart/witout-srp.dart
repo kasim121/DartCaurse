@@ -1,11 +1,16 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Without SRP, one class does many jobs.
-Here UserManager creates user, sends email, and logs.
-If email logic changes, I still touch this same class.
-That is bad — one class, many reasons to change."
+"Without SRP, one class does too many jobs.
+
+In this example, one manager creates user, sends email, and logs activity.
+These are different reasons to change.
+If email template changes, I still edit the same class that also handles user creation.
+That increases bug risk and makes testing hard.
+
+So SRP violation means mixed responsibilities in one place.
+I explain the pain clearly before I show the good design."
 ==========================================================
 */
 

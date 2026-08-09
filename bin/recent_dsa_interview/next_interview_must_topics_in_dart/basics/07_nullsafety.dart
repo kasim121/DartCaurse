@@ -1,11 +1,29 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Null safety means variables cannot be null by default.
-If null is allowed, I write String? with question mark.
-This catches null errors at compile time,
-so the app crashes less at runtime."
+"Null safety is one of the most important Dart topics for Flutter interviews.
+
+Before null safety, null errors were common at runtime.
+App looks fine in compile, then crashes when value is null.
+
+With null safety, variables are non-nullable by default.
+If I write String name, it must always have a value.
+If null is possible, I must write String? name.
+So compiler forces me to think about null early.
+
+Then I use tools:
+? for nullable type,
+?? to give default value,
+?. to call method only if not null,
+! only when I am sure value is not null.
+
+In real app, API response, text controllers, and optional fields are often nullable.
+If I handle them properly, crashes reduce a lot.
+
+So I do not stop at one line definition.
+I explain problem, Dart solution, operators, and real API use.
+That is what interviewer expects for depth."
 ==========================================================
 */
 

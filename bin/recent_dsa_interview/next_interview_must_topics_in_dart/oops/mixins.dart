@@ -1,11 +1,23 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Mixin lets me reuse code in many classes without multiple inheritance.
-I use with keyword.
-Dart does not allow extending two classes,
-so mixin solves code reuse safely."
+"Mixin is a way to reuse code in multiple classes without multiple inheritance.
+
+Dart class can extend only one class.
+If I need common behavior in many classes, and those classes already have different parents,
+mixin helps.
+I write mixin and use with keyword.
+
+Example: class RobotDog extends Animal with MachineAbility.
+I reuse MachineAbility code safely.
+
+There is also on keyword to restrict mixin to certain parent types.
+That keeps mixin usage safer.
+
+Why depth matters: people only say "mixin reuses code".
+Better answer includes diamond problem, why multiple extends is not allowed,
+and how with solves reuse cleanly in Flutter codebases."
 ==========================================================
 */
 

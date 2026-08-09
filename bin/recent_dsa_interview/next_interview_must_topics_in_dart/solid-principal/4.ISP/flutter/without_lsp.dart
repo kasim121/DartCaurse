@@ -1,10 +1,12 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Without ISP in Flutter, one interface forces many gestures or methods.
-Some widget does not need all, but still implements unused methods.
-That creates fake empty code."
+"Without ISP in Flutter, one interface forces many gestures or actions.
+Some widget needs only tap, but still implements swipe/long-press methods unused.
+
+That creates empty overrides and confusing contracts.
+I explain this as interface pollution."
 ==========================================================
 */
 

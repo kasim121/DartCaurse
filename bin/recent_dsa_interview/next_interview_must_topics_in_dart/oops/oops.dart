@@ -1,12 +1,20 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"OOP has four pillars.
-Encapsulation protects data.
-Abstraction hides internal details.
-Inheritance reuses parent code.
-Polymorphism means one interface, many implementations."
+"OOP means I design code using objects and classes, not only step-by-step functions.
+
+In Dart and Flutter interviews, OOP has four pillars, and I explain each with why.
+
+Encapsulation: protect data, expose safe methods. Example balance should not become negative directly.
+Abstraction: hide internal details, show only needed API. Caller should not know full internal process.
+Inheritance: child reuses parent code, reduces duplication.
+Polymorphism: one interface, many implementations. I can switch Email or SMS sending easily.
+
+Why OOP matters in Flutter: widgets, services, models, repositories are all class based.
+If I only define names of pillars, it is weak.
+I must give problem without it and benefit with it for each pillar.
+That is how I convince interviewer I can design maintainable feature code."
 ==========================================================
 */
 

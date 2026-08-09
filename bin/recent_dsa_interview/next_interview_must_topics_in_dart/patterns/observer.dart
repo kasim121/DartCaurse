@@ -1,10 +1,21 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Observer listens to an Observable.
-When Observable changes, Observer gets notified and reacts.
-Example: UI updates when counter value changes."
+"Observer is the listener side of observer pattern.
+
+Observable holds data.
+Observer subscribes and reacts when data changes.
+Example: when counter changes, display observer updates UI text.
+
+Why needed: loose communication.
+Publisher does not hard-code every UI piece.
+Interested observers register and receive updates.
+
+In Flutter, widgets listening to ChangeNotifier or Stream are observers in practical sense.
+I also mention dispose/cancel to avoid leaks.
+
+Deep answer = definition + flow + Flutter mapping + cleanup responsibility."
 ==========================================================
 */
 

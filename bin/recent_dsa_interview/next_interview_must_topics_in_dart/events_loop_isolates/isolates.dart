@@ -1,11 +1,23 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Isolate is a separate worker with its own memory.
-Flutter UI runs on the main isolate.
-Heavy CPU work can freeze UI, so I move it to another isolate.
-Isolates talk using SendPort and ReceivePort, not shared memory."
+"Isolate is Dart way for true parallel heavy work.
+
+Flutter app mainly runs on main isolate.
+UI rendering, gestures, and most Dart code are there.
+If I do heavy CPU work on main isolate, like large JSON parsing or big computation,
+frames can drop and UI feels freeze.
+
+Isolate has its own memory and own event loop.
+It does not share memory like normal threads.
+So communication is by message passing with SendPort and ReceivePort.
+In Flutter I often use compute() for simple one-shot background work.
+
+I should also say: Future is concurrency on same isolate, Isolate is separate worker for parallelism.
+That difference impresses interviewer.
+
+So full answer is: what isolate is, why UI freezes, how isolate helps, and how it differs from Future."
 ==========================================================
 */
 

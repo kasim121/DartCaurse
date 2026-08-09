@@ -1,15 +1,25 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"var means the type is fixed after first value.
-Example: var x = 10; now x is only int.
+"var and dynamic both look flexible, but they are not the same.
 
-dynamic means the type can change anytime.
-Example: dynamic x = 10; later x = 'hello'; is OK.
+When I write var x = 10, Dart understands type as int from the first value.
+After that, type is fixed. I cannot later put a String in x.
+So var still keeps type safety, just with less typing.
 
-I use var for normal code.
-I use dynamic only when type is unknown, like JSON."
+dynamic is different. dynamic turns off static checking.
+I can put int, then String, then List in same variable.
+It looks easy, but mistakes come at runtime, not at compile time.
+For example, if I call .length on a number by mistake, app can crash.
+
+In real work, I prefer var or clear types like String, int.
+I use dynamic mainly when data shape is unknown, like some JSON parsing cases.
+
+So my interview point is:
+var = type decided once and locked.
+dynamic = type can change, but less safe.
+I choose safety first, dynamic only when needed."
 ==========================================================
 */
 

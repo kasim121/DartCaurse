@@ -1,10 +1,12 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"With LSP in Flutter, any child widget or class can replace parent type
-and still behave correctly.
-That keeps polymorphism safe in real UI code."
+"With LSP in Flutter, any valid child implementation can replace parent type
+and app flow still remains correct.
+
+This keeps polymorphic widgets/services reliable.
+I focus on behavior safety, not only class hierarchy syntax."
 ==========================================================
 */
 

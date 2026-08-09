@@ -1,10 +1,18 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Open Closed Principle means open for extension, closed for modification.
-I should add new feature by adding new class,
-not by editing old working code again and again."
+"Open Closed Principle means software should be open for extension,
+but closed for modification.
+
+I should add new behavior by adding new code,
+not by repeatedly editing old stable code.
+
+In practice I use abstraction and polymorphism for this.
+If I keep changing old if-else blocks for every new type,
+I risk breaking tested logic.
+
+So OCP protects old working code while still allowing growth."
 ==========================================================
 */
 

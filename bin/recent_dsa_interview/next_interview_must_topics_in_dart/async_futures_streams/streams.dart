@@ -2,12 +2,26 @@ import 'dart:async';
 
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Stream is for continuous async events.
-Future gives one value. Stream gives many values over time.
-Single-subscription has one listener.
-Broadcast allows many listeners."
+"Stream is for continuous async events, not one-time result.
+
+Future is like one API response.
+Stream is like a pipe of events: internet on/off, chat messages, notification events, download progress.
+
+There are two important types.
+Single-subscription stream allows only one listener. Good for one screen flow, like one download progress.
+Broadcast stream allows many listeners. Good for app-wide events, like connectivity status.
+
+I listen with .listen() and keep StreamSubscription.
+When screen is disposed, I must cancel subscription, otherwise memory leak can happen.
+In UI, StreamBuilder can rebuild from stream events.
+
+In my project style, continuous plugin events like FCM or internet often use broadcast stream + listen,
+then Provider updates UI.
+
+So for interview depth I cover:
+what Stream is, Future vs Stream, single vs broadcast, cancel subscription, and real app use."
 ==========================================================
 */
 

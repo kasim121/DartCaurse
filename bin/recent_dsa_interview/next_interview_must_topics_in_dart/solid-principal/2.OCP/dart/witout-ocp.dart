@@ -1,10 +1,15 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Without OCP, I use if-else for every payment type.
-If new payment comes, I must edit PaymentProcessor again.
-Old code keeps changing — that is risky."
+"Without OCP, payment processor has if-else for CreditCard, PayPal, and more.
+
+When new payment type comes, I must open this old class and modify it again.
+Every new feature touches same file.
+That increases chance of regression.
+
+I explain this as rigid design: closed for extension in practical sense,
+because extension always needs modification."
 ==========================================================
 */
 

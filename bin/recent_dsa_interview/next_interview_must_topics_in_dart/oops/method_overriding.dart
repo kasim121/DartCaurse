@@ -1,11 +1,22 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Overriding means the child class replaces a parent method.
-We use @override.
-When I call the method on child, child code runs.
-I can still call parent code with super."
+"Overriding means child class gives its own version of parent method.
+
+I mark it with @override.
+Then when I call method on child object, child implementation runs.
+This is runtime polymorphism.
+
+Example: Animal.sound() prints general sound, Dog.sound() prints Bark.
+If I have Animal a = Dog(); and call a.sound(), output is Bark.
+
+Why useful: common parent API, different child behavior.
+Flutter widgets and many classes use override a lot, like build(), createState().
+
+I also clarify: overriding is not overloading.
+Overriding changes parent method in child.
+That clear difference shows stronger concepts."
 ==========================================================
 */
 

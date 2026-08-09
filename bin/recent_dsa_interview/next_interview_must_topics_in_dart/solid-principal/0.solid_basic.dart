@@ -1,16 +1,21 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"SOLID is five design rules that make my code clean and easy to change.
+"SOLID is five design principles for writing code that is easy to maintain and extend.
 
-S — Single Responsibility: one class, one job.
-O — Open Closed: add new feature without editing old code.
-L — Liskov Substitution: child class can replace parent safely.
-I — Interface Segregation: no big unused methods in interface.
-D — Dependency Inversion: depend on abstract, not concrete class.
+S: Single Responsibility - one class should have one reason to change.
+O: Open Closed - open for extension, closed for modification.
+L: Liskov Substitution - child should replace parent safely.
+I: Interface Segregation - do not force unused methods.
+D: Dependency Inversion - depend on abstraction, not concrete class.
 
-In interview I say: SOLID helps me write flexible and maintainable code."
+Why interviewer cares: Flutter apps grow fast.
+If I dump all logic in one widget or concrete class, changes become risky.
+SOLID gives me a practical checklist for cleaner architecture.
+
+I always explain with without/with example for each letter.
+That is how I show real understanding."
 ==========================================================
 */
 

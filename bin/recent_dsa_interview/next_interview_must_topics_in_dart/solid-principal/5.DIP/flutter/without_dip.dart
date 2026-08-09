@@ -1,10 +1,12 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Without DIP in Flutter, UI or provider creates concrete API class inside.
-Hard to replace with fake API for testing.
-UI is tightly coupled to one implementation."
+"Without DIP in Flutter, widget/provider creates concrete API class inside itself.
+Then UI is stuck to one implementation.
+Testing with mock API becomes difficult.
+
+I explain this as architecture smell common in rushed screens."
 ==========================================================
 */
 

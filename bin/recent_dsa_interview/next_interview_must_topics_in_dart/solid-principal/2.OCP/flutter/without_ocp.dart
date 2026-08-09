@@ -4,11 +4,13 @@ import 'package:http/http.dart' as http;
 
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Without OCP in Flutter, widget or logic has many if-else for each type.
-New type means I edit same file again.
-Code becomes long and easy to break."
+"Without OCP in Flutter, UI or helper often has long conditional chains for each type.
+New type means edit same widget or same utility again.
+
+This makes feature growth slow and fragile.
+I use this without example to show the pain clearly."
 ==========================================================
 */
 

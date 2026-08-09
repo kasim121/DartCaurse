@@ -1,11 +1,14 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Without DIP, high-level class depends on concrete low-level class.
-NotificationService directly depends on EmailService.
-If I want SMS, I must change NotificationService.
-Tight coupling."
+"Without DIP, high-level module depends directly on low-level concrete class.
+
+Example: NotificationService directly depends on EmailService.
+If I want SMS or fake service for test, I must modify high-level class.
+That is tight coupling from top to bottom.
+
+DIP says this direction is wrong for flexible architecture."
 ==========================================================
 */
 

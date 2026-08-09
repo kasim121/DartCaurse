@@ -1,10 +1,20 @@
 /*
 ==========================================================
-SPEAKING ANSWER (easy)
+SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Observable holds data and notifies listeners when data changes.
-When value updates, all registered observers get update.
-In Flutter, this idea is like ChangeNotifier notifying UI."
+"Observable is the object that holds state and notifies listeners when state changes.
+
+In observer pattern, Observable is source of truth.
+When value updates, it informs all registered observers.
+
+In Flutter, similar idea is ChangeNotifier, Stream, or ValueNotifier.
+UI listens and rebuilds when data changes.
+
+Without this pattern, I may manually refresh many places and miss updates.
+With observable model, one update can notify all interested parts.
+
+So I explain role of Observable, notification flow, and Flutter equivalent.
+That makes answer practical."
 ==========================================================
 */
 
