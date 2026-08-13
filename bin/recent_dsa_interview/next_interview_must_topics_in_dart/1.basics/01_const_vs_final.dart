@@ -2,17 +2,12 @@
 ==========================================================
 SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-Basically, the main difference between "final" and "const" is when the value is decided.
+"final" means I can set a value only once. The value can be decided at runtime, but after I assign it, I cannot change it later. We use "final" when we know that a value should be set only once, which helps prevent accidentally changing it later.
 
-With "final", I can get the value when the app is running, but once I give it a value, I cannot change it later. The value can come from an API, user input, a calculation, or something like "DateTime.now()".
+"const" means the value is fixed at compile time and cannot be changed. We use "const" when we know a value is completely fixed. In Flutter, we also use "const" widgets because Flutter can reuse the same constant object instead of creating a new object unnecessarily, which can help with performance.
 
-We use "final" when we know that a value should be set only once. It helps prevent accidentally changing that value later.
+The main difference is that "final" is decided at runtime and assigned only once, while "const" is fixed at compile time. So, if the value is only known when the app is running, I use "final"; if the value is already known and completely fixed, I use "const".
 
-With "const", the value has to be known before the app runs. So I use it for values that are completely fixed.
-
-In Flutter, we commonly use "const" widgets, like "const Text('Login')". Since this widget doesn't change, Flutter can reuse it instead of creating it again, which can help with performance.
-
-So, in simple words, "final" means I set the value once, and "const" means the value is fixed from the beginning.
 ==========================================================
 */
 
