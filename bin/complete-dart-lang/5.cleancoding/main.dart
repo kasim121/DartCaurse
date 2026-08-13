@@ -18,7 +18,9 @@ void main() {
     // Retrieve and display all users
     final allUsers = userService.getAllUsers();
     print('All users:');
-    allUsers.forEach((user) => print(user));
+    for (var user in allUsers) {
+      print(user);
+    }
 
     // Fetch a user by ID
     final specificUser = userService.getUserById(1);

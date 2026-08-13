@@ -32,16 +32,16 @@ void main() {
 
   // Print the original list of users
   print('Original List of Users:');
-  users.forEach((user) {
+  for (var user in users) {
     print('${user.name}: ${user.age}');
-  });
+  }
 
   // Filter the users where age <= 30
   List<User> filteredUsers = users.where((user) => user.age <= 30).toList();
 
   // Print the filtered list of users
   print('\nFiltered List of Users:');
-  filteredUsers.forEach((user) {
+  for (var user in filteredUsers) {
     print('${user.name}: ${user.age}');
-  });
+  }
 }

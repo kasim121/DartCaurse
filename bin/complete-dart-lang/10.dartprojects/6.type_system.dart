@@ -36,7 +36,7 @@ void main() {
   dynamic flexibleVar = 10;
   flexibleVar = "Now a string"; // No compile-time error
   Object nonNullableObj = "Text";
-  Object? nullableObj = null;
+  Object? nullableObj;
 
   void printLength(Object? value) {
     if (value is String) {

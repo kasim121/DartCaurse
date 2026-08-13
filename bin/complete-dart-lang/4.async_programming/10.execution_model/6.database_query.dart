@@ -11,7 +11,9 @@ Future<void> insertData(Database db) async {
 
 Future<void> queryData(Database db) async {
   final List<Map<String, dynamic>> maps = await db.query('users');
-  maps.forEach((row) => print(row));
+  for (var row in maps) {
+    print(row);
+  }
 }
 
 void main() async {

@@ -14,8 +14,8 @@ void main() {
   ];
 
   // Using forEach to access each product
-  products.forEach((product) {
+  for (var product in products) {
     print(
         'ID: ${product['id']}, Name: ${product['name']}, Price: ${product['price']}');
-  });
+  }
 }

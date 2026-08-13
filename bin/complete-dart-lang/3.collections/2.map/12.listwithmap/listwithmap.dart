@@ -20,10 +20,10 @@ void main() {
   ];
 
   print('Guess History:');
-  guessHistory.forEach((guess) {
+  for (var guess in guessHistory) {
     print(
         'Attempt ${guess['attempt']}: Guess: ${guess['guess']}, Bulls: ${guess['bulls']}, Cows: ${guess['cows']}');
-  });
+  }
   print('---\n');
 
   // 2. Users Example (API Response for Users)
@@ -34,9 +34,9 @@ void main() {
   ];
 
   print('Users Information:');
-  users.forEach((user) {
+  for (var user in users) {
     print('Name: ${user['name']}, Age: ${user['age']}, City: ${user['city']}');
-  });
+  }
   print('---\n');
 
   // 3. Product Inventory Example
@@ -47,10 +47,10 @@ void main() {
   ];
 
   print('Product Inventory:');
-  products.forEach((product) {
+  for (var product in products) {
     print(
         'Product: ${product['name']}, Price: \$${product['price']}, Stock: ${product['stock']}');
-  });
+  }
   print('---\n');
 
   // 4. Task Management Example
@@ -61,10 +61,10 @@ void main() {
   ];
 
   print('Task Management:');
-  tasks.forEach((task) {
+  for (var task in tasks) {
     print(
         'Task: ${task['task']}, Due Date: ${task['dueDate']}, Priority: ${task['priority']}');
-  });
+  }
   print('---\n');
 
   // 5. Leaderboard Example
@@ -75,9 +75,9 @@ void main() {
   ];
 
   print('Leaderboard:');
-  leaderboard.forEach((player) {
+  for (var player in leaderboard) {
     print(
         'Rank: ${player['rank']}, Name: ${player['name']}, Score: ${player['score']}');
-  });
+  }
   print('---\n');
 }

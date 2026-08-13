@@ -203,7 +203,9 @@ void main() async {
   // 1–3
   print(add(2, 3)); // output: 5
   print(addArrow(2, 3)); // output: 5
-  [1, 2, 3].forEach((n) => print(n)); // output: 1 2 3 (anonymous)
+  for (var n in [1, 2, 3]) {
+    print(n);
+  } // output: 1 2 3 (anonymous)
 
   // 4–6
   outer();
@@ -248,9 +250,9 @@ void main() async {
   login(); // output: user
 
   // 25–26 typedef / function type
-  int Function(int, int) op = (a, b) => a + b;
+  int op(int a, int b) => a + b;
   print(op(2, 3)); // output: 5
-  MathOp multiply = (a, b) => a * b;
+  int multiply(int a, int b) => a * b;
   print(multiply(3, 4)); // output: 12
 
   // 27–30

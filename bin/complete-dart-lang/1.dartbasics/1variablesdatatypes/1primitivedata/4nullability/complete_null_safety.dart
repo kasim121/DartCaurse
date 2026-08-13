@@ -69,7 +69,7 @@ void nullableExample() {
 */
 
 void nullAwareOperatorsExample() {
-  String? userName = null;
+  String? userName;
 
   // ?. prevents crash if null
   print("Length: ${userName?.length}");
@@ -97,7 +97,7 @@ If it is null → runtime crash.
 void nullCheckOperatorExample() {
   String? email = "test@mail.com";
 
-  print(email!.length);
+  print(email.length);
 }
 
 /*

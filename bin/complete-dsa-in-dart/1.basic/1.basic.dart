@@ -114,8 +114,9 @@ bool twoPointer(List<int>a,int t){
   int l=0,r=a.length-1;
   while(l<r){
     int s=a[l]+a[r];
-    if(s==t)return true;
-    else if(s<t)l++;
+    if(s==t) {
+      return true;
+    } else if(s<t)l++;
     else r--;
   }
   return false;
@@ -125,7 +126,9 @@ bool twoPointer(List<int>a,int t){
 // TRACE: window shift → 6→9→12
 int maxSumK(List<int>a,int k){
   int sum=0;
-  for(int i=0;i<k;i++)sum+=a[i];
+  for(int i=0;i<k;i++) {
+    sum+=a[i];
+  }
   int maxSum=sum;
   for(int i=k;i<a.length;i++){
     sum+=a[i]-a[i-k];
@@ -140,8 +143,9 @@ int binarySearch(List<int>a,int t){
   int l=0,r=a.length-1;
   while(l<=r){
     int m=(l+r)~/2;
-    if(a[m]==t)return m;
-    else if(a[m]<t)l=m+1;
+    if(a[m]==t) {
+      return m;
+    } else if(a[m]<t)l=m+1;
     else r=m-1;
   }
   return -1;
@@ -274,8 +278,9 @@ List<int> kLargest(List<int>a,int k){
 int maxProfit(List<int>a){
   int minPrice=a[0],profit=0;
   for(int i=1;i<a.length;i++){
-    if(a[i]<minPrice)minPrice=a[i];
-    else if(a[i]-minPrice>profit)profit=a[i]-minPrice;
+    if(a[i]<minPrice) {
+      minPrice=a[i];
+    } else if(a[i]-minPrice>profit)profit=a[i]-minPrice;
   }
   return profit;
 }

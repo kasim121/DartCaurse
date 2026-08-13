@@ -3,7 +3,6 @@ void main() {
   int searchNumber = 7;
 
   int firstIndex = numbers.indexOf(searchNumber);
-  ;
 
   if (firstIndex != -1) {
     print('$searchNumber is found at index $firstIndex (first occurrence).');

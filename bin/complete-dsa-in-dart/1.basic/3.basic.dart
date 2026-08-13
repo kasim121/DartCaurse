@@ -102,7 +102,9 @@ Each element added + removed once → 2n → O(n)
 int slidingWindow(List<int> arr, int k) {
   int sum = 0;
 
-  for (int i = 0; i < k; i++) sum += arr[i];
+  for (int i = 0; i < k; i++) {
+    sum += arr[i];
+  }
 
   for (int i = k; i < arr.length; i++) {
     sum += arr[i] - arr[i - k];
@@ -122,8 +124,9 @@ int binarySearch(List<int> arr, int target) {
   while (l <= r) {
     int mid = (l + r) ~/ 2;
 
-    if (arr[mid] == target) return mid;
-    else if (arr[mid] < target) l = mid + 1;
+    if (arr[mid] == target) {
+      return mid;
+    } else if (arr[mid] < target) l = mid + 1;
     else r = mid - 1;
   }
 

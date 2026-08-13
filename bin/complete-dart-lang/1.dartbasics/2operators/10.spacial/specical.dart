@@ -45,7 +45,7 @@ void main(){
     age = 18;
   }
   if (age != null) {
-    print(age! + 2); // Output: 20
+    print(age + 2); // Output: 20
   }
 
 

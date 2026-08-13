@@ -4,6 +4,6 @@ void main() {
   print(emptyMap); // Output: {}
   
   // Creating an empty map using Map() constructor
-  Map<String, int> emptyMap2 = Map<String, int>();
+  Map<String, int> emptyMap2 = <String, int>{};
   print(emptyMap2); // Output: {}
 }

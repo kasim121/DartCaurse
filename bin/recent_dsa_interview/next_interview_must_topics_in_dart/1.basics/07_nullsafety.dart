@@ -193,7 +193,7 @@ void example7() {
 
   String? name = "Kasim";
 
-  print(name!.length);
+  print(name.length);
 
   print("---------------------------\n");
 }

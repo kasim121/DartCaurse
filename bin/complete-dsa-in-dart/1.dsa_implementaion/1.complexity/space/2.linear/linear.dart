@@ -16,10 +16,11 @@ int findElementOlogn(List<int> arr, int target) {
   while (left <= right) {
     int mid = left + (right - left) ~/ 2;
     if (arr[mid] == target) return mid;
-    if (arr[mid] < target)
+    if (arr[mid] < target) {
       left = mid + 1;
-    else
+    } else {
       right = mid - 1;
+    }
   }
   return -1; // Not found
 }
