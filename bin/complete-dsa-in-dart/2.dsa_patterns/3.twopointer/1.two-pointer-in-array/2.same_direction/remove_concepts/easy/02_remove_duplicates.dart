@@ -76,19 +76,41 @@ int removeDuplicatesBrute(List<int> nums) {
 }
 
 // Interview version — slow / fast
+// Example used in comments: nums = [0, 0, 1, 1, 1, 2, 2, 3, 4]
 int removeDuplicates(List<int> nums) {
   if (nums.isEmpty) {
     return 0;
   }
 
   int slow = 0;
+  // slow = 0, last unique = nums[0] = 0
+  // array: [0, 0, 1, 1, 1, 2, 2, 3, 4]
 
   for (int fast = 1; fast < nums.length; fast++) {
+    // fast=1 nums[1]=0 == nums[slow]=0  → skip
+    // fast=2 nums[2]=1 != nums[slow]=0  → keep 1
+    // fast=3 nums[3]=1 == nums[slow]=1  → skip
+    // fast=4 nums[4]=1 == nums[slow]=1  → skip
+    // fast=5 nums[5]=2 != nums[slow]=1  → keep 2
+    // fast=6 nums[6]=2 == nums[slow]=2  → skip
+    // fast=7 nums[7]=3 != nums[slow]=2  → keep 3
+    // fast=8 nums[8]=4 != nums[slow]=3  → keep 4
+
     if (nums[fast] != nums[slow]) {
       slow++;
+      // fast=2 slow becomes 1
+      // fast=5 slow becomes 2
+      // fast=7 slow becomes 3
+      // fast=8 slow becomes 4
+
       nums[slow] = nums[fast];
+      // fast=2 write 1 → [0, 1, 1, 1, 1, 2, 2, 3, 4]
+      // fast=5 write 2 → [0, 1, 2, 1, 1, 2, 2, 3, 4]
+      // fast=7 write 3 → [0, 1, 2, 3, 1, 2, 2, 3, 4]
+      // fast=8 write 4 → [0, 1, 2, 3, 4, 2, 2, 3, 4]
     }
   }
 
   return slow + 1;
+  // slow = 4  →  k = 5  →  unique prefix [0, 1, 2, 3, 4]
 }
