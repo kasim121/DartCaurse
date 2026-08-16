@@ -195,6 +195,10 @@
 void main() {
   List<List<dynamic>> tests = [
     [
+      [7, 11, 2, 15],
+      9,
+    ],
+    [
       [2, 7, 11, 15],
       9,
     ],
@@ -220,8 +224,31 @@ void main() {
     List<int> nums = List<int>.from(test[0] as List);
     int target = test[1] as int;
     print("Input  : $nums , target = $target");
-    print("Output : ${twoSum(nums, target)}\n");
+    print("Brute (0-based indices) : ${bruteForceIndices0Based(nums, target)}");
+    print("HashMap                 : ${twoSum(nums, target)}\n");
   }
+}
+
+// ===============================================================
+// BRUTE FORCE — return 0-based INDICES
+// Works on sorted OR unsorted.
+// Time O(n²)   Space O(1)
+// Interview: mention this first, then HashMap O(n).
+//
+// TRACE  [7, 11, 2, 15]  target = 9
+//   i=0 (7) + j=2 (2) = 9  →  [0, 2]
+//   These are ORIGINAL positions. Sorting would lose them.
+// ===============================================================
+
+List<int> bruteForceIndices0Based(List<int> nums, int target) {
+  for (int i = 0; i < nums.length; i++) {
+    for (int j = i + 1; j < nums.length; j++) {
+      if (nums[i] + nums[j] == target) {
+        return [i, j];
+      }
+    }
+  }
+  return [];
 }
 
 List<int> twoSum(List<int> nums, int target) {

@@ -28,6 +28,9 @@
 //                            NOT sorted, return BOOL (true/false)
 //                   easy   : 03_two_sum_unsorted_numbers.dart
 //                            NOT sorted, return the two NUMBERS
+//                            first choice HashSet, two pointer 2nd
+//                   easy   : 04_two_sum_unique_pairs.dart
+//                            ALL unique number pairs, skip duplicates
 //                   medium : 3Sum
 //                   medium : 3Sum Closest
 //                   medium : Triplets with Smaller Sum
@@ -49,7 +52,9 @@
 //
 // ===============================================================
 // 2️⃣ SAME DIRECTION
-//     both start at left, read scans, write keeps valid values
+//     both start at left and go → →
+//     names: slow / fast    or    read / write
+//     (NOT left / right — that is opposite direction)
 // ===============================================================
 //
 // REMOVE      easy   : Move Zeroes

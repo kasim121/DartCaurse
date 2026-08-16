@@ -144,9 +144,36 @@ void main() {
     int target = test[1] as int;
 
     print("Input           : $arr , target = $target");
+    print("Brute (indices) : ${bruteForceIndices1Based(arr, target)}");
     print("GFG             : ${gfgPairSumSorted(arr, target)}");
     print("LeetCode 167    : ${leetCodeTwoSumII(arr, target)}\n");
   }
+}
+
+// ===============================================================
+// BRUTE FORCE — return 1-based INDICES
+// Works on sorted OR unsorted.
+// Time O(n²)   Space O(1)
+// Interview: mention this first, then use two pointer.
+// ===============================================================
+//
+// i and j are two different positions (j = i + 1).
+// If nums[i] + nums[j] == target → return [i+1, j+1]
+//
+// TRACE  [2, 7, 11, 15]  target = 9
+//   i=0 (2), j=1 (7)  →  9  →  [1, 2]
+//
+// ===============================================================
+
+List<int> bruteForceIndices1Based(List<int> arr, int target) {
+  for (int i = 0; i < arr.length; i++) {
+    for (int j = i + 1; j < arr.length; j++) {
+      if (arr[i] + arr[j] == target) {
+        return [i + 1, j + 1];
+      }
+    }
+  }
+  return [-1, -1];
 }
 
 // GFG: Two Sum - Pair sum in sorted array

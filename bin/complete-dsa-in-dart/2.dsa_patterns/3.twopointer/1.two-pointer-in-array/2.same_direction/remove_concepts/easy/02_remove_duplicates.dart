@@ -1,5 +1,22 @@
 // ===============================================================
-// 🔹 Remove Duplicates from Sorted Array (Two Pointer) — Easy
+// 🔹 Remove Duplicates from Sorted Array — Easy
+//     SAME DIRECTION two pointer  (not opposite)
+// ===============================================================
+//
+// Variable names
+//
+//   OPPOSITE direction :  left / right     or  start / end
+//                         one at 0, one at n-1, move toward center
+//
+//   SAME direction     :  slow / fast      ← most used in interviews
+//                      or  read / write    ← same idea, clearer for in-place
+//
+//   slow  = keeps the last unique value  (moves only when we keep a number)
+//   fast  = scans every index            (always moves +1)
+//   both start at the left and go → →
+//
+// Do NOT use left / right here. Those are for opposite direction.
+//
 // ===============================================================
 //
 // Input  : [1, 1, 2]
@@ -14,24 +31,64 @@ void main() {
 
   print("Input  : $nums");
 
-  int k = removeDuplicates(nums);
+  List<int> a = [...nums];
+  List<int> b = [...nums];
+  int k0 = removeDuplicatesBrute(a);
+  int k1 = removeDuplicates(b);
 
-  print("Output : k = $k , nums = ${nums.sublist(0, k)}");
+  print("brute extra array : k = $k0 , nums = ${a.sublist(0, k0)}");
+  print("slow/fast         : k = $k1 , nums = ${b.sublist(0, k1)}");
 }
 
+// ===============================================================
+// BRUTE FORCE — extra array
+// Time O(n)   Space O(n)
+// Interview: mention this first. Problem wants IN-PLACE, so extra
+// array is not the final answer. Then use slow / fast, O(1) extra.
+// ===============================================================
+//
+// Copy each new value into a new list, then copy back to nums.
+//
+// TRACE  [0, 0, 1, 1, 1, 2, 2, 3, 4]
+//   unique = [0, 1, 2, 3, 4]
+//   copy back, k = 5
+//
+// ===============================================================
+
+int removeDuplicatesBrute(List<int> nums) {
+  if (nums.isEmpty) {
+    return 0;
+  }
+
+  List<int> unique = [nums[0]];
+
+  for (int i = 1; i < nums.length; i++) {
+    if (nums[i] != unique.last) {
+      unique.add(nums[i]);
+    }
+  }
+
+  for (int i = 0; i < unique.length; i++) {
+    nums[i] = unique[i];
+  }
+
+  return unique.length;
+}
+
+// Interview version — slow / fast
 int removeDuplicates(List<int> nums) {
   if (nums.isEmpty) {
     return 0;
   }
 
-  int write = 1;
+  int slow = 0;
 
-  for (int read = 1; read < nums.length; read++) {
-    if (nums[read] != nums[write - 1]) {
-      nums[write] = nums[read];
-      write++;
+  for (int fast = 1; fast < nums.length; fast++) {
+    if (nums[fast] != nums[slow]) {
+      slow++;
+      nums[slow] = nums[fast];
     }
   }
 
-  return write;
+  return slow + 1;
 }

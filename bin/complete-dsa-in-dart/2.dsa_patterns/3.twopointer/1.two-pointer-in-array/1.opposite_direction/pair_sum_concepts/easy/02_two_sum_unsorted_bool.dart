@@ -66,9 +66,37 @@ void main() {
     List<int> arr = List<int>.from(test[0] as List);
     int target = test[1] as int;
     print("Input              : $arr , target = $target");
+    print("Brute              : ${hasPairBruteForce(arr, target)}");
     print("HashSet (first)    : ${hasPairHashSet(arr, target)}");
     print("Two pointer (2nd)  : ${hasPairTwoPointer(arr, target)}\n");
   }
+}
+
+// ===============================================================
+// BRUTE FORCE — return true / false
+// Works on sorted OR unsorted.
+// Time O(n²)   Space O(1)
+// Interview: mention this first, then HashSet.
+// n = 10^5 → this TLE, do not submit brute.
+// ===============================================================
+//
+// TRACE  [0, -1, 2, -3, 1]  target = -2
+//   i at -3, j at 1  →  -3 + 1 = -2  →  true
+//
+// TRACE  [11]  target = 11
+//   no j after i  →  false
+//
+// ===============================================================
+
+bool hasPairBruteForce(List<int> arr, int target) {
+  for (int i = 0; i < arr.length; i++) {
+    for (int j = i + 1; j < arr.length; j++) {
+      if (arr[i] + arr[j] == target) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 // ===============================================================
@@ -160,6 +188,10 @@ bool hasPairTwoPointer(List<int> arr, int target) {
 // ===============================================================
 // TIME / SPACE
 // ===============================================================
+//
+// Brute
+//   nested loops O(n²)             →  TLE at n = 10^5
+//   Space O(1)
 //
 // HashSet (use this)
 //   loop n times, set lookup O(1)  →  Time  O(n)

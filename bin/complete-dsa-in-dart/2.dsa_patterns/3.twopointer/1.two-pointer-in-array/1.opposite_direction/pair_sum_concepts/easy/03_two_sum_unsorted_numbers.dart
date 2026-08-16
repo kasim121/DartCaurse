@@ -3,33 +3,21 @@
 //     unsorted Two Sum  →  returns NUMBERS  (not indices)
 // ===============================================================
 //
-// Understand NUMBERS vs INDICES vs BOOL with one example:
-//
-//   arr           :  [  2,  7, 11, 15 ]
-//   target        :  9
-//
-//   NUMBERS  (values)     =  2 and 7     ← THIS FILE
-//   INDICES  (positions)  =  1 and 2     ← file 01
-//   BOOL     (exists?)    =  true        ← file 02
-//
-//   This file output : [2, 7]
-//
 //   GFG: 2 Sum - Find a pair with given sum
 //
 //   Array is NOT sorted.
-//   Return any one pair of numbers that add up to target.
-//   No pair → []
+//   Return any one pair of NUMBERS. No pair → []
 //
-//   We sort a copy, then two pointer. Sorting is OK because
-//   this question asks for VALUES, not original indices.
+// FIRST CHOICE  : HashSet     O(n) time, O(n) space
+// NOT REQUIRED  : sort + two pointer
 //
-// Related, but NOT this file:
-//   FILE 01  01_two_sum_sorted_indices.dart
-//            already sorted, return 1-based INDICES
-//   FILE 02  02_two_sum_unsorted_bool.dart
-//            unsorted, return BOOL  (true/false)
-//   HashMap  6.hashmap/.../01_two_sum_unsorted_indices.dart
-//            LeetCode 1 → original 0-based indices
+// Why HashSet first (same reason as file 02):
+//   we need VALUES, not original indices
+//   extra space is not banned
+//   O(n) is faster than sort O(n log n)
+//
+// Interview: only THIS extra case was required from the master list.
+// Brute / index-mapping / sorted-return-numbers are NOT separate files.
 //
 // ===============================================================
 //
@@ -39,26 +27,14 @@
 //   You cannot use the same element twice.
 //   If no such pair exists, return an empty array.
 //
-// ===============================================================
-//
-// Example 1:
 //   Input  : arr[] = [2, 9, 10, 4, 15] , target = 12
 //   Output : [2, 10]
-//   Explanation: 2 + 10 = 12
 //
-// Example 2:
 //   Input  : arr[] = [3, 2, 4] , target = 8
 //   Output : []
-//   Explanation: no pair sums to 8
 //
-// ===============================================================
-//
-// Array is NOT sorted.
-// We need the NUMBERS, so we CAN sort, then two pointer.
-// Sorting is OK here because original indices are not required.
-//
-// If the question asked for original indices → do NOT sort,
-// use HashMap (LeetCode 1 Two Sum).
+//   Input  : arr[] = [7, 11, 2, 15] , target = 9
+//   Output : [7, 2]   (or [2, 7])
 //
 // ===============================================================
 
@@ -73,20 +49,87 @@ void main() {
       8,
     ],
     [
-      [0, -1, 2, -3, 1],
-      -2,
+      [7, 11, 2, 15],
+      9,
     ],
   ];
 
   for (var test in tests) {
     List<int> arr = List<int>.from(test[0] as List);
     int target = test[1] as int;
-    print("Input  : $arr , target = $target");
-    print("Output : ${findPairWithSum(arr, target)}\n");
+    print("Input              : $arr , target = $target");
+    print("Brute (numbers)    : ${bruteForceNumbers(arr, target)}");
+    print("HashSet (first)    : ${findPairHashSet(arr, target)}");
+    print("Two pointer (2nd)  : ${findPairTwoPointer(arr, target)}\n");
   }
 }
 
-List<int> findPairWithSum(List<int> arr, int target) {
+// ===============================================================
+// BRUTE FORCE — return NUMBERS
+// Works on sorted OR unsorted.
+// Time O(n²)   Space O(1)
+// Interview: mention this first, then use HashSet.
+// ===============================================================
+//
+// TRACE  [7, 11, 2, 15]  target = 9
+//   7+11=18, 7+2=9  →  [7, 2]
+//
+// ===============================================================
+
+List<int> bruteForceNumbers(List<int> arr, int target) {
+  for (int i = 0; i < arr.length; i++) {
+    for (int j = i + 1; j < arr.length; j++) {
+      if (arr[i] + arr[j] == target) {
+        return [arr[i], arr[j]];
+      }
+    }
+  }
+  return [];
+}
+
+// ===============================================================
+// FIRST CHOICE — HashSet (return numbers)
+// Time O(n)   Space O(n)
+// ===============================================================
+//
+// Same as file 02 Set, but return [complement, num]
+// instead of true.
+//
+// Check complement BEFORE adding, so we do not use
+// the same element twice.
+//
+// TRACE  [7, 11, 2, 15]  target = 9
+//   7  complement 2   set={}     2 not seen → add 7
+//   11 complement -2  set={7}    not seen   → add 11
+//   2  complement 7   set={7,11} 7 IS seen  → [7, 2]
+//
+// ===============================================================
+
+List<int> findPairHashSet(List<int> arr, int target) {
+  if (arr.length < 2) {
+    return [];
+  }
+
+  Set<int> seen = {};
+
+  for (int num in arr) {
+    int complement = target - num;
+    if (seen.contains(complement)) {
+      return [complement, num];
+    }
+    seen.add(num);
+  }
+
+  return [];
+}
+
+// ===============================================================
+// NOT REQUIRED — sort + two pointer
+// Use only if extra space is banned.
+// Time O(n log n)
+// ===============================================================
+
+List<int> findPairTwoPointer(List<int> arr, int target) {
   if (arr.length < 2) {
     return [];
   }
