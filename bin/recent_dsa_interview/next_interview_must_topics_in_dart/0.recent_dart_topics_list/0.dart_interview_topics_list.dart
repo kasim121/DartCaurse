@@ -520,6 +520,7 @@ View → Widget
 ViewModel → State management (Provider / Riverpod / Bloc)
 When MVC makes sense (small apps, demos)
 When MVVM makes sense (medium apps)
+
 SECTION 15 — ARRAY / LIST LOGIC (DART IMPLEMENTATION)
 Find index of an element in a list
 Basic list indexing (0–9 list, access 5th index)
