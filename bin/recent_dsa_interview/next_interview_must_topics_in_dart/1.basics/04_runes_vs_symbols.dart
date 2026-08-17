@@ -2,23 +2,7 @@
 ==========================================================
 SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Runes and Symbols are different topics, so I explain them separately.
-
-First Runes. In Dart, String is based on UTF-16 units.
-For normal English text, length looks correct.
-But emoji can take more than one unit.
-So '😀'.length can be 2, even if user sees one character.
-That looks wrong in interview and in some text logic.
-.runes gives Unicode code points, so emoji counts as 1 real character.
-So Runes came because of Unicode and emoji correctness.
-
-Symbol is different. Symbol is like a compile-time name tag, written as #username.
-It is used more in reflection and advanced tooling.
-In day-to-day Flutter UI, I rarely use Symbol.
-
-So if interviewer asks, I focus more on Runes with emoji example,
-and I clearly say Symbol is advanced and not common in normal app screens.
-This shows I understand practical priority, not only definition."
+A Rune in Dart represents a Unicode code point. We use Runes when we need to work with Unicode characters correctly, especially characters like emojis that may use more than one UTF-16 code unit. For example, 😀 is one Unicode code point, but it uses two UTF-16 code units, so length returns 2 while runes.length returns 1
 ==========================================================
 */
 
