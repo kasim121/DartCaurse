@@ -2,6 +2,24 @@
 ==========================================================
 SPEAKING ANSWER (in-depth for interview)
 ==========================================================
+
+var:
+
+var means Dart automatically figures out the variable’s type from the value we assign. Once the type is determined, we cannot assign a different type to that variable. We use var when the type is clear from the value and we want to keep the code simple.”
+
+
+var name = "Kasim"; // String
+name = "Ali";       // ✅
+name = 10;          // ❌dynamic means
+
+dynamic:
+
+Dart does not enforce a specific type for the variable at compile time. The variable can hold different types of values, and type checking happens at runtime. We use dynamic when the type is genuinely unknown, but we should avoid it when a specific type can be used because it reduces compile-time safety.
+
+dynamic value = "Kasim";
+value = 10;       // ✅
+value = true;     // ✅
+
 "var and dynamic both look flexible, but they are not the same.
 
 When I write var x = 10, Dart understands type as int from the first value.
