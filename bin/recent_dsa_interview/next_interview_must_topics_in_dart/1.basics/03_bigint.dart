@@ -4,7 +4,8 @@ SPEAKING ANSWER (in-depth for interview)
 ==========================================
 
 int — Definition
-“int is Dart’s normal built-in type for storing whole numbers. We use it for regular integer values and calculations.”
+“int is Dart’s normal built-in type for storing whole numbers. We use it for regular integer values and calculations.
+
 BigInt — Definition
 “BigInt is a specialized Dart class used for exact arithmetic with very large whole numbers. We use it when arbitrary-precision calculations are required, such as cryptography or large mathematical calculations.
 
