@@ -3,6 +3,10 @@
 SPEAKING ANSWER (in-depth for interview)
 ==========================================================
 A Rune in Dart represents a Unicode code point. We use Runes when we need to work with Unicode characters correctly, especially characters like emojis that may use more than one UTF-16 code unit. For example, 😀 is one Unicode code point, but it uses two UTF-16 code units, so length returns 2 while runes.length returns 1
+
+
+
+A Symbol represents the name of a Dart identifier, such as a method or variable. It's mainly used for reflection or metaprogramming. In normal Flutter application development, I rarely use Symbols directly.
 ==========================================================
 */
 
