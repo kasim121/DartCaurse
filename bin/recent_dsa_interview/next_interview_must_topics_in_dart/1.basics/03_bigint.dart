@@ -1,44 +1,13 @@
 /*
 ==========================================================
 SPEAKING ANSWER (in-depth for interview)
-==========================================================
-"BigInt is for very large whole numbers that normal int cannot hold safely.
+==========================================
 
-In Dart, int is fast and enough for normal app values like age, count, id.
-But int has a limit. If number becomes extremely large, like cryptography values,
-huge factorials, or some billing math with very big integers, int is not enough.
+int — Definition
+“int is Dart’s normal built-in type for storing whole numbers. We use it for regular integer values and calculations.”
+BigInt — Definition
+“BigInt is a specialized Dart class used for exact arithmetic with very large whole numbers. We use it when arbitrary-precision calculations are required, such as cryptography or large mathematical calculations.
 
-That is why BigInt came. BigInt has no fixed small limit like int.
-I can create it using BigInt.parse('very long number') or BigInt.from(n).
-I can still do +, -, *, division with it.
-
-But BigInt is slower than int, so I do not use it everywhere.
-In normal Flutter screens, int is fine.
-I use BigInt only when I know the number can go beyond int range.
-
-So I justify it like this:
-int = fast and limited.
-BigInt = unlimited size but slower.
-Choose based on data size, not habit."
-==========================================================
-*/
-
-/*
-BigInt (INTERVIEW)
-
-What it is:
-BigInt represents arbitrary-precision integers — no fixed 64-bit limit.
-
-Why it matters:
-int overflows on very large numbers. BigInt handles cryptography,
-factorials, large combinatorics, and competitive programming edge cases.
-
-Common Q&A:
-- Default integer type is int (fast, 64-bit on native platforms).
-- Use BigInt.parse('999...') or BigInt.from(n) to create values.
-- Arithmetic: +, -, *, ~/ (int division), % work like int.
-- BigInt is slower than int — use only when needed.
-- One-liner: "int is fast and limited; BigInt is unlimited but slower."
 */
 
 void main() {
