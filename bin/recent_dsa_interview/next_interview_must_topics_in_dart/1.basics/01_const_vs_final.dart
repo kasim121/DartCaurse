@@ -2,7 +2,7 @@
 ==========================================================
 SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"final" means I can set a value only once. The value can be decided at runtime, but after I assign it, I cannot change it later. We use "final" when we know that a value should be set only once, which helps prevent accidentally changing it later.
+final means a variable can be assigned only once. Its value can be decided at runtime, but after assigning it, we cannot change it. We use final when a value should not change, which helps prevent accidental changes.
 
 "const" means the value is fixed at compile time and cannot be changed. We use "const" when we know a value is completely fixed. In Flutter, we also use "const" widgets because Flutter can reuse the same constant object instead of creating a new object unnecessarily, which can help with performance.
 
