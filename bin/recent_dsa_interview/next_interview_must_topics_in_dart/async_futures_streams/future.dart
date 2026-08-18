@@ -21,7 +21,7 @@ await means wait here until that Future finishes, then go to the next line.
 So first I get the result, then I use it — but UI does not freeze like blocking code,
 because Dart event loop manages this async work.
 
-"
+
 
 Code idea WITHOUT Future:
   String login() {
