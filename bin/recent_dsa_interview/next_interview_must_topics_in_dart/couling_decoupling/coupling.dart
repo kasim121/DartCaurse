@@ -1,8 +1,32 @@
-Coupling
+/*
+==================================================
+COUPLING AND DECOUPLING
+==================================================
 
-“Coupling means how strongly one class or module depends on another. When one class directly depends on the internal details or concrete implementation of another class, they are tightly coupled.”
+COUPLING
+
+Definition:
+
+Coupling means how strongly one class or module
+depends on another.
+
+When one class directly depends on the concrete
+implementation of another class, they are tightly
+coupled.
 
 Example:
+
+UserController
+      ↓
+EmailService
+
+UserController directly creates EmailService.
+
+If we replace EmailService with SmsService,
+we need to change UserController.
+
+==================================================
+*/
 
 class EmailService {
   void sendEmail() {
@@ -10,7 +34,7 @@ class EmailService {
   }
 }
 
-class UserController {
+class UserControllerCoupled {
   final EmailService emailService = EmailService();
 
   void registerUser() {
@@ -18,29 +42,54 @@ class UserController {
   }
 }
 
-Here UserController is directly dependent on EmailService.
+/*
+==================================================
+DECOUPLING
+==================================================
+
+Definition:
+
+Decoupling means reducing direct dependency
+between classes or modules.
+
+Instead of depending on a concrete implementation,
+we depend on an abstraction or contract.
 
 UserController
       ↓
+NotificationService
+      ↑
+      |
 EmailService
 
-If we replace EmailService with SmsService, we need to change UserController.
+UserController does not care whether the
+implementation is EmailService or SmsService.
 
-Decoupling
+==================================================
+*/
 
-“Decoupling means reducing direct dependency between classes or modules. Instead of depending on a concrete implementation, we depend on an abstraction or contract.”
-
+// Abstraction / Contract
 abstract class NotificationService {
   void send();
 }
 
-class EmailService implements NotificationService {
+// Concrete implementation
+class EmailNotificationService implements NotificationService {
   @override
   void send() {
     print("Email sent");
   }
 }
 
+// Another implementation
+class SmsService implements NotificationService {
+  @override
+  void send() {
+    print("SMS sent");
+  }
+}
+
+// Depends on abstraction, not concrete implementation
 class UserController {
   final NotificationService service;
 
@@ -51,34 +100,89 @@ class UserController {
   }
 }
 
-Now:
+/*
+==================================================
+MAIN
+==================================================
+*/
 
-UserController
-      ↓
-NotificationService
-      ↑
-      |
-EmailService
+void main() {
+  // -------------------------------
+  // TIGHTLY COUPLED
+  // -------------------------------
 
-We can later use:
+  UserControllerCoupled coupledController =
+      UserControllerCoupled();
 
-class SmsService implements NotificationService {
-  @override
-  void send() {
-    print("SMS sent");
-  }
+  coupledController.registerUser();
+
+  // -------------------------------
+  // DECOUPLED - EMAIL
+  // -------------------------------
+
+  UserController emailController =
+      UserController(EmailNotificationService());
+
+  emailController.registerUser();
+
+  // -------------------------------
+  // DECOUPLED - SMS
+  // -------------------------------
+
+  UserController smsController =
+      UserController(SmsService());
+
+  smsController.registerUser();
 }
 
-without changing UserController.
+/*
+==================================================
+OUTPUT
+==================================================
 
-Why do we want decoupling?
-“Decoupling makes code easier to change, test, maintain, and extend because one component doesn't depend directly on another component's implementation.”
+Email sent
+Email sent
+SMS sent
 
-Easy memory
+==================================================
+WHY DO WE WANT DECOUPLING?
+==================================================
 
-Coupling → depends directly
-Decoupling → depends on abstraction
+Decoupling makes code easier to:
 
-Senior interview answer
+✓ Change
+✓ Test
+✓ Maintain
+✓ Extend
+✓ Replace implementations
 
-“Coupling describes the dependency between components. If one class directly depends on another concrete class, we have tight coupling. Decoupling means reducing that dependency, usually by depending on an abstraction and injecting the implementation. This makes the code easier to test, replace, and maintain.”
+Because one component does not directly depend
+on another component's implementation.
+
+==================================================
+EASY MEMORY
+==================================================
+
+Coupling
+→ Depends directly on concrete class
+
+Decoupling
+→ Depends on abstraction
+
+==================================================
+SENIOR INTERVIEW ANSWER
+==================================================
+
+"Coupling describes the dependency between
+components. If one class directly depends on
+another concrete class, we have tight coupling.
+
+Decoupling means reducing that dependency,
+usually by depending on an abstraction and
+injecting the implementation.
+
+This makes the code easier to test, replace,
+extend, and maintain."
+
+==================================================
+*/ 
