@@ -39,7 +39,11 @@ extension StringExtension on String {
   String get firstLetter => isEmpty ? '' : this[0];
 }
 
-
+extension StringExtension on String{
+  String get toUpperCase {
+    return this.[0].toUpperCase() + this.substring(1);
+  }
+}
 // ============================================================
 // 3. INT
 // ============================================================
