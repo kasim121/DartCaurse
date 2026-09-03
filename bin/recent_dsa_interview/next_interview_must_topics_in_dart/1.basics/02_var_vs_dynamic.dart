@@ -5,7 +5,9 @@ SPEAKING ANSWER (in-depth for interview)
 
 var:
 
-var means Dart automatically figures out the variable’s type from the value we assign. Once the type is determined, we cannot assign a different type to that variable. We use var when the type is clear from the value and we want to keep the code simple.”
+var means Dart automatically figures out the variable’s type from the value we assign. 
+Once the type is determined, we cannot assign a different type to that variable.
+We use var when the type is clear from the value and we want to keep the code simple.”
 
 
 var name = "Kasim"; // String
@@ -14,7 +16,8 @@ name = 10;          // ❌dynamic means
 
 dynamic:
 
-dynamic is a type that allows a variable to hold values of different types. Dart does not enforce a specific type at compile time, so the actual type is checked at runtime. We use dynamic when the type of a value is genuinely unknown or can vary, but we should avoid it when a specific type can be used because it reduces compile-time type safety.
+dynamic is a type that allows a variable to hold values of different types. 
+Dart does not enforce a specific type at compile time, so the actual type is checked at runtime. We use dynamic when the type of a value is genuinely unknown or can vary, but we should avoid it when a specific type can be used because it reduces compile-time type safety.
 
 dynamic value = "Kasim";
 value = 10;       // ✅
