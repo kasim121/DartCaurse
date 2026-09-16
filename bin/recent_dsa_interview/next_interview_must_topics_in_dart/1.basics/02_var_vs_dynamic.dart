@@ -2,7 +2,8 @@
 ==========================================================
 SPEAKING ANSWER (in-depth for interview)
 
-`var` means Dart automatically determines the variable's type from the value assigned to it. Once the type is determined, we can change the value, but we cannot change its type.
+`var` means Dart automatically determines the variable's type from the value assigned to it. Once the type is determined, 
+we can change the value, but we cannot change its type.
 
 We use `var` when we know the type but don't want to write it explicitly. Dart automatically infers the type.
 
