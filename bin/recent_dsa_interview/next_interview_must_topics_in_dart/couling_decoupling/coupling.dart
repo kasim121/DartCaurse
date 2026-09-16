@@ -33,7 +33,8 @@ Now `UserController` depends on the `NotificationService` abstraction instead of
 
 So, if we replace `EmailService` with `SmsService`, we don't need to change the `UserController`.
 
-The main difference is that **coupling means dependency between classes, while decoupling means reducing that dependency by using abstractions**.
+The main difference is that **coupling means dependency between classes, while decoupling means reducing that 
+dependency by using abstractions**.
 
 
 
