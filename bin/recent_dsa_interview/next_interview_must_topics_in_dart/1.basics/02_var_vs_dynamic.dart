@@ -2,19 +2,20 @@
 ==========================================================
 SPEAKING ANSWER (in-depth for interview)
 
-var means Dart automatically determines the type from the value we assign. 
-Once Dart determines the type, we can change the value, but we cannot change its type. 
-We use var when we know the type but don't want to explicitly write it, 
-because Dart's type inference can determine it automatically.
+`var` means Dart automatically determines the type from the value we assign. This is called **type inference**.
 
-`dynamic` means the variable can hold a value of any type. Its type can change at runtime.
+Once the type is determined, we can change the value, but we cannot change its type.
 
-We use `dynamic` when the type is not known or can genuinely change at runtime. 
-However, `dynamic` provides less compile-time type safety.
+We use `var` when the type is known, but we don't want to write it explicitly.
 
-The main difference is that `var` has a fixed type determined at compile time, while `dynamic` can have different types at runtime.
+`dynamic` means the variable can hold values of different types, and its type can change at runtime.
 
-So, if the type is known, I use `var`; if the type can change at runtime, I use `dynamic`.
+We use `dynamic` when the type is not known or genuinely needs to change at runtime.
+
+The main difference is that `var` has a fixed type at compile time, while `dynamic` can have different types at runtime.
+
+So, if the type is known, I use `var`; if the type needs to change at runtime, I use `dynamic`.
+
 
 ==========================================================
 
