@@ -14,10 +14,7 @@ For production release, Flutter uses AOT, Ahead Of Time.
 Dart code is compiled to native machine code before install.
 So app starts faster, animations are smoother, and performance is closer to native.
 
-In interview I connect this to why Dart fits Flutter:
-hot reload for developer experience, AOT for user performance.
-If I only say short definition, it is weak.
-I should explain when each is used and what benefit user or developer gets."
+
 ==========================================================
 */
 
