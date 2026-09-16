@@ -2,10 +2,9 @@
 ==================================================
 COUPLING AND DECOUPLING
 ==================================================
-
 **Coupling** means how much one class or module **depends on another class or module**.
 
-When one class directly depends on the **concrete implementation** of another class, they are called **tightly coupled**.
+When one class directly depends on the concrete implementation of another class, they are **tightly coupled**.
 
 For example:
 
@@ -15,11 +14,27 @@ UserController
 EmailService
 ```
 
-If `UserController` directly creates `EmailService`, then `UserController` is tightly coupled to `EmailService`.
+If `UserController` directly creates `EmailService`, it is tightly coupled. If we replace `EmailService` with `SmsService`, 
+we need to change `UserController`.
 
-If we want to replace `EmailService` with `SmsService`, we need to **change the `UserController` code**.
+**Decoupling** means reducing the direct dependency between classes.
 
-So, **tight coupling means one class is strongly dependent on another class**.
+We can use an **interface or abstraction** between them:
+
+```text
+UserController
+      ↓
+NotificationService
+      ↑
+EmailService / SmsService
+```
+
+Now `UserController` depends on the `NotificationService` abstraction instead of a specific implementation.
+
+So, if we replace `EmailService` with `SmsService`, we don't need to change the `UserController`.
+
+The main difference is that **coupling means dependency between classes, while decoupling means reducing that dependency by using abstractions**.
+
 
 
 ==================================================
