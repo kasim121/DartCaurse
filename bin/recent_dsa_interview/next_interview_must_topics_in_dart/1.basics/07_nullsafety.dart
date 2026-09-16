@@ -3,7 +3,7 @@
 SPEAKING ANSWER (in-depth for interview)
 ==========================================================
 
-**Null Safety** means Dart helps us prevent errors caused by using `null` values.
+**Null Safety** means Dart helps us to prevent errors caused by using `null` values.
 With null safety, variables are **non-nullable by default**. For example, 
 if I write `String name`, it cannot contain `null`.
 
