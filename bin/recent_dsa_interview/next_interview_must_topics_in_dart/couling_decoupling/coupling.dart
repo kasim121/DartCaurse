@@ -3,27 +3,24 @@
 COUPLING AND DECOUPLING
 ==================================================
 
-COUPLING
+**Coupling** means how much one class or module **depends on another class or module**.
 
-Definition:
+When one class directly depends on the **concrete implementation** of another class, they are called **tightly coupled**.
 
-Coupling means how strongly one class or module
-depends on another.
+For example:
 
-When one class directly depends on the concrete
-implementation of another class, they are tightly
-coupled.
-
-Example:
-
+```text
 UserController
       ↓
 EmailService
+```
 
-UserController directly creates EmailService.
+If `UserController` directly creates `EmailService`, then `UserController` is tightly coupled to `EmailService`.
 
-If we replace EmailService with SmsService,
-we need to change UserController.
+If we want to replace `EmailService` with `SmsService`, we need to **change the `UserController` code**.
+
+So, **tight coupling means one class is strongly dependent on another class**.
+
 
 ==================================================
 */
