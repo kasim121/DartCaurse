@@ -7,6 +7,22 @@ SPEAKING ANSWER — Stream
 
 A) SPEAKING PARAGRAPH (say this to convince interviewer)
 ----------------------------------------------------------
+A **Stream** represents a sequence of values that can come **over time**.
+
+We use `Stream` when we need to receive multiple values, such as live location updates, chat messages,
+Firebase data, or continuous sensor data.
+
+Unlike a `Future`, which completes only once, a `Stream` can provide **multiple values over time**.
+
+To work with a Stream, we can use `async*` to create a Stream and `yield` to send values. 
+We can use `await for` to receive the values one by one.
+
+The main idea is that **a Stream keeps providing values until it is completed or cancelled**.
+
+So, **Future → one result later, Stream → multiple results over time.**
+
+
+
 "A Stream is a sequence of asynchronous events over time.
 Unlike Future, which gives one result, Stream can give many values
 one after another.
