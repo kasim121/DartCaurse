@@ -3,7 +3,7 @@
 SPEAKING ANSWER (in-depth for interview)
 ==========================================================
 
-Null Safety helps us safely handle null values in Dart.
+Null Safety helps us safely to handle null values in Dart.
 With null safety, variables are **non-nullable by default**. For example, 
 if I write `String name`, it cannot contain `null`.
 
