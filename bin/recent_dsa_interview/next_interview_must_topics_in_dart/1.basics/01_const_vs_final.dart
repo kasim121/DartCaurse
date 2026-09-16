@@ -4,7 +4,7 @@ SPEAKING ANSWER (in-depth for interview)
 ==========================================================
 final means a variable can be assigned only once. 
 Its value can be decided at runtime, but after assigning it, we cannot change it. 
-We use final when a value should not change, which helps prevent accidental changes.
+We use final when a value should not change, which helps to prevent accidental changes.
 
 "const" means the value is fixed at compile time and cannot be changed. 
 We use "const" when we know a value is completely fixed. 
