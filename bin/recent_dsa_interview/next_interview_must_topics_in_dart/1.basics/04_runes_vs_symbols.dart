@@ -2,6 +2,8 @@
 ==========================================================
 SPEAKING ANSWER (in-depth for interview)
 ==========================================================
+A Rune in Dart represents the Unicode code point (unique number) of a character, such as A, ₹, é, or 😀.
+
 A **Rune** in Dart represents the **Unicode code point of a character**.
 
 Unicode gives every character a unique code point, for example, `A`, `₹`, `é`, or `😀` each have their own code point.
