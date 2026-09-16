@@ -4,18 +4,21 @@ SPEAKING ANSWER (in-depth for interview)
 ==========================================================
 
 **Null Safety** means Dart helps us prevent errors caused by using `null` values.
-
-With null safety, variables are **non-nullable by default**. For example, if I write `String name`, it cannot contain `null`.
+With null safety, variables are **non-nullable by default**. For example, 
+if I write `String name`, it cannot contain `null`.
 
 If `null` is possible, I use `String? name`, which means the variable can contain either a `String` or `null`.
 
 Dart then uses **compile-time checks** to make sure I handle nullable values properly before the code runs.
 
-For nullable values, I can use `?` for nullable types, `??` for a default value, `?.` to safely access a value, and `!` when I am sure the value is not null.
+For nullable values, I can use `?` for nullable types, `??` for a default value, `?.` to safely access a value, 
+and `!` when I am sure the value is not null.
 
-In real Flutter applications, API responses and optional fields can often be null, so null safety helps reduce null-related runtime crashes.
+In real Flutter applications, API responses and optional fields can often be null, 
+so null safety helps reduce null-related runtime crashes.
 
-The main idea is that **Dart makes null handling explicit and checks it at compile time instead of letting null errors happen unexpectedly at runtime**.
+The main idea is that **Dart makes null handling explicit and 
+checks it at compile time instead of letting null errors happen unexpectedly at runtime**.
 
 ==========================================================
 */
