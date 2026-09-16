@@ -2,7 +2,6 @@
 ==========================================================
 SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"Null safety is one of the most important Dart topics for Flutter interviews.
 
 Before null safety, null errors were common at runtime.
 App looks fine in compile, then crashes when value is null.
