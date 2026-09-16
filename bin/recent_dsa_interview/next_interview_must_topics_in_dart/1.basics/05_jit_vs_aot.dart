@@ -2,17 +2,14 @@
 ==========================================================
 SPEAKING ANSWER (in-depth for interview)
 ==========================================================
-"JIT and AOT are two compilation modes in Dart, and Flutter uses both for different stages.
+**JIT** means **Just In Time**. In Flutter, JIT is mainly used during development. The Dart code is compiled while the app is running, which enables **Hot Reload and Hot Restart**. This makes development faster because we can see code changes quickly.
 
-During development, Flutter uses JIT, Just In Time.
-Code is compiled while app is running.
-Because of that, I get Hot Reload and Hot Restart.
-I can change UI and see result very fast without full rebuild every time.
-That makes development speed high.
+**AOT** means **Ahead Of Time**. In Flutter, AOT is used for production release. The Dart code is compiled into **native machine code before the app runs**, which gives better startup time and performance.
 
-For production release, Flutter uses AOT, Ahead Of Time.
-Dart code is compiled to native machine code before install.
-So app starts faster, animations are smoother, and performance is closer to native.
+The main difference is that **JIT compiles code during runtime for faster development, while AOT compiles code before runtime for better production performance**.
+
+So, **JIT is mainly for development, and AOT is mainly for production**.
+
 
 
 ==========================================================
