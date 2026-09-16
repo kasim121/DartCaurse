@@ -8,18 +8,20 @@ SPEAKING ANSWER — Future
 
 A) SPEAKING PARAGRAPH (say this to convince interviewer)
 ----------------------------------------------------------
-"A Future represents a single async value that completes once
-with a result or an error. We use it for one-time work like login API,
-OTP verify, or loading profile. Without Future, if API takes time,
-UI can freeze while waiting — button looks stuck and loader may not move.
-With Future, I show a loader, UI stays alive, and when Future completes
-once, I update UI — go to Home on success or show error on failure.
+A **Future** represents a value that will be available **later**, usually after some asynchronous work is completed.
 
-To work with Future, I use async and await.
-async means I mark the function as asynchronous, so it can return a Future.
-await means wait here until that Future finishes, then go to the next line.
-So first I get the result, then I use it — but UI does not freeze like blocking code,
-because Dart event loop manages this async work.
+We use `Future` for one-time tasks like API calls, login, OTP verification, or loading a profile.
+
+A `Future` can complete with either a **result or an error**.
+
+To work with a `Future`, we use `async` and `await`. `async` makes a function asynchronous, and 
+`await` waits for the Future to complete before moving to the next line.
+
+The main idea is that **the work can take time without blocking the UI**, 
+so the app can continue responding while we wait for the result.
+
+So, **Future → result available later → used for one-time asynchronous work**.
+
 
 
 
