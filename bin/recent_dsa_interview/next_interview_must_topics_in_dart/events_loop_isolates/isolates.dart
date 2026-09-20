@@ -1,58 +1,120 @@
-/*
-==========================================================
-SPEAKING ANSWER (in-depth for interview)
-==========================================================
-"Isolate is Dart way for true parallel heavy work.
-
-Flutter app mainly runs on main isolate.
-UI rendering, gestures, and most Dart code are there.
-If I do heavy CPU work on main isolate, like large JSON parsing or big computation,
-frames can drop and UI feels freeze.
-
-Isolate has its own memory and own event loop.
-It does not share memory like normal threads.
-So communication is by message passing with SendPort and ReceivePort.
-In Flutter I often use compute() for simple one-shot background work.
-
-I should also say: Future is concurrency on same isolate, Isolate is separate worker for parallelism.
-That difference impresses interviewer.
-
-So full answer is: what isolate is, why UI freezes, how isolate helps, and how it differs from Future."
-==========================================================
-*/
+import 'dart:isolate';
 
 // ============================================================
-// What is an Isolate?
+// DART ISOLATES
+// ============================================================
+//
+// An Isolate is an independent unit of execution.
+//
+// Each Isolate has:
+// - Its own memory
+// - Its own Event Loop
+// - Its own call stack
+//
+// Isolates do NOT directly share memory.
+//
+// Communication happens through:
+//
+// SendPort  → sends messages
+// ReceivePort → receives messages
+//
 // ============================================================
 
-// What is it?
-//
-// "An Isolate is an independent execution environment in Dart.
-// It has its own memory and its own event loop, so it doesn't
-// share memory with other isolates."
 
-// Why do we need it?
+// ============================================================
+// MAIN ISOLATE
+// ============================================================
 //
-// "Flutter runs everything on the Main Isolate by default.
-// If we perform heavy CPU work on the Main Isolate,
-// the UI becomes slow or freezes.
+// The main() function runs inside the Main Isolate.
 //
-// To avoid that, we move the heavy work to another isolate."
+// In Flutter, the UI normally runs on the Main Isolate.
+// ============================================================
 
-// How does it solve the problem?
-//
-// "Instead of blocking the Main Isolate,
-// the heavy work runs in the background.
-// Once it's finished, the result is sent back
-// using SendPort and ReceivePort."
+void main() async {
 
-// Real Flutter Example
-//
-// "I use isolates for large JSON parsing,
-// image compression, encryption,
-// PDF generation and OCR."
+  print('Main Isolate: App started');
 
-// Interview Summary
+  // ----------------------------------------------------------
+  // NORMAL / SYNCHRONOUS WORK
+  // ----------------------------------------------------------
+
+  print('Main Isolate: Preparing data');
+
+
+  // ----------------------------------------------------------
+  // CREATE A NEW ISOLATE
+  // ----------------------------------------------------------
+  //
+  // Isolate.spawn() creates another isolate.
+  //
+  // The new isolate starts executing isolateTask().
+  // ----------------------------------------------------------
+
+  final receivePort = ReceivePort();
+
+  await Isolate.spawn(
+    isolateTask,
+    receivePort.sendPort,
+  );
+
+
+  // ----------------------------------------------------------
+  // RECEIVE MESSAGE FROM NEW ISOLATE
+  // ----------------------------------------------------------
+
+  receivePort.listen((message) {
+
+    print('Main Isolate received: $message');
+
+    receivePort.close();
+  });
+
+
+  print('Main Isolate: Continuing other work');
+}
+
+
+// ============================================================
+// NEW ISOLATE
+// ============================================================
 //
-// "So, whenever I have CPU-intensive work,
-// I move it to an isolate to keep the UI responsive."
+// This function runs in a DIFFERENT isolate.
+//
+// It does not share variables directly with main().
+//
+// The SendPort allows this isolate to send data back.
+// ============================================================
+
+void isolateTask(SendPort sendPort) {
+
+  print('Worker Isolate: Started');
+
+
+  // ----------------------------------------------------------
+  // HEAVY COMPUTATION
+  // ----------------------------------------------------------
+  //
+  // Imagine this is:
+  //
+  // - Large JSON parsing
+  // - Image processing
+  // - Encryption
+  // - Complex calculation
+  //
+  // ----------------------------------------------------------
+
+  int result = 0;
+
+  for (int i = 0; i < 100000000; i++) {
+    result += i;
+  }
+
+
+  // ----------------------------------------------------------
+  // SEND RESULT BACK TO MAIN ISOLATE
+  // ----------------------------------------------------------
+
+  sendPort.send(
+    'Heavy calculation completed: $result',
+  );
+}
