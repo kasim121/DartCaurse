@@ -1,72 +1,144 @@
-// ❌ WITHOUT DIP
+import 'package:flutter/material.dart';
 
-class WithoutDIPApiService {
-  void getData() {
-    print("Getting data from API");
+// ============================================================
+// 1. CONSTRUCTOR INJECTION
+// ============================================================
+
+// ❌ WITHOUT DI
+class PetrolEngine {
+  void startEngine() {
+    debugPrint("Petrol engine started");
   }
 }
 
-class WithoutDIPUserRepository {
-  final WithoutDIPApiService apiService =
-      WithoutDIPApiService();
+class CarWithoutConstructorDI {
+  // Car creates its own dependency
+  final PetrolEngine engine = PetrolEngine();
 
-  void getUser() {
-    apiService.getData();
+  void start() {
+    engine.startEngine();
   }
 }
 
 
-// ✅ WITH DIP
+// ✅ WITH DI - Constructor Injection
 
-abstract class DataSource {
-  void getData();
-}
+class CarWithConstructorDI {
+  final PetrolEngine engine;
 
-class ApiService implements DataSource {
-  @override
-  void getData() {
-    print("Getting data from API");
+  // Dependency is injected through constructor
+  CarWithConstructorDI(this.engine);
+
+  void start() {
+    engine.startEngine();
   }
 }
 
-class MockDataSource implements DataSource {
-  @override
-  void getData() {
-    print("Getting mock data");
+
+// ============================================================
+// 2. SETTER INJECTION
+// ============================================================
+
+// ❌ WITHOUT DI
+
+class CarWithoutSetterDI {
+  final PetrolEngine engine = PetrolEngine();
+
+  void start() {
+    engine.startEngine();
   }
 }
 
-class UserRepository {
-  final DataSource dataSource;
 
-  UserRepository(this.dataSource);
+// ✅ WITH DI - Setter Injection
 
-  void getUser() {
-    dataSource.getData();
+class CarWithSetterDI {
+  late PetrolEngine engine;
+
+  // Dependency is injected through setter/method
+  void setEngine(PetrolEngine engine) {
+    this.engine = engine;
+  }
+
+  void start() {
+    engine.startEngine();
   }
 }
+
+
+// ============================================================
+// 3. METHOD INJECTION
+// ============================================================
+
+// ❌ WITHOUT DI
+
+class CarWithoutMethodDI {
+  final PetrolEngine engine = PetrolEngine();
+
+  void start() {
+    engine.startEngine();
+  }
+}
+
+
+// ✅ WITH DI - Method Injection
+
+class CarWithMethodDI {
+  // Dependency is passed directly to the method
+  void start(PetrolEngine engine) {
+    engine.startEngine();
+  }
+}
+
+
+// ============================================================
+// MAIN
+// ============================================================
 
 void main() {
-  // ❌ Without DIP
-  var withoutDIP = WithoutDIPUserRepository();
 
-  withoutDIP.getUser();
+  // ==========================================================
+  // 1. CONSTRUCTOR INJECTION
+  // ==========================================================
 
-  print("");
+  // ❌ Without DI
+  final car1 = CarWithoutConstructorDI();
+  car1.start();
 
-  // ✅ With DIP
-  var apiDataSource = ApiService();
+  // ✅ With DI
+  final engine1 = PetrolEngine();
+  final car2 = CarWithConstructorDI(engine1);
+  car2.start();
 
-  var repository = UserRepository(apiDataSource);
 
-  repository.getUser();
+  // ==========================================================
+  // 2. SETTER INJECTION
+  // ==========================================================
 
-  print("");
+  // ❌ Without DI
+  final car3 = CarWithoutSetterDI();
+  car3.start();
 
-  // We can easily change the implementation
-  var mockDataSource = MockDataSource();
+  // ✅ With DI
+  final car4 = CarWithSetterDI();
 
-  var testRepository = UserRepository(mockDataSource);
+  final engine2 = PetrolEngine();
+  car4.setEngine(engine2);
 
-  testRepository.getUser();
+  car4.start();
+
+
+  // ==========================================================
+  // 3. METHOD INJECTION
+  // ==========================================================
+
+  // ❌ Without DI
+  final car5 = CarWithoutMethodDI();
+  car5.start();
+
+  // ✅ With DI
+  final car6 = CarWithMethodDI();
+
+  final engine3 = PetrolEngine();
+  car6.start(engine3);
 }
