@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Run a Kotlin .kt file like: dart run file.dart
+# Usage: ./run 01_variables/01_var_val_const.kt
+set -e
+FILE="$1"
+if [ -z "$FILE" ]; then
+  echo "Usage: ./run file.kt"
+  echo "Same idea as: dart run file.dart"
+  exit 1
+fi
+OUT="/tmp/kotlin_run_$$.jar"
+kotlinc "$FILE" -include-runtime -d "$OUT"
+java -jar "$OUT"
+rm -f "$OUT"
