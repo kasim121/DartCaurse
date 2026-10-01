@@ -3,9 +3,20 @@
 HOW TO RUN
   swift 01_array_set_dictionary.swift
 ==========================================================
-Array      = ordered, can have duplicates
-Set        = unique
-Dictionary = key to value
+SPEAKING ANSWER
+
+WHAT IS ARRAY
+Array is ordered. It can have duplicates.
+
+WHAT IS SET
+Set stores unique values only.
+
+WHAT IS DICTIONARY
+Dictionary stores a key to a value.
+
+Interview:
+"I use Array for order, Set for unique,
+and Dictionary for lookup by key."
 ==========================================================
 */
 

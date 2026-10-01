@@ -3,8 +3,19 @@
 HOW TO RUN
   swift 03_protocol_extension.swift
 ==========================================================
-protocol = contract
-extension = add methods to an existing type
+SPEAKING ANSWER
+
+WHAT IS A PROTOCOL
+A protocol is a contract.
+A type that adopts it must implement its methods.
+
+WHAT IS AN EXTENSION
+An extension adds methods or properties
+to an existing type without changing its original code.
+
+Interview:
+"protocol is the contract. extension adds extra behavior,
+like firstLetter on String."
 ==========================================================
 */
 

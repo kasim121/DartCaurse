@@ -3,8 +3,20 @@
 HOW TO RUN
   swift 01_if_switch.swift
 ==========================================================
-if / else
-switch must cover all cases.
+SPEAKING ANSWER
+
+WHAT IS IF
+if is a condition. If it is true, we run that block.
+Otherwise we run else.
+
+WHAT IS SWITCH
+switch matches a value against cases.
+In Swift, switch must cover every case,
+so we use default when needed.
+
+DIFFERENCE
+if is for true or false.
+switch is for many cases in one place.
 ==========================================================
 */
 

@@ -3,7 +3,18 @@
 HOW TO RUN
   swift 02_lazy.swift
 ==========================================================
-lazy var = computed once on first use.
+SPEAKING ANSWER
+
+WHAT IS LAZY
+lazy var means the value is computed only on the first use,
+and then it is saved.
+
+We use lazy when the work is heavy, or when it needs
+self after the object is created.
+
+Interview:
+"lazy is computed once when I first read it,
+not when the object is created."
 ==========================================================
 */
 

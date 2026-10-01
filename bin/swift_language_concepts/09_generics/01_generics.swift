@@ -3,7 +3,17 @@
 HOW TO RUN
   swift 01_generics.swift
 ==========================================================
-Generics: one function / type works for many types.
+SPEAKING ANSWER
+
+WHAT ARE GENERICS
+Generics mean one function or type works for many types.
+
+Box<T> can hold String or Int.
+func first<T>(_ items: [T]) -> T works for any array type.
+
+Interview:
+"Generics avoid rewriting the same code for each type,
+and they keep type safety."
 ==========================================================
 */
 

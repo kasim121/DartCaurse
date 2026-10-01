@@ -3,7 +3,16 @@
 HOW TO RUN
   swift 01_async_await.swift
 ==========================================================
-async function can wait with await.
+SPEAKING ANSWER
+
+WHAT IS ASYNC AWAIT
+async means a function can wait without blocking.
+await pauses until that async work finishes,
+then we get the result.
+
+Interview:
+"I mark the function async, wait with await,
+and use it for network or delay work like sendOtp."
 ==========================================================
 */
 

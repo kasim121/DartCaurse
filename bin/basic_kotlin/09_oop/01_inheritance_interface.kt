@@ -3,10 +3,25 @@
 HOW TO RUN
   ./run 01_inheritance_interface.kt
 ==========================================================
-open class can be parent.
-interface is a contract.
-object is a singleton.
-companion object = static-like members.
+SPEAKING ANSWER
+
+WHAT IS INHERITANCE
+Inheritance means a child class gets behavior from a parent.
+In Kotlin the parent must be open, and we override in the child.
+
+WHAT IS AN INTERFACE
+An interface is a contract. A class must implement its functions.
+
+WHAT IS OBJECT
+object is a singleton. There is only one instance.
+
+WHAT IS COMPANION OBJECT
+companion object holds members we call on the class name,
+like static in other languages.
+
+Interview:
+"open class is parent. interface is the contract.
+object is one shared instance."
 ==========================================================
 */
 
@@ -42,4 +57,3 @@ fun main() {
     println(AppConfig.name)
     println(MathUtil.square(4))
 }
-

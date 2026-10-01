@@ -3,8 +3,19 @@
 HOW TO RUN
   ./run 03_extension_infix.kt
 ==========================================================
-Extension adds a function to an existing type.
-infix lets us write a add b.
+SPEAKING ANSWER
+
+WHAT IS AN EXTENSION FUNCTION
+An extension function adds a function to an existing type
+without changing that type's original code.
+
+WHAT IS INFIX
+infix lets us write a function like English:
+2 add 3 instead of 2.add(3).
+
+Interview:
+"I use extension when I want extra behavior on String
+or List without creating a new class."
 ==========================================================
 */
 
@@ -15,4 +26,3 @@ fun main() {
     println("Kasim".first())
     println(2 add 3)
 }
-

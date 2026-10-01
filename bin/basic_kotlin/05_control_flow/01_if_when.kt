@@ -3,8 +3,20 @@
 HOW TO RUN
   ./run 01_if_when.kt
 ==========================================================
-if is an expression. It can return a value.
-when is Kotlin switch. It can return a value.
+SPEAKING ANSWER
+
+WHAT IS IF
+if is a condition. In Kotlin, if is an expression,
+so it can return a value.
+
+WHAT IS WHEN
+when is Kotlin's switch.
+It can match a value, a range, or a type,
+and it can also return a value.
+
+DIFFERENCE
+if is for true or false.
+when is for many cases in one place.
 ==========================================================
 */
 
@@ -20,4 +32,3 @@ fun main() {
     }
     println(label)
 }
-

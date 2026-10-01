@@ -3,10 +3,22 @@
 HOW TO RUN
   ./run 01_list_set_map.kt
 ==========================================================
-List  = ordered, can have duplicates
-Set   = unique
-Map   = key to value
-listOf is read-only. mutableListOf can change.
+SPEAKING ANSWER
+
+WHAT IS LIST
+List is ordered. It can have duplicates.
+
+WHAT IS SET
+Set stores unique values only.
+
+WHAT IS MAP
+Map stores a key to a value.
+
+listOf / setOf / mapOf are read-only.
+mutableListOf can add or remove.
+
+Interview:
+"I use List for order, Set for unique, Map for lookup by key."
 ==========================================================
 */
 
@@ -23,4 +35,3 @@ fun main() {
     val map = mapOf("name" to "Kasim", "city" to "Pune")
     println(map["name"])
 }
-

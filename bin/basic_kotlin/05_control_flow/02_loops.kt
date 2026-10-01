@@ -3,8 +3,17 @@
 HOW TO RUN
   ./run 02_loops.kt
 ==========================================================
-for, while, do-while
-break stops. continue skips one round.
+SPEAKING ANSWER
+
+WHAT IS A LOOP
+A loop repeats code.
+
+for      = repeat for a range or a list
+while    = repeat while the condition is true
+do-while = run once, then repeat while true
+
+break stops the loop.
+continue skips the current round and goes to the next.
 ==========================================================
 */
 
@@ -24,4 +33,3 @@ fun main() {
         j++
     } while (j <= 2)
 }
-

@@ -3,9 +3,19 @@
 HOW TO RUN
   ./run 01_numbers.kt
 ==========================================================
-Int, Long, Double, Float, Byte, Short.
-Int is default for whole numbers.
-Double is default for decimals.
+SPEAKING ANSWER
+
+WHAT ARE NUMBER TYPES
+Kotlin has Int, Long, Double, Float, Byte, and Short
+to store numbers.
+
+Int is the default for whole numbers.
+Double is the default for decimal numbers.
+We add L for Long and f for Float.
+
+Interview:
+"I use Int for age, Double for price, and Long when
+the number can be bigger than Int."
 ==========================================================
 */
 
@@ -17,4 +27,3 @@ fun main() {
     val small: Byte = 10
     println("$age $big $price $rate $small")
 }
-

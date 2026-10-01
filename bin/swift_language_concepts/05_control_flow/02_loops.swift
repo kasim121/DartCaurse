@@ -3,7 +3,17 @@
 HOW TO RUN
   swift 02_loops.swift
 ==========================================================
-for-in, while, repeat-while
+SPEAKING ANSWER
+
+WHAT IS A LOOP
+A loop repeats code.
+
+for-in       = repeat for a range or a list
+while        = repeat while the condition is true
+repeat-while = run once, then repeat while true
+
+break stops the loop.
+continue skips the current round and goes to the next.
 ==========================================================
 */
 

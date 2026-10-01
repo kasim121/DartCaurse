@@ -3,9 +3,21 @@
 HOW TO RUN
   swift 05_properties.swift
 ==========================================================
-stored property = holds a value
-computed property = get (and set) from other values
-didSet runs after change
+SPEAKING ANSWER
+
+WHAT IS A STORED PROPERTY
+A stored property holds a value, like balance.
+
+WHAT IS A COMPUTED PROPERTY
+A computed property does not store a value.
+It gets (and can set) a value from other properties.
+
+WHAT IS DIDSET
+didSet runs after a stored property changes.
+
+Interview:
+"balance is stored. doubleBalance is computed.
+didSet prints when balance changes."
 ==========================================================
 */
 

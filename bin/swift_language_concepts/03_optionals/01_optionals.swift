@@ -3,12 +3,19 @@
 HOW TO RUN
   swift 01_optionals.swift
 ==========================================================
-String cannot be nil.
-String? can be String or nil.
-??  default
-?.  call if not nil
-!   I am sure it is not nil
-if let / guard let unwrap safely
+SPEAKING ANSWER
+
+WHAT IS AN OPTIONAL
+An optional helps us handle nil values in Swift in a safe way.
+If I write String name, it cannot contain nil.
+
+If nil is possible, I use String? name, which means
+the variable can contain either a String or nil.
+
+??      means use a default if it is nil
+?.      means call only if it is not nil
+!       means I am sure it is not nil
+if let  unwraps safely. If it is a value, we use it.
 ==========================================================
 */
 

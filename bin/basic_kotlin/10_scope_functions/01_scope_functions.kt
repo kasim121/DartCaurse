@@ -3,11 +3,20 @@
 HOW TO RUN
   ./run 01_scope_functions.kt
 ==========================================================
-let   = run on a value, it is the object, returns last line
-apply = set properties, returns the object
-also  = extra work, returns the object
-run   = like let, this is the object
-with  = with(obj) { }
+SPEAKING ANSWER
+
+WHAT ARE SCOPE FUNCTIONS
+Scope functions run a block of code on an object.
+
+let   = object is it, returns the last line. Used with ?.
+apply = object is this, used to set properties, returns the object
+also  = extra work, object is it, returns the object
+run   = like let, but object is this
+with  = with(obj) { } — object is this
+
+Interview:
+"I use let for null-safe work, apply to set fields,
+and also for extra side work like logging."
 ==========================================================
 */
 
@@ -28,4 +37,3 @@ fun main() {
 
     u.also { println("also ${it.name}") }
 }
-

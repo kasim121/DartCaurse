@@ -3,8 +3,20 @@
 HOW TO RUN
   swift 02_enum_associated.swift
 ==========================================================
-enum can have associated values.
+SPEAKING ANSWER
+
+WHAT IS AN ENUM
+An enum is a fixed set of cases.
+
+WHAT IS AN ASSOCIATED VALUE
+An associated value lets a case carry extra data,
+like ok("done") or fail("error").
+
 switch must handle every case.
+
+Interview:
+"I use enum with associated values for result types,
+and switch to handle each case."
 ==========================================================
 */
 

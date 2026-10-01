@@ -3,9 +3,19 @@
 HOW TO RUN
   ./run 03_any_unit.kt
 ==========================================================
-Any  = root type, can hold any object
-Unit = no useful return (like Dart void)
-Nothing = a function never returns (throw)
+SPEAKING ANSWER
+
+WHAT IS ANY
+Any is the root type in Kotlin.
+A variable of type Any can hold any object.
+The real type is checked at runtime.
+
+WHAT IS UNIT
+Unit means the function does not return a useful value.
+It is like void in Dart.
+
+WHAT IS NOTHING
+Nothing means the function never returns, for example throw.
 ==========================================================
 */
 
@@ -20,4 +30,3 @@ fun main() {
     println(value)
     greet()
 }
-

@@ -3,9 +3,23 @@
 HOW TO RUN
   ./run 01_thread_intro.kt
 ==========================================================
-Kotlin coroutine is the real Android way:
+SPEAKING ANSWER
+
+WHAT IS A COROUTINE
+A coroutine is Kotlin's way to do async work without
+blocking the main thread.
+On Android we write:
   viewModelScope.launch { delay(300) }
-This script uses Thread because kotlinx is not in a plain script.
+
+WHAT IS A THREAD
+A thread is a worker. Thread.sleep pauses that worker.
+
+This file uses Thread because kotlinx.coroutines
+is not in a plain .kt file here.
+
+Interview:
+"In Android I use coroutines. launch starts work,
+delay waits without blocking, and I collect the result."
 ==========================================================
 */
 
@@ -19,4 +33,3 @@ fun main() {
     }.join()
     println("2 after join")
 }
-

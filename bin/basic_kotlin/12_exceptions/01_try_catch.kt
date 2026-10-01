@@ -3,8 +3,18 @@
 HOW TO RUN
   ./run 01_try_catch.kt
 ==========================================================
-try / catch / finally
-throw stops with an error.
+SPEAKING ANSWER
+
+WHAT IS TRY CATCH
+try runs the code that may fail.
+catch handles the error.
+finally always runs.
+
+throw stops the function with an error.
+
+Interview:
+"I put risky code in try, handle the error in catch,
+and use finally for cleanup."
 ==========================================================
 */
 
@@ -18,4 +28,3 @@ fun main() {
         println("always")
     }
 }
-

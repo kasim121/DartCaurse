@@ -3,7 +3,18 @@
 HOW TO RUN
   swift 01_throws.swift
 ==========================================================
-throws / try / catch
+SPEAKING ANSWER
+
+WHAT IS THROWS
+throws means a function can fail with an error.
+
+try runs that function.
+do / catch handles the error.
+guard + throw is a common way to fail early.
+
+Interview:
+"I mark the function throws, call it with try,
+and catch the error in do-catch."
 ==========================================================
 */
 

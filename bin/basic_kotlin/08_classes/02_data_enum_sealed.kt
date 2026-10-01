@@ -3,9 +3,23 @@
 HOW TO RUN
   ./run 02_data_enum_sealed.kt
 ==========================================================
-data class = data + copy + equals
-enum class = fixed names
-sealed class = limited child types, used with when
+SPEAKING ANSWER
+
+WHAT IS A DATA CLASS
+A data class is for holding data.
+Kotlin gives equals, toString, and copy automatically.
+
+WHAT IS AN ENUM CLASS
+An enum class is a fixed set of names,
+like LOADING, SUCCESS, ERROR.
+
+WHAT IS A SEALED CLASS
+A sealed class has a limited set of child types.
+when can handle all of them, so we do not miss a case.
+
+Interview:
+"data class for models, enum for fixed states,
+sealed class for result types with when."
 ==========================================================
 */
 
@@ -28,4 +42,3 @@ fun main() {
     }
     println(text)
 }
-

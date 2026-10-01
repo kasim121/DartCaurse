@@ -3,8 +3,18 @@
 HOW TO RUN
   swift 02_closures.swift
 ==========================================================
-Closure is a function as a value.
-Trailing closure is the last argument.
+SPEAKING ANSWER
+
+WHAT IS A CLOSURE
+A closure is a function as a value.
+We can store it in a variable and pass it to another function.
+
+A trailing closure is written after the call
+when the last argument is a closure.
+
+Interview:
+"map { $0 * 2 } is a trailing closure.
+$0 is the first argument."
 ==========================================================
 */
 
