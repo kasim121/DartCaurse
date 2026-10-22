@@ -1,6 +1,6 @@
 /*
 2. Detailed answer
-“In Dart, extensions allow us to add custom methods, getters, and operators to existing types 
+In Dart, extensions allow us to add custom methods, getters, and operators to existing types 
 without modifying their original source code or creating a subclass.
 
 We define an extension using the extension keyword and specify the type it extends using the on keyword.
