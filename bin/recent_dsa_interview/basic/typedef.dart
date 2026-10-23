@@ -7,6 +7,6 @@ int add(int a, int b){
 return a+b;
 }
 void main(){
-var operation= add;
+var operation = add;
 print(operation(10,20);
 }
