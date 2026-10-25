@@ -3,9 +3,8 @@
 SPEAKING ANSWER
 
 WHAT IS AN EXTENSION
-An extension adds a function or getter to an existing type
-without changing that type's original code
-and without creating a subclass.
+An extension allows us to add new functions or 
+getters to an existing type without changing its original code.
 
 Interview:
 "I use extension when I want extra behavior on String

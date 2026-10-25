@@ -8,5 +8,5 @@ return a+b;
 }
 void main(){
 var operation = add;
-print(operation(10,20);
+print(operation(10,20));
 }

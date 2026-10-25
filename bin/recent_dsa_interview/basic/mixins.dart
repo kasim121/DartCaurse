@@ -19,6 +19,21 @@ Why depth matters: people only say "mixin reuses code".
 Better answer includes diamond problem, why multiple extends is not allowed,
 and how with solves reuse cleanly in Flutter codebases."
 ==========================================================
+
+
+mixin Swimming {
+  void swim() {
+    print('I can swim');
+  }
+}
+
+class Fish with Swimming {}
+
+void main() {
+  Fish fish = Fish();
+  fish.swim();
+}
+
 */
 
 // ==========================================================
