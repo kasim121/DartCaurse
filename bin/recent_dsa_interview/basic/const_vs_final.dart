@@ -8,9 +8,8 @@ Its value can be decided at runtime, but after assigning it ,
 we cannot change it.
 
 WHAT IS CONST
-`const` means a variable can be assigned only once. 
-Its value must be known at compile time, 
-and after assigning it, we cannot change it.
+const means a variable holds a compile-time constant value.
+Its value must be known at compile time, and after assigning it, we cannot change it.
 
 
 Flutter:
