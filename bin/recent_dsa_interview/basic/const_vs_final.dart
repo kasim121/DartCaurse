@@ -4,7 +4,8 @@ final vs const
 final and const both prevent a variable from being reassigned, but they differ in when the value must be known.
 A final variable can receive its value at runtime, whereas a const variable must have a value known at compile time.
 In Flutter, const is commonly used for fixed widgets, such as text, icons, and spacing, 
-allowing Dart to reuse equivalent constant instances and helping Flutter avoid unnecessary element updates during rebuilds.
+allowing Dart to reuse equivalent constant instances and 
+helping Flutter avoid unnecessary element updates during rebuilds which can help in app performance.
 
 
 ### WHAT IS FINAL IN DART?
