@@ -15,13 +15,11 @@ final String name = 'Kasim';
 
 Here, the value is assigned at runtime, but the variable cannot be reassigned after initialization.
 
-### WHAT IS FINAL IN FLUTTER?
-
 In Flutter, `final` is used to declare variables whose values should be assigned only once. 
 It is commonly used for widget properties, state-related values, and object references that should not be reassigned.
 
-**Example:**
-```dart
+
+
 class UserProfile extends StatelessWidget {
   final String name;
 
@@ -32,7 +30,6 @@ class UserProfile extends StatelessWidget {
     return Text(name);
   }
 }
-```
 
 Here, `name` is a `final` variable, so its value cannot be reassigned after initialization. 
 The widget receives the name through its constructor and uses it to display the text.
@@ -43,26 +40,62 @@ In Dart, `const` is used to declare compile-time constants whose values must be 
 Once created, a constant value cannot be changed.
 It is commonly used with variables, literals, and collections when their values are fixed.
 
-
 const int age = 25;
 const String name = 'Kasim';
 const List<int> numbers = [1, 2, 3];
-```
 
 Here, the values are known at compile time, and the constant list cannot be modified.
 
-### WHAT IS CONST IN FLUTTER?
 
-In Flutter, `const` is used to create constant widgets whose configurations are known at compile time and cannot be changed.
-Flutter can reuse the same constant widget instance when the same configuration is used, helping avoid unnecessary widget object creation.
+In Flutter, `const` is used for widgets whose properties, such as text, font size, and color, are fixed at compile time.
+Dart reuses the same instance for equivalent constant widgets, reducing unnecessary object creation. 
+During rebuilds, Flutter can recognize unchanged widget instances and skip unnecessary updates, which can improve performance.
 
+import 'package:flutter/material.dart';
 
-const Text('Hello World');
-```
+void main() {
+  runApp(const MaterialApp(home: MyApp()));
+}
 
-Here, the `Text` widget has a fixed configuration that is known at compile time. Because it is declared `const`,
-Flutter can reuse the same widget instance when appropriate, which can help improve performance.
-==========================================================
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final widget1 = const Text('Hello');
+    final widget2 = const Text('Hello');
+
+    final widget3 = Text('Hello');
+    final widget4 = Text('Hello');
+
+    print('Const: ${identical(widget1, widget2)}');
+    print('Without const: ${identical(widget3, widget4)}');
+
+    return Scaffold(
+      body: Column(
+        children: [
+          const Text('Hello'),
+          Text('Count: $count'),
+          ElevatedButton(
+            onPressed: () {
+              setState(() {
+                count++;
+              });
+            },
+            child: const Text('Tap'),
+          ),
+        ],
+      ),
+    );
+  }
+}
 */
 
 void main() {
