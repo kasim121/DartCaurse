@@ -1,5 +1,23 @@
 /*
 ==========================================================
+WHAT IS FINAL
+final means a variable can be assigned only once.
+Its value can be decided at runtime, but after assigning it ,
+we cannot change it.
+
+WHAT IS CONST
+`const` means a variable can be assigned only once. 
+Its value must be known at compile time, 
+and after assigning it, we cannot change it.
+
+
+Flutter:
+const widget means Flutter can reuse that widget
+instead of rebuilding it every time.
+
+
+
+
 final vs const
 final and const both prevent a variable from being reassigned, but they differ in when the value must be known.
 A final variable can receive its value at runtime, whereas a const variable must have a value known at compile time.
