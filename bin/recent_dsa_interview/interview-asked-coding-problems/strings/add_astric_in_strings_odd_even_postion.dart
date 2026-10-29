@@ -1,4 +1,4 @@
-```dart
+
 // ============================================================
 // PROBLEM: Insert Asterisk at Even Indices
 // TOPIC: String, String Manipulation
@@ -59,4 +59,4 @@ String addAsteriskAtEvenPosition(String str) {
 
   return result;
 }
-```
+
