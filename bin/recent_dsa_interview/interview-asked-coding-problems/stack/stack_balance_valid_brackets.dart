@@ -1,4 +1,4 @@
-```dart
+
 // ============================================================
 // PROBLEM: Valid Parentheses
 // TOPIC: String, Stack
@@ -86,4 +86,4 @@ bool isValid(String str) {
 // OPTIMAL APPROACH:
 // Stack — O(n) time and O(n) space.
 // ============================================================
-```
+
