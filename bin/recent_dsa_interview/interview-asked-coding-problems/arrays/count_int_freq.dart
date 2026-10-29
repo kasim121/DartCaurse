@@ -1,4 +1,3 @@
-```dart
 // ============================================================
 // PROBLEM: Count Frequency of Each Element
 // TOPIC: Array, Map, Hashing
@@ -60,4 +59,3 @@ Map<int, int> countFreq(List<int> nums) {
 
   return map;
 }
-```
