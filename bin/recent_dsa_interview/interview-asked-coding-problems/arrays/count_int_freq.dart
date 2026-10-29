@@ -1,8 +1,8 @@
+
 // ============================================================
 // PROBLEM: Count Frequency of Each Element
 // TOPIC: Array, Map, Hashing
 // DIFFICULTY: Easy
-//
 // PLATFORM: GeeksforGeeks
 //
 // PROBLEM STATEMENT:
@@ -16,7 +16,6 @@
 // {1: 1, 2: 2, 3: 2, 4: 2, 5: 4}
 //
 // APPROACH: Map + if-else
-//
 // ============================================================
 
 void main() {
@@ -25,6 +24,7 @@ void main() {
   Map<int, int> result = countFreq(nums);
 
   print(result);
+  // Output: {1: 1, 2: 2, 3: 2, 4: 2, 5: 4}
 }
 
 // ============================================================
@@ -40,14 +40,15 @@ void main() {
 // 4. Otherwise, initialize its frequency to 1.
 //
 // TIME COMPLEXITY: O(n) average
-// SPACE COMPLEXITY: O(n)
+// SPACE COMPLEXITY: O(k)
+// n = number of elements
+// k = number of distinct elements
 // ============================================================
 
 Map<int, int> countFreq(List<int> nums) {
   Map<int, int> map = {};
 
   for (var num in nums) {
-    // Check whether the key already exists.
     if (map.containsKey(num)) {
       // Existing number: increment frequency.
       map[num] = map[num]! + 1;
@@ -59,3 +60,14 @@ Map<int, int> countFreq(List<int> nums) {
 
   return map;
 }
+
+// ============================================================
+// INTERVIEW NOTE:
+//
+// Alternative concise update:
+// map[num] = (map[num] ?? 0) + 1;
+//
+// ?? returns 0 when map[num] is null.
+//
+// This is an alternative to the if-else approach.
+// ============================================================
