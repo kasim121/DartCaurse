@@ -1,4 +1,4 @@
-```dart
+
 // ============================================================
 // PROBLEM: Valid Parentheses
 // TOPIC: String, Stack
@@ -154,4 +154,4 @@ bool isValid(String str) {
 //
 // A separate better approach is not necessary for this problem.
 // ============================================================
-```
+
