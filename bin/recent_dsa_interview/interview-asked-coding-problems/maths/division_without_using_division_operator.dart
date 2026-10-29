@@ -1,4 +1,4 @@
-```dart
+
 // ============================================================
 // PROBLEM: Divide Two Integers Without Using Division Operator
 // TOPIC: Math, Bit Manipulation
@@ -193,4 +193,4 @@ int divide(int dividend, int divisor) {
 // Dart's native integer behavior differs by platform, so the
 // input range should be considered when using it elsewhere.
 // ============================================================
-```
+
