@@ -71,25 +71,25 @@ int divide(int dividend, int divisor) {
   bool isNegative = (dividend < 0) != (divisor < 0);
 
   // Work with positive values.
-  int remaining = dividend.abs();
+  int positiveDividend = dividend.abs();
   int positiveDivisor = divisor.abs();
 
   int quotient = 0;
 
-  while (remaining >= positiveDivisor) {
+  while (positiveDividend >= positiveDivisor) {
     int value = positiveDivisor;
     int multiple = 1;
 
     // Double the divisor until the next doubling is too large.
     //
     // value << 1 means value * 2 using a bitwise shift.
-    while (remaining >= (value << 1)) {
+    while (positiveDividend >= (value << 1)) {
       value <<= 1;
       multiple <<= 1;
     }
 
     // Subtract the largest possible multiple of the divisor.
-    remaining -= value;
+    positiveDividend -= value;
 
     // Add the corresponding quotient contribution.
     quotient += multiple;
