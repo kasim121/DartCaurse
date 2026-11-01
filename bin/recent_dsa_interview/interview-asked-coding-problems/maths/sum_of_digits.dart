@@ -1,4 +1,4 @@
-```dart
+
 // ============================================================
 // FILE: sum_of_digits.dart
 // TOPIC: Math, Loops, Modulo, Integer Division
@@ -259,4 +259,4 @@ void main() {
 // d = number of digits in the input.
 //
 // ============================================================
-```
+

@@ -1,4 +1,4 @@
-```dart
+
 // ============================================================
 // FILE: reverse_digits.dart
 // TOPIC: Math, Loops, Modulo, Integer Division
@@ -248,4 +248,4 @@ void main() {
 // d = number of digits in the input.
 //
 // ============================================================
-```
+

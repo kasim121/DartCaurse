@@ -1,4 +1,4 @@
-```dart
+
 // ============================================================
 // FILE: reverse_string.dart
 // TOPIC: Strings, Loops, Two Pointers
@@ -291,4 +291,4 @@ void main() {
 // 7. The list approach is the simplest readable solution.
 //
 // ============================================================
-```
+

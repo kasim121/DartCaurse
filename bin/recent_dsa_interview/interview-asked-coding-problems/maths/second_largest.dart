@@ -1,4 +1,4 @@
-```dart
+
 // ============================================================
 // FILE: second_largest.dart
 // TOPIC: Arrays, Loops, Conditional Statements

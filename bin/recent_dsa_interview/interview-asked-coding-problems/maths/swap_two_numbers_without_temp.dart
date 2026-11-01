@@ -1,4 +1,4 @@
-```dart
+
 // ============================================================
 // FILE: swap_two_numbers_without_temp.dart
 // TOPIC: Variables, Arithmetic Operators, XOR
@@ -251,4 +251,4 @@ void main() {
 //    Prefer a temporary variable for readable, reliable code.
 //
 // ============================================================
-```
+
