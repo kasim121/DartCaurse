@@ -1,26 +1,14 @@
 
 // ============================================================
-// FILE: palindrom_check.dart
-// TOPIC: Palindrome
+// FILE: integer_palindrome.dart
+// TOPIC: Number, Loops, Modulo
 // DIFFICULTY: Easy
 // ============================================================
 
-// DEFINITION:
+// PROBLEM STATEMENT:
 //
-// A palindrome is a number or string that reads the same
-// forward and backward.
-//
-// Examples:
-// 121   -> Palindrome
-// 12321 -> Palindrome
-// 123   -> Not a palindrome
-// madam -> Palindrome
-//
-// ============================================================
-// PROBLEM STATEMENT
-// ============================================================
-//
-// Given a number, check whether it is a palindrome.
+// Given an integer, determine whether it is a palindrome.
+// A palindrome reads the same forward and backward.
 //
 // INPUT:
 // 121
@@ -29,12 +17,10 @@
 // true
 //
 // EXPLANATION:
-//
 // Reverse of 121 is 121.
 // Original number == Reversed number.
 // Therefore, it is a palindrome.
 //
-// ============================================================
 // APPROACH 1: REVERSE THE NUMBER
 // TIME COMPLEXITY: O(d)
 // SPACE COMPLEXITY: O(1)
@@ -61,84 +47,43 @@ bool isPalindrome(int number) {
 }
 
 // ============================================================
-// APPROACH 2: CHECK A STRING
-// TIME COMPLEXITY: O(n)
-// SPACE COMPLEXITY: O(n)
-// ============================================================
-
-bool isStringPalindrome(String text) {
-  String reversed = text.split('').reversed.join('');
-
-  return text == reversed;
-}
-
-// ============================================================
-// APPROACH 3: TWO POINTERS
-// TIME COMPLEXITY: O(n)
-// SPACE COMPLEXITY: O(1)
-// ============================================================
-
-bool isPalindromeTwoPointers(String text) {
-  int left = 0;
-  int right = text.length - 1;
-
-  while (left < right) {
-    if (text[left] != text[right]) {
-      return false;
-    }
-
-    left++;
-    right--;
-  }
-
-  return true;
-}
-
-// ============================================================
 // MAIN FUNCTION
 // ============================================================
 
 void main() {
-  // Example 1: Number palindrome
+  // Example 1: Palindrome
   int number1 = 121;
 
   print('Input: $number1');
   print('Output: ${isPalindrome(number1)}');
   // Output: true
 
-  // Example 2: Number is not a palindrome
+  // Example 2: Not a palindrome
   int number2 = 123;
 
   print('\nInput: $number2');
   print('Output: ${isPalindrome(number2)}');
   // Output: false
 
-  // Example 3: Zero
-  int number3 = 0;
+  // Example 3: Single digit
+  int number3 = 7;
 
   print('\nInput: $number3');
   print('Output: ${isPalindrome(number3)}');
   // Output: true
 
-  // Example 4: String palindrome
-  String text1 = 'madam';
+  // Example 4: Zero
+  int number4 = 0;
 
-  print('\nInput: $text1');
-  print('Output: ${isStringPalindrome(text1)}');
+  print('\nInput: $number4');
+  print('Output: ${isPalindrome(number4)}');
   // Output: true
 
-  // Example 5: Two-pointer approach
-  String text2 = 'level';
+  // Example 5: Negative number
+  int number5 = -121;
 
-  print('\nInput: $text2');
-  print('Output: ${isPalindromeTwoPointers(text2)}');
-  // Output: true
-
-  // Example 6: String is not a palindrome
-  String text3 = 'hello';
-
-  print('\nInput: $text3');
-  print('Output: ${isPalindromeTwoPointers(text3)}');
+  print('\nInput: $number5');
+  print('Output: ${isPalindrome(number5)}');
   // Output: false
 }
 
@@ -151,16 +96,13 @@ void main() {
 // Input: 123
 // Output: false
 //
+// Input: 7
+// Output: true
+//
 // Input: 0
 // Output: true
 //
-// Input: madam
-// Output: true
-//
-// Input: level
-// Output: true
-//
-// Input: hello
+// Input: -121
 // Output: false
 //
 // ============================================================
@@ -168,9 +110,8 @@ void main() {
 // ============================================================
 //
 // 1. % 10 extracts the last digit.
-// 2. ~/ 10 removes the last digit using integer division.
+// 2. ~/ 10 removes the last digit.
 // 3. reversed * 10 + digit builds the reversed number.
-// 4. Negative numbers are not considered palindromes here.
-// 5. Two pointers compare characters from both ends.
-// 6. The number-based approach uses O(1) auxiliary space.
+// 4. Negative numbers are not palindromes.
+// 5. The approach uses O(1) auxiliary space.
 // ============================================================
