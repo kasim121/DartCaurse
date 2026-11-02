@@ -2,38 +2,46 @@
 // ============================================================
 // FILE: missing_number.dart
 // PROBLEM: Missing Number
-// PLATFORM: LeetCode
-// PROBLEM NUMBER: 268
-// TOPIC: Array, Math, Bit Manipulation
+// LEETCODE: 268
+// TOPIC: Array, Math, Set
 // DIFFICULTY: Easy
+//
+// PROBLEM STATEMENT:
+// Given an array nums containing n distinct numbers in the
+// range [0, n], return the only number missing from the array.
+//
+// INPUT:  nums = [3, 0, 1]
+// OUTPUT: 2
+//
+// EXPECTED NUMBERS: [0, 1, 2, 3]
+// GIVEN NUMBERS:    [3, 0, 1]
+// MISSING NUMBER:   2
 // ============================================================
 
-// PROBLEM STATEMENT:
-//
-// Given an array nums containing n distinct numbers in the
-// range [0, n], return the only number in the range that
-// is missing from the array.
-//
-// INPUT:
-// nums = [3, 0, 1]
-//
-// OUTPUT:
-// 2
-//
-// EXPLANATION:
-//
-// The numbers should be: [0, 1, 2, 3]
-// The given numbers are: [3, 0, 1]
-// The missing number is 2.
-//
+void main() {
+  List<int> nums = [3, 0, 1];
+
+  print('Input: $nums');
+
+  print('Brute Force: ${missingNumberBruteForce(nums)}');
+  print('Set: ${missingNumberSet(nums)}');
+  print('Math Formula: ${missingNumberMath(nums)}');
+}
+
 // ============================================================
-// APPROACH 1: BRUTE FORCE
-// TIME COMPLEXITY: O(n²) in the worst case
-// SPACE COMPLEXITY: O(1)
+// APPROACH 1: BRUTE FORCE — LIST CONTAINS
+// TIME: O(n²) | SPACE: O(1)
 // ============================================================
 
 int missingNumberBruteForce(List<int> nums) {
   for (int i = 0; i <= nums.length; i++) {
+    // TRACE:
+    // i = 0: nums.contains(0) = true  -> Continue
+    // i = 1: nums.contains(1) = true  -> Continue
+    // i = 2: nums.contains(2) = false -> Return 2
+    //
+    // The function returns immediately when it finds 2.
+
     if (!nums.contains(i)) {
       return i;
     }
@@ -43,37 +51,22 @@ int missingNumberBruteForce(List<int> nums) {
 }
 
 // ============================================================
-// APPROACH 2: MATH FORMULA
-// TIME COMPLEXITY: O(n)
-// SPACE COMPLEXITY: O(1)
-// ============================================================
-//
-// Formula:
-//
-// Expected Sum = n * (n + 1) ~/ 2
-//
-// Missing Number = Expected Sum - Actual Sum
-//
-// ~/ performs integer division in Dart.
-
-int missingNumberMath(List<int> nums) {
-  int n = nums.length;
-  int expectedSum = n * (n + 1) ~/ 2;
-  int actualSum = nums.fold(0, (sum, number) => sum + number);
-
-  return expectedSum - actualSum;
-}
-
-// ============================================================
-// APPROACH 3: HASHSET
-// TIME COMPLEXITY: O(n) on average
-// SPACE COMPLEXITY: O(n)
+// APPROACH 2: SET LOOKUP
+// TIME: O(n) AVERAGE | SPACE: O(n)
 // ============================================================
 
 int missingNumberSet(List<int> nums) {
+  // Convert the list into a Set.
   Set<int> numbers = nums.toSet();
 
+  // numbers = {3, 0, 1}
+
   for (int i = 0; i <= nums.length; i++) {
+    // TRACE:
+    // i = 0: numbers.contains(0) = true  -> Continue
+    // i = 1: numbers.contains(1) = true  -> Continue
+    // i = 2: numbers.contains(2) = false -> Return 2
+
     if (!numbers.contains(i)) {
       return i;
     }
@@ -83,65 +76,53 @@ int missingNumberSet(List<int> nums) {
 }
 
 // ============================================================
-// MAIN FUNCTION
+// APPROACH 3: MATH FORMULA
+// TIME: O(n) | SPACE: O(1)
 // ============================================================
 
-void main() {
-  // Example 1
-  List<int> nums1 = [3, 0, 1];
+int missingNumberMath(List<int> nums) {
+  // STEP 1: Find the array length.
+  int n = nums.length;
 
-  print('Input: $nums1');
-  print('Output: ${missingNumberMath(nums1)}');
-  // Output: 2
+  // n = 3
 
-  // Example 2
-  List<int> nums2 = [0, 1];
+  // STEP 2: Calculate the expected sum.
+  int expectedSum = n * (n + 1) ~/ 2;
 
-  print('\nInput: $nums2');
-  print('Output: ${missingNumberMath(nums2)}');
-  // Output: 2
+  // expectedSum = 3 * (3 + 1) ~/ 2
+  //             = 3 * 4 ~/ 2
+  //             = 6
 
-  // Example 3
-  List<int> nums3 = [9, 6, 4, 2, 3, 5, 7, 0, 1];
+  // Expected numbers: [0, 1, 2, 3]
+  // Expected sum: 0 + 1 + 2 + 3 = 6
 
-  print('\nInput: $nums3');
-  print('Output: ${missingNumberMath(nums3)}');
-  // Output: 8
+  // STEP 3: Calculate the actual sum using a regular loop.
+  int actualSum = 0;
 
-  // Compare all three approaches.
-  print('\nBrute Force: ${missingNumberBruteForce(nums1)}');
-  print('Math: ${missingNumberMath(nums1)}');
-  print('Set: ${missingNumberSet(nums1)}');
+  for (int i = 0; i < nums.length; i++) {
+    actualSum = actualSum + nums[i];
+
+    // TRACE:
+    // i = 0: actualSum = 0 + 3 = 3
+    // i = 1: actualSum = 3 + 0 = 3
+    // i = 2: actualSum = 3 + 1 = 4
+  }
+
+  // actualSum = 4
+
+  // STEP 4: Calculate the missing number.
+  // Missing Number = expectedSum - actualSum
+  //                = 6 - 4
+  //                = 2
+
+  return expectedSum - actualSum;
 }
 
 // ============================================================
 // EXPECTED OUTPUT:
 //
 // Input: [3, 0, 1]
-// Output: 2
-//
-// Input: [0, 1]
-// Output: 2
-//
-// Input: [9, 6, 4, 2, 3, 5, 7, 0, 1]
-// Output: 8
-//
 // Brute Force: 2
-// Math: 2
 // Set: 2
-//
-// ============================================================
-// INTERVIEW NOTES
-// ============================================================
-//
-// 1. Brute force checks every possible number.
-// 2. Math uses the expected sum minus the actual sum.
-// 3. Set provides efficient membership checks.
-// 4. The math approach is efficient in both time and space.
-//
-// RECOMMENDATION:
-//
-// Prefer the math approach when solving this problem.
-// Be aware that integer overflow can matter in languages
-// with fixed-width integer types and very large inputs.
+// Math Formula: 2
 // ============================================================
