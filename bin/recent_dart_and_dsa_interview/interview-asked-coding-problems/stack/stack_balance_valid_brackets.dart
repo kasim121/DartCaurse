@@ -26,11 +26,11 @@
 // ============================================================
 
 void main() {
-  print(isValid("({[]})")); // true
-  print(isValid("([)]"));   // false
-  print(isValid("((("));    // false
-  print(isValid("()[]{}")); // true
-  print(isValid("]"));      // false
+  print(isValid("(")); // true
+  // print(isValid("([)]"));   // false
+  // print(isValid("((("));    // false
+  // print(isValid("()[]{}")); // true
+  // print(isValid("]"));      // false
 }
 
 // ============================================================
