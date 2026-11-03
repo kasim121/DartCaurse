@@ -4,6 +4,20 @@
 //
 // 🧠 Concept:
 //   Two indices move through an array to solve in O(n) time.
+
+/* 
+  Two Pointers – Must-Know Keywords
+Sorted / Pair Sum / Target Sum → Opposite Direction
+Reverse / Palindrome → Opposite Direction
+Remove / Filter / Move → Same Direction
+Rearrange / Partition / Separate → Partition Pointers
+Merge / Union / Intersection → Two Array Pointers
+Pair / Triplet / Unique Pairs → Sorting + Two Pointers
+Middle / Cycle / Loop Detection → Fast & Slow Pointers
+Nth Node from End / Fixed Distance → Gap-Based Pointers
+Subsequence / Compare Two Sequences → Independent Pointers
+*/
+
 //
 // ===============================================================
 //
