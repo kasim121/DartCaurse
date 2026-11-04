@@ -1,40 +1,40 @@
+
 // ===============================================================
-// 🔹 FILE 03 — 03_two_sum_unsorted_numbers.dart
-//     unsorted Two Sum  →  returns NUMBERS  (not indices)
-// ===============================================================
+// FILE 03 — 03_two_sum_unsorted_numbers.dart
 //
-//   GFG: 2 Sum - Find a pair with given sum
+// PLATFORM  : GeeksforGeeks (GFG)
+// PROBLEM   : 2 Sum - Find a pair with given sum
 //
-//   Array is NOT sorted.
-//   Return any one pair of NUMBERS. No pair → []
+// TOPIC     : Arrays, HashSet, Two Pointers
+// DIFFICULTY: Easy
 //
-// FIRST CHOICE  : HashSet     O(n) time, O(n) space
-// NOT REQUIRED  : sort + two pointer
+// ARRAY     : Unsorted
+// RETURN    : Pair of NUMBERS (not indices)
 //
-// Why HashSet first (same reason as file 02):
-//   we need VALUES, not original indices
-//   extra space is not banned
-//   O(n) is faster than sort O(n log n)
-//
-// Interview: only THIS extra case was required from the master list.
-// Brute / index-mapping / sorted-return-numbers are NOT separate files.
+// APPROACH ORDER:
+// 1. Brute Force            O(n²)       O(1)
+// 2. HashSet                O(n)        O(n)  ← RECOMMENDED
+// 3. Sorting + Two Pointers O(n log n) O(n)
 //
 // ===============================================================
 //
-// Statement (GFG):
-//   Given an array of integers arr[] and an integer target,
-//   find a pair of two numbers such that they add up to target.
-//   You cannot use the same element twice.
-//   If no such pair exists, return an empty array.
+// PROBLEM STATEMENT:
+// Given an array of integers arr[] and an integer target,
+// find a pair of numbers whose sum equals the target.
 //
-//   Input  : arr[] = [2, 9, 10, 4, 15] , target = 12
-//   Output : [2, 10]
+// You cannot use the same element twice.
+// If no such pair exists, return an empty array.
 //
-//   Input  : arr[] = [3, 2, 4] , target = 8
-//   Output : []
+// EXAMPLES:
 //
-//   Input  : arr[] = [7, 11, 2, 15] , target = 9
-//   Output : [7, 2]   (or [2, 7])
+// Input  : arr = [2, 9, 10, 4, 15], target = 12
+// Output : [2, 10]
+//
+// Input  : arr = [3, 2, 4], target = 8
+// Output : []
+//
+// Input  : arr = [7, 11, 2, 15], target = 9
+// Output : [7, 2] or [2, 7]
 //
 // ===============================================================
 
@@ -57,22 +57,31 @@ void main() {
   for (var test in tests) {
     List<int> arr = List<int>.from(test[0] as List);
     int target = test[1] as int;
-    print("Input              : $arr , target = $target");
-    print("Brute (numbers)    : ${bruteForceNumbers(arr, target)}");
-    print("HashSet (first)    : ${findPairHashSet(arr, target)}");
-    print("Two pointer (2nd)  : ${findPairTwoPointer(arr, target)}\n");
+
+    print("Input              : $arr, target = $target");
+    print("Brute Force        : ${bruteForceNumbers(arr, target)}");
+    print("HashSet            : ${findPairHashSet(arr, target)}");
+    print("Sorting + 2 Pointer: ${findPairTwoPointer(arr, target)}");
+    print("");
   }
 }
 
 // ===============================================================
-// BRUTE FORCE — return NUMBERS
-// Works on sorted OR unsorted.
-// Time O(n²)   Space O(1)
-// Interview: mention this first, then use HashSet.
+// 1. BRUTE FORCE — BASIC APPROACH
+//
+// TIME  : O(n²)
+// SPACE : O(1)
+//
+// Check every possible pair.
 // ===============================================================
 //
-// TRACE  [7, 11, 2, 15]  target = 9
-//   7+11=18, 7+2=9  →  [7, 2]
+// TRACE:
+// arr = [7, 11, 2, 15], target = 9
+//
+// i = 0, arr[i] = 7
+//   j = 1 → 7 + 11 = 18 → false
+//   j = 2 → 7 + 2  = 9  → true
+//   Return [7, 2]
 //
 // ===============================================================
 
@@ -84,24 +93,44 @@ List<int> bruteForceNumbers(List<int> arr, int target) {
       }
     }
   }
+
   return [];
 }
 
 // ===============================================================
-// FIRST CHOICE — HashSet (return numbers)
-// Time O(n)   Space O(n)
-// ===============================================================
+// 2. HASHSET — RECOMMENDED APPROACH
 //
-// Same as file 02 Set, but return [complement, num]
-// instead of true.
+// TIME  : O(n)
+// SPACE : O(n)
 //
-// Check complement BEFORE adding, so we do not use
-// the same element twice.
+// Check whether the complement was seen earlier.
+// Check BEFORE adding the current number to avoid using
+// the same array element twice.
 //
-// TRACE  [7, 11, 2, 15]  target = 9
-//   7  complement 2   set={}     2 not seen → add 7
-//   11 complement -2  set={7}    not seen   → add 11
-//   2  complement 7   set={7,11} 7 IS seen  → [7, 2]
+// TRACE:
+// arr = [7, 11, 2, 15], target = 9
+//
+// Iteration 1:
+// num = 7
+// complement = 9 - 7 = 2
+// seen = {}
+// 2 not found → add 7
+// seen = {7}
+//
+// Iteration 2:
+// num = 11
+// complement = 9 - 11 = -2
+// seen = {7}
+// -2 not found → add 11
+// seen = {7, 11}
+//
+// Iteration 3:
+// num = 2
+// complement = 9 - 2 = 7
+// seen = {7, 11}
+// 7 found → return [7, 2]
+//
+// Loop terminates immediately.
 //
 // ===============================================================
 
@@ -114,9 +143,11 @@ List<int> findPairHashSet(List<int> arr, int target) {
 
   for (int num in arr) {
     int complement = target - num;
+
     if (seen.contains(complement)) {
       return [complement, num];
     }
+
     seen.add(num);
   }
 
@@ -124,9 +155,37 @@ List<int> findPairHashSet(List<int> arr, int target) {
 }
 
 // ===============================================================
-// NOT REQUIRED — sort + two pointer
-// Use only if extra space is banned.
-// Time O(n log n)
+// 3. SORTING + TWO POINTERS — ALTERNATIVE
+//
+// TIME  : O(n log n)
+// SPACE : O(n) for the copied list
+//
+// Sort the copy, then use left and right pointers.
+//
+// sum == target → pair found
+// sum < target  → move left forward
+// sum > target  → move right backward
+//
+// TRACE:
+// arr = [7, 11, 2, 15], target = 9
+//
+// Sorted nums = [2, 7, 11, 15]
+//
+// Iteration 1:
+// left = 0, right = 3
+// sum = 2 + 15 = 17
+// 17 > 9 → right--
+//
+// Iteration 2:
+// left = 0, right = 2
+// sum = 2 + 11 = 13
+// 13 > 9 → right--
+//
+// Iteration 3:
+// left = 0, right = 1
+// sum = 2 + 7 = 9
+// 9 == 9 → return [2, 7]
+//
 // ===============================================================
 
 List<int> findPairTwoPointer(List<int> arr, int target) {
