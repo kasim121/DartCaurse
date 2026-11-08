@@ -1,4 +1,6 @@
 
+import 'dart:math';
+
 // ===============================================================
 // FILE: quick_sort.dart
 // TOPIC: Arrays, Sorting, Recursion
@@ -8,6 +10,7 @@
 // ===============================================================
 //
 // PROBLEM STATEMENT:
+//
 // Sort an array in ascending order using Quick Sort.
 //
 // Input:  [10, 7, 8, 9, 1, 5]
@@ -26,6 +29,11 @@
 // 3. Recursively sort the left partition.
 // 4. Recursively sort the right partition.
 //
+// Pivot strategy: Last element
+// Time Complexity:
+// Best/Average: O(n log n)
+// Worst: O(n²)
+//
 // ---------------------------------------------------------------
 
 List<int> quickSortBasic(List<int> nums) {
@@ -35,7 +43,10 @@ List<int> quickSortBasic(List<int> nums) {
     if (low < high) {
       int pivotIndex = partitionBasic(arr, low, high);
 
+      // Sort left partition.
       sort(low, pivotIndex - 1);
+
+      // Sort right partition.
       sort(pivotIndex + 1, high);
     }
   }
@@ -44,6 +55,11 @@ List<int> quickSortBasic(List<int> nums) {
 
   return arr;
 }
+
+
+// ---------------------------------------------------------------
+// PARTITION FUNCTION (LOMUTO PARTITION SCHEME)
+// ---------------------------------------------------------------
 
 int partitionBasic(List<int> arr, int low, int high) {
   int pivot = arr[high];
@@ -60,7 +76,7 @@ int partitionBasic(List<int> arr, int low, int high) {
     }
   }
 
-  // Place pivot in its correct position.
+  // Place pivot at its correct sorted position.
   int temp = arr[i + 1];
   arr[i + 1] = arr[high];
   arr[high] = temp;
@@ -74,25 +90,29 @@ int partitionBasic(List<int> arr, int low, int high) {
 // ---------------------------------------------------------------
 //
 // Optimization:
-// Use randomized pivot selection.
+// Randomized pivot selection.
 //
 // Why?
-// Choosing the last element every time can cause O(n²)
-// performance on already sorted or reverse-sorted arrays.
+// Selecting the last element every time can cause
+// unbalanced partitions on certain input arrays.
 //
-// Random pivot selection reduces the likelihood of
-// repeatedly producing unbalanced partitions.
+// Random pivot selection reduces the probability
+// of repeatedly creating unbalanced partitions.
+//
+// Time Complexity:
+// Expected: O(n log n)
+// Worst: O(n²)
 //
 // ---------------------------------------------------------------
 
-import 'dart:math';
-
 List<int> quickSortOptimized(List<int> nums) {
   List<int> arr = List.from(nums);
+
   final random = Random();
 
   void sort(int low, int high) {
     if (low < high) {
+      // Select a random pivot index.
       int randomIndex = low + random.nextInt(high - low + 1);
 
       // Move random pivot to the last position.
@@ -100,9 +120,13 @@ List<int> quickSortOptimized(List<int> nums) {
       arr[randomIndex] = arr[high];
       arr[high] = temp;
 
+      // Partition using the same Lomuto partition.
       int pivotIndex = partitionBasic(arr, low, high);
 
+      // Sort left partition.
       sort(low, pivotIndex - 1);
+
+      // Sort right partition.
       sort(pivotIndex + 1, high);
     }
   }
@@ -126,3 +150,14 @@ void main() {
 
   print("Optimized Quick Sort: ${quickSortOptimized(nums)}");
 }
+
+
+// ===============================================================
+// EXPECTED OUTPUT
+// ===============================================================
+//
+// Original Array: [10, 7, 8, 9, 1, 5]
+// Basic Quick Sort: [1, 5, 7, 8, 9, 10]
+// Optimized Quick Sort: [1, 5, 7, 8, 9, 10]
+//
+// ===============================================================

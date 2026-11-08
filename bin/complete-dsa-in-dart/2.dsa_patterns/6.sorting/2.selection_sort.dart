@@ -1,9 +1,4 @@
-# FILE: selection_sort.dart
-# TOPIC: Arrays, Sorting
-# ALGORITHM: Selection Sort
-# DIFFICULTY: Easy
 
-```dart
 // ===============================================================
 // FILE: selection_sort.dart
 // TOPIC: Arrays, Sorting
@@ -301,5 +296,5 @@ void main() {
 
   // Both outputs: [-5, -1, 0, 2, 3]
 }
-```
+
 

@@ -1,9 +1,4 @@
-# FILE: merge_sort.dart
-# TOPIC: Sorting, Recursion, Divide and Conquer
-# ALGORITHM: Merge Sort
-# DIFFICULTY: Medium
 
-```dart
 // ===============================================================
 // FILE: merge_sort.dart
 // TOPIC: Sorting, Recursion, Divide and Conquer
@@ -372,5 +367,5 @@ void main() {
 
   // result6 = [5]
 }
-```
+
 

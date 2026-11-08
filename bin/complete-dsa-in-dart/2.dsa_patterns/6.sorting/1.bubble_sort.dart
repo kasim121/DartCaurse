@@ -1,9 +1,4 @@
-# FILE: bubble_sort.dart
-# TOPIC: Arrays, Sorting
-# ALGORITHM: Bubble Sort
-# DIFFICULTY: Easy
 
-```dart
 // ===============================================================
 // FILE: bubble_sort.dart
 // PLATFORM: DSA Practice
@@ -243,5 +238,5 @@ void main() {
 
   // Both outputs: [-5, -1, 0, 2, 3]
 }
-```
+
 
