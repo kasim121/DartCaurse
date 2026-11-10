@@ -42,228 +42,113 @@
 //
 // ===============================================================
 
+
 void main() {
   List<int> nums = [-4, -1, 0, 3, 10];
 
-  // APPROACH 1: DIRECT TWO POINTERS
-  List<int> twoPointerResult = sortedSquaresTwoPointers(nums);
+  List<int> res1 = sortedSquaresTwoPointers(nums);
+  List<int> res2 = sortedSquaresMergeApproach(nums);
 
-  // APPROACH 2: SPLIT + SQUARE + REVERSE + MERGE
-  List<int> mergeResult = sortedSquaresMergeApproach(nums);
-
-  print("Input                  : $nums");
-  print("Direct Two Pointers    : $twoPointerResult");
-  print("Split + Merge          : $mergeResult");
+  print("Input               : $nums");
+  print("Two Pointers        : $res1");
+  print("Split + Merge       : $res2");
 }
 
 // ===============================================================
-// APPROACH 1: DIRECT TWO POINTERS
-// RECOMMENDED PRIMARY SOLUTION
-// ===============================================================
-//
-// LOGIC:
-//
-// 1. Initialize left at the first index.
-// 2. Initialize right at the last index.
-// 3. Compare squares of both ends.
-// 4. Place the larger square at the end of result.
-// 5. Move the corresponding pointer.
-// 6. Decrease writeIndex.
-// 7. Repeat until left crosses right.
-//
-// TIME COMPLEXITY: O(n)
-// SPACE COMPLEXITY: O(n)
-//
+// APPROACH 1: TWO POINTERS
+// TIME: O(n) | SPACE: O(n)
 // ===============================================================
 
 List<int> sortedSquaresTwoPointers(List<int> nums) {
-
-  // Initialize pointers
   int left = 0;
   int right = nums.length - 1;
 
-  // Create result array with fixed length
-  List<int> result = List.filled(nums.length, 0);
+  List<int> res = List.filled(nums.length, 0);
 
-  // Start filling result from the last index
-  int writeIndex = nums.length - 1;
+  int k = nums.length - 1;
 
-  // Continue until all elements are processed
   while (left <= right) {
+    int lSq = nums[left] * nums[left];
+    int rSq = nums[right] * nums[right];
 
-    // Calculate squares of both ends
-    int leftSquare = nums[left] * nums[left];
-    int rightSquare = nums[right] * nums[right];
-
-    // Compare both squares
-    if (leftSquare > rightSquare) {
-
-      // Place larger square at the back
-      result[writeIndex] = leftSquare;
-
-      // Move left pointer forward
+    if (lSq > rSq) {
+      res[k] = lSq;
       left++;
-
     } else {
-
-      // Place larger (or equal) square at the back
-      result[writeIndex] = rightSquare;
-
-      // Move right pointer backward
+      res[k] = rSq;
       right--;
     }
 
-    // Move result index backward
-    writeIndex--;
+    k--;
   }
 
-  return result;
+  return res;
 }
 
 // ===============================================================
 // APPROACH 2: SPLIT + SQUARE + REVERSE + MERGE
-// TUTOR'S SOLUTION
-// ===============================================================
-//
-// LOGIC:
-//
-// 1. Separate negative and non-negative numbers.
-// 2. Square both lists.
-// 3. Reverse the negative squares.
-// 4. Merge both sorted lists.
-// 5. Return the merged result.
-//
-// TIME COMPLEXITY: O(n)
-// SPACE COMPLEXITY: O(n)
-//
+// TIME: O(n) | SPACE: O(n)
 // ===============================================================
 
 List<int> sortedSquaresMergeApproach(List<int> nums) {
+  List<int> neg = [];
+  List<int> pos = [];
 
-  // Create separate lists
-  List<int> negativeSquares = [];
-  List<int> nonNegativeSquares = [];
-
-  // -------------------------------------------------------------
-  // STEP 1: SEPARATE NEGATIVE AND NON-NEGATIVE NUMBERS
-  // -------------------------------------------------------------
-
+  // STEP 1: SPLIT
   for (int num in nums) {
-
     if (num < 0) {
-
-      // Store negative number
-      negativeSquares.add(num);
-
+      neg.add(num);
     } else {
-
-      // Store zero or positive number
-      nonNegativeSquares.add(num);
+      pos.add(num);
     }
   }
 
-  // -------------------------------------------------------------
   // STEP 2: SQUARE NEGATIVE NUMBERS
-  // -------------------------------------------------------------
-
-  for (int negativeIndex = 0;
-      negativeIndex < negativeSquares.length;
-      negativeIndex++) {
-
-    negativeSquares[negativeIndex] =
-        negativeSquares[negativeIndex] * negativeSquares[negativeIndex];
+  for (int i = 0; i < neg.length; i++) {
+    neg[i] = neg[i] * neg[i];
   }
 
-  // -------------------------------------------------------------
   // STEP 3: REVERSE NEGATIVE SQUARES
-  // Example: [16, 1] becomes [1, 16]
-  // -------------------------------------------------------------
+  neg = neg.reversed.toList();
 
-  negativeSquares = negativeSquares.reversed.toList();
-
-  // -------------------------------------------------------------
   // STEP 4: SQUARE NON-NEGATIVE NUMBERS
-  // -------------------------------------------------------------
-
-  for (int nonNegativeIndex = 0;
-      nonNegativeIndex < nonNegativeSquares.length;
-      nonNegativeIndex++) {
-
-    nonNegativeSquares[nonNegativeIndex] =
-        nonNegativeSquares[nonNegativeIndex] *
-        nonNegativeSquares[nonNegativeIndex];
+  for (int i = 0; i < pos.length; i++) {
+    pos[i] = pos[i] * pos[i];
   }
 
-  // Both lists are now sorted in ascending order.
+  // STEP 5: INITIALIZE POINTERS
+  int i = 0;
+  int j = 0;
+  int k = 0;
 
-  // -------------------------------------------------------------
-  // STEP 5: INITIALIZE MERGE POINTERS
-  // -------------------------------------------------------------
+  List<int> res = List.filled(nums.length, 0);
 
-  int negativeIndex = 0;
-  int nonNegativeIndex = 0;
-  int writeIndex = 0;
-
-  // Create final result array
-  List<int> result = List.filled(nums.length, 0);
-
-  // -------------------------------------------------------------
-  // STEP 6: MERGE BOTH SORTED LISTS
-  // -------------------------------------------------------------
-
-  while (negativeIndex < negativeSquares.length &&
-      nonNegativeIndex < nonNegativeSquares.length) {
-
-    // Compare current elements
-    if (negativeSquares[negativeIndex] <=
-        nonNegativeSquares[nonNegativeIndex]) {
-
-      // Copy smaller element from negativeSquares
-      result[writeIndex] = negativeSquares[negativeIndex];
-
-      // Move negative pointer
-      negativeIndex++;
-
+  // STEP 6: MERGE
+  while (i < neg.length && j < pos.length) {
+    if (neg[i] <= pos[j]) {
+      res[k] = neg[i];
+      i++;
     } else {
-
-      // Copy smaller element from nonNegativeSquares
-      result[writeIndex] = nonNegativeSquares[nonNegativeIndex];
-
-      // Move non-negative pointer
-      nonNegativeIndex++;
+      res[k] = pos[j];
+      j++;
     }
 
-    // Move result pointer
-    writeIndex++;
+    k++;
   }
 
-  // -------------------------------------------------------------
   // STEP 7: COPY REMAINING NEGATIVE SQUARES
-  // -------------------------------------------------------------
-
-  while (negativeIndex < negativeSquares.length) {
-
-    result[writeIndex] = negativeSquares[negativeIndex];
-
-    negativeIndex++;
-    writeIndex++;
+  while (i < neg.length) {
+    res[k] = neg[i];
+    i++;
+    k++;
   }
 
-  // -------------------------------------------------------------
   // STEP 8: COPY REMAINING NON-NEGATIVE SQUARES
-  // -------------------------------------------------------------
-
-  while (nonNegativeIndex < nonNegativeSquares.length) {
-
-    result[writeIndex] = nonNegativeSquares[nonNegativeIndex];
-
-    nonNegativeIndex++;
-    writeIndex++;
+  while (j < pos.length) {
+    res[k] = pos[j];
+    j++;
+    k++;
   }
 
-  return result;
+  return res;
 }
-
-// ===============================================================
-// END OF FILE
-// ===============================================================
