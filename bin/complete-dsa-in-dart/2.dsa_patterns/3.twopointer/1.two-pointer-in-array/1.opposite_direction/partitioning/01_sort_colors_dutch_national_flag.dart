@@ -32,7 +32,7 @@ List<int> sortColors(List<int> nums) {
       mid++;
     } else if (nums[mid] == 1) {
       mid++;
-    } else {
+    } else {  
       int temp = nums[mid];
       nums[mid] = nums[high];
       nums[high] = temp;

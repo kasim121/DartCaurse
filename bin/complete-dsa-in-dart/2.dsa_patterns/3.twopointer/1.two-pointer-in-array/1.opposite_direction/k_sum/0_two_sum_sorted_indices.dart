@@ -18,7 +18,7 @@
 // Same problem. Two platforms. Read statement 1, then statement 2.
 //
 // ===============================================================
-// 1️⃣  GFG — Two Sum - Pair sum in sorted array
+// 1️⃣  GFG — Two Sum - Pair sum in sorted array | related to bool , it is is custom based on gfg bool two sum pair
 // ===============================================================
 //
 // Statement:

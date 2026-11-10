@@ -3,7 +3,7 @@
 // FILE 03 — 03_two_sum_unsorted_numbers.dart
 //
 // PLATFORM  : GeeksforGeeks (GFG)
-// PROBLEM   : 2 Sum - Find a pair with given sum
+// PROBLEM   : 2 Sum - Find a pair with given sum | related to bool , it is is custome based on gfg bool two sum pair
 //
 // TOPIC     : Arrays, HashSet, Two Pointers
 // DIFFICULTY: Easy
