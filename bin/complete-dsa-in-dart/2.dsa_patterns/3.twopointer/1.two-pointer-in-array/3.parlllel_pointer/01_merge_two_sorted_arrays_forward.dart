@@ -1,24 +1,20 @@
 
 // ===============================================================
 // FILE: 01_merge_two_sorted_arrays_forward.dart
-// TOPIC: Two Pointers, Merge Concepts
+// PLATFORM: Standard DSA Practice
+// PROBLEM: Merge Two Sorted Arrays
+// TOPIC: Arrays, Two Pointers, Merge
 // DIFFICULTY: Easy
-// APPROACH: Forward Two Pointers
+// APPROACH: Forward Two Pointers + Third Array
 // ===============================================================
 //
 // PROBLEM STATEMENT:
 //
-// Given two sorted arrays, merge them into a single sorted array.
+// Given two integer arrays nums1 and nums2, both sorted in
+// non-decreasing order, merge them into a single sorted array.
 //
-// IMPORTANT CONCEPT:
-//
-// - Both input arrays are already sorted.
-// - Create a THIRD array to store the merged result.
-// - Start both pointers from index 0.
-// - Compare the current elements.
-// - Add the smaller element to the result.
-// - Move the pointer of the selected array.
-// - Copy remaining elements after one array is exhausted.
+// Store the merged result in a NEW third array.
+// Do not modify the original input arrays.
 //
 // ---------------------------------------------------------------
 // EXAMPLE 1:
@@ -41,22 +37,33 @@
 // [1, 2, 3, 4, 5]
 //
 // ---------------------------------------------------------------
+// EXAMPLE 3:
+//
+// Input:
+// nums1 = [2, 4, 7, 10]
+// nums2 = [2, 3]
+//
+// Output:
+// [2, 2, 3, 4, 7, 10]
+//
+// ---------------------------------------------------------------
 // POINTERS:
 //
-// i     -> Tracks current index of nums1.
-// j     -> Tracks current index of nums2.
+// i      -> Tracks current index of nums1.
+// j      -> Tracks current index of nums2.
 // merged -> Stores the final sorted array.
 //
 // ---------------------------------------------------------------
-// TIME COMPLEXITY: O(m + n)
-// SPACE COMPLEXITY: O(m + n)
+// TIME COMPLEXITY: O(n + m)
+// AUXILIARY SPACE: O(n + m)
 //
-// m = nums1.length
-// n = nums2.length
+// n = nums1.length
+// m = nums2.length
 //
 // ===============================================================
 
 void main() {
+
   List<int> nums1 = [1, 3, 5];
   List<int> nums2 = [2, 4, 6];
 
@@ -64,6 +71,7 @@ void main() {
 
   print("Input  : nums1 = $nums1 , nums2 = $nums2");
   print("Output : $result");
+
 }
 
 // ===============================================================
@@ -85,27 +93,20 @@ List<int> mergeSortedArrays(List<int> nums1, List<int> nums2) {
   // STEP 1: COMPARE BOTH ARRAYS
   // -------------------------------------------------------------
 
-  // Continue while both arrays have unprocessed elements
   while (i < nums1.length && j < nums2.length) {
 
-    // Compare current elements of both arrays
     if (nums1[i] < nums2[j]) {
 
-      // nums1[i] is smaller
-      // Add it to the third array
       merged.add(nums1[i]);
 
-      // Move nums1 pointer forward
       i++;
 
     } else {
 
-      // nums2[j] is smaller or equal
-      // Add it to the third array
       merged.add(nums2[j]);
 
-      // Move nums2 pointer forward
       j++;
+
     }
   }
 
@@ -113,31 +114,26 @@ List<int> mergeSortedArrays(List<int> nums1, List<int> nums2) {
   // STEP 2: COPY REMAINING ELEMENTS FROM nums1
   // -------------------------------------------------------------
 
-  // If nums2 finishes first, nums1 may have elements remaining
   while (i < nums1.length) {
 
-    // Add remaining nums1 element
     merged.add(nums1[i]);
 
-    // Move nums1 pointer forward
     i++;
+
   }
 
   // -------------------------------------------------------------
   // STEP 3: COPY REMAINING ELEMENTS FROM nums2
   // -------------------------------------------------------------
 
-  // If nums1 finishes first, nums2 may have elements remaining
   while (j < nums2.length) {
 
-    // Add remaining nums2 element
     merged.add(nums2[j]);
 
-    // Move nums2 pointer forward
     j++;
+
   }
 
-  // Return the third array
   return merged;
 }
 

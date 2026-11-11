@@ -3,44 +3,74 @@
 // FILE: 02_merge_sorted_array_in_place_backward.dart
 // PLATFORM: LeetCode
 // PROBLEM: 88. Merge Sorted Array
-// TOPIC: Two Pointers, Merge Concepts
+// TOPIC: Arrays, Two Pointers, Merge
 // DIFFICULTY: Easy
 // APPROACH: Backward Two Pointers (In-Place)
 // ===============================================================
 //
 // PROBLEM STATEMENT:
 //
-// Given two sorted arrays nums1 and nums2,
-// merge nums2 into nums1 as one sorted array.
+// You are given two integer arrays nums1 and nums2, sorted in
+// non-decreasing order, and two integers m and n, representing
+// the number of elements in nums1 and nums2 respectively.
 //
-// IMPORTANT:
+// Merge nums1 and nums2 into a single array sorted in
+// non-decreasing order.
 //
-// - nums1 has enough extra capacity at the end.
-// - First m elements of nums1 are valid.
-// - Remaining positions in nums1 are empty space (represented by 0).
+// The final sorted array should NOT be returned.
+// Instead, it should be stored inside nums1.
+//
+// To accommodate this:
+//
+// - nums1 has a length of m + n.
+// - The first m elements of nums1 are valid.
+// - The last n elements are set to 0 and should be ignored.
 // - nums2 contains n valid elements.
-// - Do NOT create a third result array.
-// - Modify nums1 directly.
 //
 // ---------------------------------------------------------------
 // EXAMPLE 1:
 //
 // Input:
-// nums1 = [1, 2, 3, 0, 0, 0], m = 3
-// nums2 = [2, 5, 6],          n = 3
+// nums1 = [1, 2, 3, 0, 0, 0]
+// m = 3
+// nums2 = [2, 5, 6]
+// n = 3
 //
 // Output:
-// nums1 = [1, 2, 2, 3, 5, 6]
+// [1, 2, 2, 3, 5, 6]
 //
 // ---------------------------------------------------------------
 // EXAMPLE 2:
 //
 // Input:
-// nums1 = [1], m = 1
-// nums2 = [],  n = 0
+// nums1 = [1]
+// m = 1
+// nums2 = []
+// n = 0
 //
 // Output:
-// nums1 = [1]
+// [1]
+//
+// ---------------------------------------------------------------
+// EXAMPLE 3:
+//
+// Input:
+// nums1 = [0]
+// m = 0
+// nums2 = [1]
+// n = 1
+//
+// Output:
+// [1]
+//
+// ---------------------------------------------------------------
+// CONSTRAINTS:
+//
+// nums1.length == m + n
+// nums2.length == n
+// 0 <= m, n <= 200
+// 1 <= m + n <= 200
+// -10^9 <= nums1[i], nums2[j] <= 10^9
 //
 // ---------------------------------------------------------------
 // POINTERS:
@@ -49,108 +79,109 @@
 // j     -> Last element of nums2.
 // write -> Last available position in nums1.
 //
+// INITIALIZATION:
+//
+// i     = m - 1
+// j     = n - 1
+// write = m + n - 1
+//
 // ---------------------------------------------------------------
 // WHY START FROM THE BACK?
 //
-// nums1 already contains valid elements at the beginning.
-// If we write from the front, we may overwrite elements
-// that we still need to compare.
+// Writing from the front can overwrite unprocessed elements
+// of nums1.
 //
-// Therefore:
-// - Compare the largest remaining elements.
-// - Write the larger element at the back.
-// - Move pointers backward.
+// Therefore, compare the largest remaining elements and
+// place the larger element at the back.
 //
 // ---------------------------------------------------------------
 // TIME COMPLEXITY: O(m + n)
-// SPACE COMPLEXITY: O(1) auxiliary space
+// AUXILIARY SPACE: O(1)
 //
 // ===============================================================
 
 void main() {
+
   List<int> nums1 = [1, 2, 3, 0, 0, 0];
   List<int> nums2 = [2, 5, 6];
 
-  print("Input  : nums1 = $nums1 , nums2 = $nums2");
+  int m = 3;
+  int n = 3;
 
-  mergeInPlace(nums1, 3, nums2, 3);
+  print("Input  : nums1 = $nums1 , m = $m");
+  print("         nums2 = $nums2 , n = $n");
+
+  mergeInPlace(nums1, m, nums2, n);
 
   print("Output : $nums1");
+
 }
 
 // ===============================================================
 // APPROACH: BACKWARD TWO POINTERS
 // ===============================================================
 
-void mergeInPlace(List<int> nums1, int m, List<int> nums2, int n) {
+void mergeInPlace(
+  List<int> nums1,
+  int m,
+  List<int> nums2,
+  int n,
+) {
 
-  // Pointer at the last VALID element of nums1
+  // Last valid element of nums1
   int i = m - 1;
 
-  // Pointer at the last element of nums2
+  // Last element of nums2
   int j = n - 1;
 
-  // Pointer at the last available position of nums1
+  // Last available position in nums1
   int write = m + n - 1;
 
   // -------------------------------------------------------------
   // STEP 1: COMPARE BOTH ARRAYS FROM THE BACK
   // -------------------------------------------------------------
 
-  // Continue while both arrays have unprocessed elements
   while (i >= 0 && j >= 0) {
 
-    // Compare the largest remaining elements
     if (nums1[i] > nums2[j]) {
 
-      // nums1[i] is larger
-      // Write it at the last available position
       nums1[write] = nums1[i];
 
-      // Move nums1 pointer backward
       i--;
 
     } else {
 
-      // nums2[j] is larger or equal
-      // Write it at the last available position
       nums1[write] = nums2[j];
 
-      // Move nums2 pointer backward
       j--;
+
     }
 
-    // Move write pointer backward
     write--;
+
   }
 
   // -------------------------------------------------------------
   // STEP 2: COPY REMAINING ELEMENTS FROM nums2
   // -------------------------------------------------------------
 
-  // If nums1 finishes first, nums2 may have elements remaining
   while (j >= 0) {
 
-    // Copy remaining nums2 element into nums1
     nums1[write] = nums2[j];
 
-    // Move nums2 pointer backward
     j--;
 
-    // Move write pointer backward
     write--;
+
   }
 
   // -------------------------------------------------------------
   // STEP 3: NO NEED TO COPY REMAINING nums1 ELEMENTS
   // -------------------------------------------------------------
 
-  // If nums2 finishes first:
-  // Remaining nums1 elements are already in their correct positions.
-  //
-  // Therefore, no additional loop is required.
+  // Remaining nums1 elements are already in their correct
+  // positions.
 
-  // nums1 now contains the complete sorted array.
 }
 
 // ===============================================================
