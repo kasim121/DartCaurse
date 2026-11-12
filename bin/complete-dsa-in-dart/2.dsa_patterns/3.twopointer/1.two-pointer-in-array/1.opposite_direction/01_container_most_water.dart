@@ -39,24 +39,47 @@ void main() {
 // ===============================================================
 
 int maxAreaBruteForce(List<int> height) {
+
   int maxWater = 0;
 
-  for (int i = 0; i < height.length; i++) {
-    for (int j = i + 1; j < height.length; j++) {
+  int n = height.length;
+
+  for (int i = 0; i < n - 1; i++) {
+
+    for (int j = i + 1; j < n; j++) {
+
       int width = j - i;
 
-      int minHeight =
-          height[i] < height[j] ? height[i] : height[j];
+      // Using Math function
+
+      int minHeight = min(height[i], height[j]);
+
+      // Manual approach
+
+      // int minHeight =
+
+      //     height[i] < height[j] ? height[i] : height[j];
 
       int area = width * minHeight;
 
-      if (area > maxWater) {
-        maxWater = area;
-      }
+      // Using Math function
+
+      maxWater = max(maxWater, area);
+
+      // Manual approach
+
+      // if (area > maxWater) {
+
+      //   maxWater = area;
+
+      // }
+
     }
+
   }
 
   return maxWater;
+
 }
 
 // ===============================================================
