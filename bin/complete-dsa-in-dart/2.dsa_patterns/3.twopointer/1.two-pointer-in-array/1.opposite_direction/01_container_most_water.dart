@@ -68,48 +68,45 @@ int maxAreaBruteForce(List<int> height) {
 // Move the pointer with the smaller height inward.
 // ===============================================================
 
-int maxAreaBruteForce(List<int> height) {
 
+import 'dart:math';
+
+int maxAreaTwoPointers(List<int> height) {
   int maxWater = 0;
 
-  int n = height.length;
+  int left = 0;
+  int right = height.length - 1;
 
-  for (int i = 0; i < n - 1; i++) {
+  while (left < right) {
+    int width = right - left;
 
-    for (int j = i + 1; j < n; j++) {
+    // Using Math function
+    int minHeight = min(height[left], height[right]);
 
-      int width = j - i;
+    // Manual approach
+    // int minHeight = height[left] < height[right]
+    //     ? height[left]
+    //     : height[right];
 
-      // Using Math function
+    int area = width * minHeight;
 
-      int minHeight = min(height[i], height[j]);
+    // Using Math function
+    maxWater = max(maxWater, area);
 
-      // Manual approach
+    // Manual approach
+    // if (area > maxWater) {
+    //   maxWater = area;
+    // }
 
-      // int minHeight =
-
-      //     height[i] < height[j] ? height[i] : height[j];
-
-      int area = width * minHeight;
-
-      // Using Math function
-
-      maxWater = max(maxWater, area);
-
-      // Manual approach
-
-      // if (area > maxWater) {
-
-      //   maxWater = area;
-
-      // }
-
+    // Move the pointer with smaller height
+    if (height[left] < height[right]) {
+      left++;
+    } else {
+      right--;
     }
-
   }
 
   return maxWater;
-
 }
 
 // ===============================================================
