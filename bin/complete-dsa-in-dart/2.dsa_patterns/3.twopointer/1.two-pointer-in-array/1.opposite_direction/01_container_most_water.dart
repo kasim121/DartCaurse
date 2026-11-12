@@ -68,33 +68,48 @@ int maxAreaBruteForce(List<int> height) {
 // Move the pointer with the smaller height inward.
 // ===============================================================
 
-int maxArea(List<int> height) {
-  int left = 0;
-  int right = height.length - 1;
+int maxAreaBruteForce(List<int> height) {
+
   int maxWater = 0;
 
-  while (left < right) {
-    int width = right - left;
+  int n = height.length;
 
-    int minHeight =
-        height[left] < height[right]
-            ? height[left]
-            : height[right];
+  for (int i = 0; i < n - 1; i++) {
 
-    int area = width * minHeight;
+    for (int j = i + 1; j < n; j++) {
 
-    if (area > maxWater) {
-      maxWater = area;
+      int width = j - i;
+
+      // Using Math function
+
+      int minHeight = min(height[i], height[j]);
+
+      // Manual approach
+
+      // int minHeight =
+
+      //     height[i] < height[j] ? height[i] : height[j];
+
+      int area = width * minHeight;
+
+      // Using Math function
+
+      maxWater = max(maxWater, area);
+
+      // Manual approach
+
+      // if (area > maxWater) {
+
+      //   maxWater = area;
+
+      // }
+
     }
 
-    if (height[left] < height[right]) {
-      left++;
-    } else {
-      right--;
-    }
   }
 
   return maxWater;
+
 }
 
 // ===============================================================
