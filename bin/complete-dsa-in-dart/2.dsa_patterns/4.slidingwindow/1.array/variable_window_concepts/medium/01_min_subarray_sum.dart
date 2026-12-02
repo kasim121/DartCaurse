@@ -20,8 +20,25 @@ void main() {
   print("Input  : $nums");
   print("Target : $target");
   print("Output : $result");
+
+  var res = minLength(list, target);
+  print(res);
 }
 
+int minLength(List<int> nums, int target) {
+  int ans = nums.length + 1;
+  for (int i = 0; i < nums.length; i++) {
+    int sum = 0;
+    for (int j = i; j < nums.length; j++) {
+      sum = sum + nums[j];
+      if (sum > target) {
+        int len = j - i + 1;
+        ans = ans > len ? ans : len;
+      }
+    }
+  }
+  return ans;
+}
 int minSubArrayLen(int target, List<int> nums) {
   int left = 0;
   int sum = 0;
