@@ -39,7 +39,7 @@ void main() {
   print("==");
   var res1 = maxSubArrayBruteToOptimal(nums);
   print(res1);
-  print("==");
+    print("==");
 }
 
 int maxSubArrayBrute(List<int> nums) {
