@@ -32,14 +32,44 @@ Constraints:
 -104 <= nums[i] <= 104
 */
 
-void main(){
-  var nums = [-2,1,-3,4,-1,2,1,-5,4];
-int k =  6;
-var res = sumBrute(nums,k);
-print(res);
+void main() {
+  var nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4];
+  var res = maxSubArrayBrute(nums);
+  print(res);
+  print("==");
+  var res1 = maxSubArrayBruteToOptimal(nums);
+  print(res1);
+  print("==");
 }
 
-int sumBrute(List<int> nums, int k) {
-  
-  return 0;
+int maxSubArrayBrute(List<int> nums) {
+  int maxSum = nums[0];
+
+  for (int i = 0; i < nums.length; i++) {
+    int sum = 0;
+
+    for (int j = i; j < nums.length; j++) {
+      sum += nums[j];
+
+      maxSum = sum > maxSum ? sum : maxSum;
+    }
+  }
+
+  return maxSum;
+}
+
+int maxSubArrayBruteToOptimal(List<int> nums) {
+  int maxSum = nums[0];
+
+  int currentSum = 0;
+  for (var num in nums) {
+    currentSum += num;
+
+    maxSum = currentSum > maxSum ? currentSum : maxSum;
+    if (currentSum < 0) {
+      currentSum = 0;
+    }
+  }
+
+  return maxSum;
 }

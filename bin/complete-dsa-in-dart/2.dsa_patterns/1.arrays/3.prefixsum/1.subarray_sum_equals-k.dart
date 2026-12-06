@@ -34,6 +34,11 @@ void main(){
   int k = 2;
   var res = kSumBruteSolution(nums,k);
   print(res);
+  print("======");
+    var bruteToOptimal = kSumBruteToPrefixSumOtimization(nums,k);
+  print(bruteToOptimal);
+
+  print("======");
 }
 
 int kSumBruteSolution(List<int> nums, int k) {
@@ -46,6 +51,22 @@ int kSumBruteSolution(List<int> nums, int k) {
         count++;
       }
     }
+  }
+  return count;
+}
+int kSumBruteToPrefixSumOtimization(List<int> nums, int k) {
+  Map<int,int> map = {};
+  map[0] = 1;
+  int count = 0;
+  int prefixSum = 0;
+
+  for(var num in nums){
+    prefixSum+=num;
+    if(map.containsKey(prefixSum-k)){
+      count += map[prefixSum-k]!;
+
+    }
+   map[prefixSum] = (map[prefixSum]??0)+1;
   }
   return count;
 }
