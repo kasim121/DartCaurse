@@ -21,7 +21,7 @@ void main() {
   print("Target : $target");
   print("Output : $result");
 
-  var res = minLength(list, target);
+  var res = minLength(nums, target);
   print(res);
 }
 

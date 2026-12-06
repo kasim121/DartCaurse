@@ -4,7 +4,7 @@ void main() {
   int k = 2;
   int bruteResult = maxSubarraySumBruteForce(arr, k);
   print("Brute Force Output: $bruteResult");
-  int optimalResult = maxSubarraySumOptimal(arr, k);
+  int optimalResult = minSubarrayLengthOptimal(arr, k);
   print("Optimal Output: $optimalResult");
   }
 // ===============================================================
