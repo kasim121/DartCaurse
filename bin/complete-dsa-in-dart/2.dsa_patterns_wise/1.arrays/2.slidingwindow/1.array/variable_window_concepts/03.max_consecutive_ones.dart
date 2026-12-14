@@ -29,23 +29,20 @@ nums[i] is either 0 or 1.
 
 */
 
-void main(){
-var list = [1,1,1,0,,1,1,1,1,];
-var res = maxOnes(list);
-  print(res);
+void main() {
+  var list = [1, 1, 1, 0, 1, 1, 1, 1];
+  print(maxOnes(list));
 }
-int maxOnes(List<int> list){
-  int maxCount = 0;
-  int len = list.length;
-  for(int i = 0; i<n; i++){
 
-      if(list[i] == 0){
-        break;
-      }
-    len = j-i+1;
-    maxCount = len > maxCount ? len : maxCount;
+int maxOnes(List<int> list) {
+  int maxCount = 0;
+  int currentCount = 0;
+
+  for (final value in list) {
+    currentCount = value == 1 ? currentCount + 1 : 0;
+    if (currentCount > maxCount) {
+      maxCount = currentCount;
+    }
   }
   return maxCount;
 }
-
-
