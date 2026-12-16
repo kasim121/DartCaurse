@@ -2,19 +2,17 @@
 ==========================================================
 SPEAKING ANSWER
 
-WHAT IS VAR
-`var` means Dart automatically infers the variable's data type
- from the initial value that we assign. After assigning the initial value, the type is fixed.
- We can change the variable's value, but we cannot change its type.
+The main difference between var and dynamic is type safety.
 
-WHAT IS DYNAMIC
-dynamic means Dart allows a variable to hold values of different data types.
-Dart does not check errors strictly at compile time.
-Some errors may appear only when the code runs.
+When we use var, Dart automatically identifies the data type based on the initial value we assign.
 
-DIFFERENCE
-var infers a real type and keeps it.
-dynamic can hold any type later.
+For example, if I assign a String to a variable using var, I can change its value to another String, but I cannot assign an integer to it.
+
+On the other hand, when we use dynamic, we can assign values of different data types to the same variable.
+
+However, dynamic skips certain compile-time type checks, which may lead to runtime errors.
+
+That’s why I generally prefer var over dynamic when the data type can be inferred.
 ==========================================================
 */
 
